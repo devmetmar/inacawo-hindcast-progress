@@ -1,0 +1,17 @@
+id: act_20261203_tm01_fix_test
+timestamp: "2026-12-03T16:00:00+07:00"
+actor: cawohdcst_ft2
+entity_type: issue
+entity_id: issue_ft2_missing_wave_mean_period
+action: discovery_completed
+previous_state: null
+new_state: CATALOGUED
+evidence_reference: docs/reports/tm01_test_validation_20150630.md
+notes: >
+  Recorded CLS confirmation that ft2-vs-CLS numeric differences are expected
+  floating-point behaviour (no action), the missing sea_surface_wave_mean_period
+  finding (inventory report docs/reports/cls_vs_ft2_output_comparison.md), the
+  manual rev01 section 2.2 fix applied in inacawo-src/inacawo-iht, and the
+  2015-06-30 test-day validation. Issue remains OPEN pending the operator/owner
+  decision on rerunning Jan-Jun 2015. No dataset integrity/validation status
+  was changed by this entry.

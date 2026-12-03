@@ -1,0 +1,38 @@
+id: issue_ft2_missing_wave_mean_period
+title: ft2 hindcast output missing sea_surface_wave_mean_period (TM01)
+description: >
+  CLS email (F. Dos Santos) and manual rev01 section 2.2: the ft2 build from
+  the Dec 2025 Factory Training does not output sea_surface_wave_mean_period,
+  which BMKG requested and which CLS hindcast carries in ocean2d_with_tm01
+  from 2002 onward via a SWAN TM01 -> TMBOT -> ROMS Pwave_bot workaround.
+  Inventory (docs/reports/cls_vs_ft2_output_comparison.md) confirmed ft2 raw
+  history lacks Pwave_bot entirely (Hout(idWpbt)=F and unpatched coupling),
+  so the variable cannot be backfilled from existing ft2 files. Fix applied
+  2026-12-03: 3-line SWAN coupling patch in both COAWST trees plus tarball
+  repack, Hout(idWpbt)=T in roms templates, reset_simulation_start in the
+  continuing-day namelist, Pwave_bot mapping in post_roms2d, both binaries
+  rebuilt (jobs 621487/621488). One continuing day (2015-06-30, job 621536)
+  rerun and validated: history and ocean2d now carry the variable, other
+  fields show only floating-point-level differences versus the pre-fix run
+  (docs/reports/tm01_test_validation_20150630.md). CLS also confirmed the
+  ft2-vs-CLS numeric differences are expected floating-point behaviour
+  (bias near zero, RMSE grows then stabilises); no code action for that part.
+severity: HIGH
+impact: ft2 Jan-Jun 2015 outputs produced before the fix lack the BMKG-requested wave mean period; delivering them as-is would be incomplete versus the CLS standard. Rerun scope for that period is an open operator/owner decision.
+owner: null
+status: OPEN
+resolution: null
+related_task_ids: []
+related_run_ids: []
+related_period_ids: []
+evidence:
+  - type: dataset_path
+    reference: $SCRATCH_HISTORICAL/data/postprocessed/ocean2d_with_tm01
+    notes: CLS standard carrying sea_surface_wave_mean_period (sample f20150113 checked by header)
+  - type: dataset_path
+    reference: $CAWO_HINDCAST_BASE/cawo_output
+    notes: ft2 history samples f20150201..f20150630 lack Pwave_bot; test day f20150630 rerun 2026-12-03 now contains it
+notes: >
+  Fix verified on one test day only (reported level). Rerun of Jan-Jun 2015
+  for this variable is a decision gate, not yet decided. Integrity and
+  validation statuses of catalogued datasets are unchanged by this issue.

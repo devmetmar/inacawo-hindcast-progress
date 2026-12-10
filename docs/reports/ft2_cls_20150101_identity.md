@@ -3,7 +3,9 @@
 **Date:** 2026-11-25
 **Audience:** `cawohdcst_ft2` operators
 **Claim level:** reported
-**Status:** Numeric comparison of seven chained warm-start days. Not catalog VERIFIED and not scientifically ACCEPTED. The chain is **not identical** to CLS. Only the first history hour of 2015-01-01 matches.
+**Status:** **Superseded on 2026-12-10** by [`ft2_cls_20150101_07_parity_post_cls_align.md`](ft2_cls_20150101_07_parity_post_cls_align.md). The result below describes the pre-fix chain (Nov 25). After the TM01 fix and CLS alignment, the 2015-01-01 to 2015-01-07 outputs match CLS exactly. Not catalog VERIFIED and not scientifically ACCEPTED.
+
+**Historical result (2026-11-25, pre-fix):** the chain was **not identical** to CLS. Only the first history hour of 2015-01-01 matched.
 
 ---
 

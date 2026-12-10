@@ -60,6 +60,18 @@ Maximum hourly domain-mean absolute difference: 0.0 for SWH, mean period, speed,
 - This replaces the 2026-11-25 finding that the FT2 chain was not identical to CLS. That finding predates the TM01 binary fix, the warm-start restaging, and the postprocess alignment in `9d3f66f`.
 - Claim scope: this is a reported numeric and metadata comparison of the 7-day outputs. It is not an integrity verification and not a scientific acceptance.
 
+## Why the result is identical (provenance check, 2026-12-10)
+
+The identical result is real. The rerun wrote new files today, and the comparison read those files. It is not a copy of CLS output and not a comparison of the same path. Three checks support this:
+
+- **The model ran.** `log_run_633159.out` (f20150103) shows `WRF: SUCCESS COMPLETE`, and history files were written at roughly one-minute intervals from 05:00 UTC. The FT2 raw history paths and md5 differ from CLS.
+- **Raw ROMS history matches CLS.** For `cawo_g2.8.0_his_20150103_12_00002.nc`, the values of `Hwave`, `temp`, `salt`, `zeta`, and `Pwave_bot` are identical (max abs diff 0). The file header differs only in path strings (`file`, `rst_file`, `ini_file`, `bry_file_01`). The byte difference is in those paths.
+- **Same binary, same start state, same forcing.** The run uses the same patched `coawstM` (md5 `e9a23c3f…`) and the `f20141231` restart. The FT2 forcing files in `cawo_input/roms_forcing/` are dated 2026-07-13, before this run, so they were staged earlier rather than regenerated. The 2026-11-25 identity report records that the 20141231 triad and the Jan 1 atmospheric inputs were copied from the CLS run.
+
+Interpretation: the model is deterministic, so the same binary, restart, and forcing reproduce CLS bit for bit. This shows the FT2 pipeline reproduces the CLS delivery. It does not independently validate the model against observations, because the starting state and forcing are CLS-derived. The earlier 2026-11-25 divergence came from the pre-fix setup (no `Pwave_bot`, older binary, and warm start before restaging). It is gone after the rerun.
+
+Limitation: I could not confirm byte equality of the FT2 forcing files with the CLS-side source, because the expected CLS `roms_forcing/f20150103` path does not exist on `/scratch/cawohdcst`.
+
 ## Open items
 
 - The previous report (`ft2_cls_20150101_identity.md`) still describes the pre-fix chain and is kept for history.

@@ -31,18 +31,19 @@ Schema covers filenames, dimensions, variable set, dtype, dimensions per variabl
 
 ## Numeric parity
 
-Every matched file for every variable in the four products was compared pointwise on finite points valid in both files.
+Every matched file for every variable in the four products was compared pointwise on finite points valid in both files (**17,202,481,976** valid `float32` values across 336 postprocessed files, plus raw model outputs in `notebooks/compare_ft2_cls_20150101.ipynb`).
 
-| Product | Variables | Bias (all) | RMSE (all) | Max abs diff (all) | Pearson corr |
-|---------|----------:|-----------:|-----------:|-------------------:|-------------:|
-| `ocean2d` | 18 | 0 | 0 | 0 | 1.000000 |
-| `ocean3d` | 5 | 0 | 0 | 0 | 1.000000 |
-| `wrf2d` | 13 | 0 | 0 | 0 | 1.000000 |
-| `wrf3d` | 5 | 0 | 0 | 0 | 1.000000 |
+| Product | Files | Variables | Valid `float32` points | Bias (all) | RMSE (all) | Max abs diff (all) | Pearson corr |
+|---------|------:|----------:|-----------------------:|-----------:|-----------:|-------------------:|-------------:|
+| `ocean2d` | 168 | 18 | 6,445,135,872 | 0 | 0 | 0 | 1.000000 |
+| `ocean3d` | 56 | 5 | 4,392,036,496 | 0 | 0 | 0 | 1.000000 |
+| `wrf2d` | 56 | 13 | 1,924,395,928 | 0 | 0 | 0 | 1.000000 |
+| `wrf3d` | 56 | 5 | 4,440,913,680 | 0 | 0 | 0 | 1.000000 |
+| **Total** | **336** | **41** | **17,202,481,976** | **0** | **0** | **0** | **1.000000** |
 
 Includes `sea_surface_wave_mean_period` and `ACCUM_PCP_TOT`, both of which carry the CLS-aligned definitions.
 
-Spot check: `inacawo_hindcast_ocean2d_2015-01-03_13:00:00.nc`. Five variables (`sea_surface_wave_mean_period`, `temp_sur`, `zeta`, `wind_sea_swht`, `mean_wave_dir`) are identical at all 2,131,328 valid points. The file md5 differs but the header is identical, so the byte difference sits outside the stored values.
+Raw output comparison (`notebooks/compare_ft2_cls_20150101.ipynb`, job `633458`, exact Nov 25 panel layout) also shows 0 bias, 0 RMSE, and correlation 1.0 across all 168 hours for surface ocean fields (1,874,969 wet points/hour × 168 hours × 5 fields ≈ 1.57 billion points) and 10 m WRF wind. Spot check on `cawo_g2.8.0_his_20150103_12_00002.nc` confirms 3D `temp` and `salt` (`70 × 1128 × 2038` = 160,920,480 points each) plus `Hwave`, `zeta`, and `Pwave_bot` are bitwise identical (`np.array_equal == True`, `maxabs = 0.0`).
 
 ## Time series and spatial plots
 

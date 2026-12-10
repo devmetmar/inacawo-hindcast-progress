@@ -510,8 +510,12 @@ def _markdown_to_html(text: str) -> str:
 
 def _reports_section() -> str:
     folder = ROOT / "docs" / "reports"
+    paths = sorted(folder.glob("*.md"))
+    spec_path = ROOT / "docs" / "postprocessed_product_specification.md"
+    if spec_path.exists():
+        paths.append(spec_path)
     records = []
-    for path in sorted(folder.glob("*.md")):
+    for path in paths:
         text = path.read_text(encoding="utf-8")
         meta = _report_meta(text)
         meta["stem"] = path.stem

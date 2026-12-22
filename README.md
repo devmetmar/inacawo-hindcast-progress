@@ -70,3 +70,8 @@ pytest -q
 `origin` → `git@github.com:devmetmar/inacawo-hindcast-progress.git`
 
 Do not push or change GitHub settings without explicit authorization.
+
+## License
+
+Copyright © 2026 Badan Meteorologi, Klimatologi, dan Geofisika (BMKG).
+Proprietary. All rights reserved. See [LICENSE](LICENSE).

@@ -1,0 +1,10 @@
+id: act_20261222_run_2015_jul_aug_running
+timestamp: '2026-12-17T03:13:24+00:00'
+actor: cawohdcst_ft2
+entity_type: run
+entity_id: run_2015_jul_aug
+action: status_change
+previous_state: READY
+new_state: RUNNING
+evidence_reference: sacct job 647982 Start=2026-12-17T03:13:24
+notes: Job 647982 running.

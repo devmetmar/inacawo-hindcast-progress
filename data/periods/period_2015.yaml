@@ -1,17 +1,28 @@
 id: period_2015
 calendar_year: 2015
-start_date: "2015-01-01"
-end_date: "2015-12-31"
+start_date: '2015-01-01'
+end_date: '2015-12-31'
 stream: remaining_internal
 scope_basis: provisional
-execution_status: NOT_STARTED
+execution_status: RUNNING
 scientific_status: NOT_VALIDATED
 owner: null
 reviewer: null
 configuration_id: null
-related_run_ids: []
-related_dataset_ids: []
+related_run_ids:
+- run_2015_jan_w1_cls
+- run_2015_feb_apr
+- run_2015_may_jun
+- run_2015_jul_aug
+- run_2015_sep_oct
+- run_2015_nov_dec
+related_dataset_ids:
+- dataset_internal_post_ocean2d_2015
+- dataset_internal_post_ocean3d_2015
+- dataset_internal_post_wrf2d_2015
+- dataset_internal_post_wrf3d_2015
 fully_complete: "NO"
-notes: >
-  Provisional remaining-year stub. End year 2025 is NOT CONFIRMED
-  (see OPEN_QUESTIONS Q1). No verified production completion recorded.
+notes: 'Provisional remaining year (OPEN_QUESTIONS Q1). Execution RUNNING: orchestrator
+  jobs 633132/635614/635615/647982/647983/647984 COMPLETED, but January 2015 postprocess
+  is incomplete (23 missing days). Inventory 2026-12-22: 342/365 internal day dirs.
+  Not VERIFIED, not ACCEPTED.'

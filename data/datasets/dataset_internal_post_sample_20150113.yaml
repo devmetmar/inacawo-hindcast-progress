@@ -23,6 +23,8 @@ verified_at: null
 accepted_at: null
 last_inventory_scan: '2026-11-23'
 related_task_ids: []
-notes: 'Inventory 2026-11-23: only f20150113 under ocean2d/3d and wrf2d/3d (32 files).
-  Size from du -sb. Staging/test only — not year completion. created_at/owner/checksums
-  UNKNOWN. Integrity NOT_VERIFIED.'
+notes: 'Inventory 2026-11-23 sample day. 2026-12-22 scan: f20150113 remains the
+  incomplete ocean2d day (8 files vs 24); ocean3d/wrf2d/wrf3d have 8 files.
+  Year-scale internal 2015 products are catalogued separately as
+  dataset_internal_post_*_2015. Staging sample — not year completion.
+  created_at/owner/checksums UNKNOWN. Integrity NOT_VERIFIED.'

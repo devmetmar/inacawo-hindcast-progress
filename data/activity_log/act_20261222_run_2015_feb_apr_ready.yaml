@@ -1,0 +1,10 @@
+id: act_20261222_run_2015_feb_apr_ready
+timestamp: '2026-12-11T10:03:13+00:00'
+actor: cawohdcst_ft2
+entity_type: run
+entity_id: run_2015_feb_apr
+action: status_change
+previous_state: NOT_STARTED
+new_state: READY
+evidence_reference: sacct job 635614
+notes: Orchestrator feb_mar_apr_15 ready.

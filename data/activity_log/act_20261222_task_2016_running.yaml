@@ -1,0 +1,10 @@
+id: act_20261222_task_2016_running
+timestamp: "2026-12-22T03:47:42+00:00"
+actor: cawohdcst_ft2
+entity_type: task
+entity_id: task_2016_hindcast_pipeline
+action: status_change
+previous_state: READY
+new_state: RUNNING
+evidence_reference: tmux hindcast windows dl2016-glorys dl2016-era5 y2016-stage y2016-submit
+notes: Downloads and staging started in tmux.

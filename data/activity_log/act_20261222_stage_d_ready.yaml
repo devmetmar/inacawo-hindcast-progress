@@ -1,0 +1,10 @@
+id: act_20261222_stage_d_ready
+timestamp: '2026-12-10T08:36:00+00:00'
+actor: cawohdcst_ft2
+entity_type: stage
+entity_id: stage_d_output_processing
+action: status_change
+previous_state: NOT_STARTED
+new_state: READY
+evidence_reference: data/manifests/internal_cawo_post_2015_20261222.json
+notes: Internal cawo_post no longer limited to f20150113 sample.

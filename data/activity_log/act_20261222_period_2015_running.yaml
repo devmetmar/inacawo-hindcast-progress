@@ -1,0 +1,10 @@
+id: act_20261222_period_2015_running
+timestamp: '2026-12-10T03:47:34+00:00'
+actor: cawohdcst_ft2
+entity_type: period
+entity_id: period_2015
+action: status_change
+previous_state: READY
+new_state: RUNNING
+evidence_reference: sacct job 633132; later 635614,635615,647982,647983,647984
+notes: Remaining-internal 2015 execution started. Year still incomplete (January gap).

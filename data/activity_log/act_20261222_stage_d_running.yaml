@@ -1,0 +1,10 @@
+id: act_20261222_stage_d_running
+timestamp: '2026-12-10T08:36:30+00:00'
+actor: cawohdcst_ft2
+entity_type: stage
+entity_id: stage_d_output_processing
+action: status_change
+previous_state: READY
+new_state: RUNNING
+evidence_reference: data/manifests/day_presence_2015.json
+notes: Postprocess inventory in progress; 2015 year coverage INCOMPLETE.

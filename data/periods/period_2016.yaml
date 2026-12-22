@@ -4,7 +4,7 @@ start_date: "2016-01-01"
 end_date: "2016-12-31"
 stream: remaining_internal
 scope_basis: provisional
-execution_status: NOT_STARTED
+execution_status: READY
 scientific_status: NOT_VALIDATED
 owner: null
 reviewer: null
@@ -13,5 +13,7 @@ related_run_ids: []
 related_dataset_ids: []
 fully_complete: "NO"
 notes: >
-  Provisional remaining-year stub. End year 2025 is NOT CONFIRMED
-  (see OPEN_QUESTIONS Q1). No verified production completion recorded.
+  Provisional remaining year (OPEN_QUESTIONS Q1). Execution READY. Inventory
+  2026-12-22T06:40:56Z: ERA5 PL 30/367, waves 87/367, GLORYS 334/367.
+  WPS/SWAN/ROMS still 20160101 only. No 2016 production jobs. Not VERIFIED,
+  not ACCEPTED.

@@ -30,10 +30,10 @@ def store() -> TrackingStore:
 
 def test_f01_validator_rejects_illegal_period_jump(store: TrackingStore) -> None:
     broken = copy.deepcopy(store)
-    target = next(p for p in broken.periods if p["id"] == "period_2015")
+    target = next(p for p in broken.periods if p["id"] == "period_2017")
     target["execution_status"] = "COMPLETED"
     errors = [i.message for i in validate_store(broken, ROOT) if i.level == "error"]
-    assert any("period_2015" in e and "no activity-log transition history" in e for e in errors)
+    assert any("period_2017" in e and "no activity-log transition history" in e for e in errors)
 
 
 def test_f01_activity_log_illegal_transition_rejected(store: TrackingStore) -> None:

@@ -1,0 +1,31 @@
+id: task_2016_hindcast_pipeline
+title: Run 2016 remaining-internal hindcast from f20151231
+description: >
+  Download missing 2016 ERA5 PL/waves and GLORYS, stage WPS/SWAN/ROMS, then
+  submit six CLS-aligned two-month DEV1 jobs warm-started from 20151231.
+workflow_stage_id: stage_c_hindcast_execution
+priority: HIGH
+owner: member_02
+reviewer: null
+status: RUNNING
+start_date: "2026-12-22"
+due_date: null
+depends_on: []
+evidence:
+  - type: inventory
+    reference: $HOME/inacawo-iht/logs/hindcast/forcing_checklist_2016.md
+    notes: 2026-12-22T06:40:56Z PL 30/367, waves 87/367, GLORYS 334/367
+completion_criteria:
+  - ERA5 four GRIB parts and waves present for 20160101-20170101
+  - GLORYS files present for 20160101-20170101
+  - 2016_FORCING_OK in y2016_stage_latest.log
+  - Six orchestrator jobs submitted with afterok chain
+related_dataset_ids: []
+related_period_ids:
+  - period_2016
+related_product: null
+completed_date: null
+last_updated: "2026-12-22"
+notes: >
+  Task RUNNING while tmux downloads run. ERA5 PL is the bottleneck.
+  Does not imply integrity VERIFIED or scientific ACCEPTED.

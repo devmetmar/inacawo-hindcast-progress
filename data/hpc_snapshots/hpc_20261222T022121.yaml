@@ -1,0 +1,12 @@
+id: hpc_20261222T022121
+collected_at: '2026-12-22T02:21:21+00:00'
+collector: scripts/collect_slurm_readonly.py
+mode: readonly_slurm
+collection_ok: true
+hpc_user: cawohdcst_ft2
+commands_used:
+- squeue -u cawohdcst_ft2 -o %.18i|%.9P|%j|%.2t|%.10M|%.6D --noheader
+- sacct -u cawohdcst_ft2 -S 2026-12-22 -n -X -o JobID,JobName,Partition,State,Elapsed,ExitCode
+  -P
+jobs: []
+notes: sacct_rc=0; sacct_rows=0

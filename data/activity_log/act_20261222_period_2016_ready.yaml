@@ -1,0 +1,13 @@
+id: act_20261222_period_2016_ready
+timestamp: "2026-12-22T03:47:00+00:00"
+actor: cawohdcst_ft2
+entity_type: period
+entity_id: period_2016
+action: status_change
+previous_state: NOT_STARTED
+new_state: READY
+evidence_reference: docs/reports/ft2_2016_pipeline_start.md
+notes: >
+  2016 remaining-internal pipeline armed: f20151231 triad OK; ERA5 PL, waves,
+  and GLORYS downloads started in tmux hindcast. Production jobs wait for
+  2016_FORCING_OK. Not VERIFIED, not ACCEPTED.

@@ -34,15 +34,16 @@ def test_dataset_counts_by_origin_and_product() -> None:
     store = TrackingStore.load(ROOT)
     catalog = build_catalog_view(store)
     s = catalog["summary"]
-    # Primary catalog = ocean2d/3d + wrf2d/3d only (one CLS row each)
-    assert s["catalogued_datasets"] == 4
-    assert len(catalog["datasets"]) == 4
+    # Primary catalog = ocean2d/3d + wrf2d/3d (CLS + internal 2015)
+    assert s["catalogued_datasets"] == 8
+    assert len(catalog["datasets"]) == 8
     assert set(s["by_product"]) == {"ocean2d", "ocean3d", "wrf2d", "wrf3d"}
-    assert s["by_product"]["ocean2d"] == 1
-    assert s["by_product"]["ocean3d"] == 1
-    assert s["by_product"]["wrf2d"] == 1
-    assert s["by_product"]["wrf3d"] == 1
+    assert s["by_product"]["ocean2d"] == 2
+    assert s["by_product"]["ocean3d"] == 2
+    assert s["by_product"]["wrf2d"] == 2
+    assert s["by_product"]["wrf3d"] == 2
     assert s["by_origin"]["cls_brazil"] == 4
+    assert s["by_origin"]["internal"] == 4
     assert s["other_dataset_count"] == 4  # run_dirs, roms_rst, forcing, sample
     assert "dataset_cls_post_ocean2d_with_tm01" not in {d["id"] for d in store.datasets}
 
@@ -132,7 +133,7 @@ def test_timeline_ordering_known_before_unknown() -> None:
 def test_todo_counts_grouping_and_dataset_links() -> None:
     store = TrackingStore.load(ROOT)
     catalog = build_catalog_view(store)
-    assert catalog["summary"]["outstanding_todos"] == 3
+    assert catalog["summary"]["outstanding_todos"] == 5
     groups = catalog["todo_groups"]
     assert len(groups["not_started"]) >= 1  # READY + NOT_STARTED
     assert len(groups["completed_recently"]) == 0
@@ -151,11 +152,20 @@ def test_historical_internal_separation_in_matrix() -> None:
     assert hist_years & rem_years == set()
     assert 1995 in hist_years
     assert 2015 in rem_years
-    # Sparse internal sample must not mark full 2015 products complete
+    # 2015 internal products are catalogued but year coverage is incomplete
     row_2015 = next(r for r in catalog["remaining_matrix"] if r["year"] == 2015)
     for product in catalog["summary"]["matrix_products"]:
-        assert row_2015["cells"][product] in {"EXPECTED", "MISSING", "UNKNOWN"}
+        assert row_2015["cells"][product] in {
+            "EXPECTED",
+            "MISSING",
+            "UNKNOWN",
+            "INCOMPLETE",
+            "CATALOGUED",
+        }
         assert row_2015["cells"][product] not in {"VERIFIED", "ACCEPTED"}
+    row_2016 = next(r for r in catalog["remaining_matrix"] if r["year"] == 2016)
+    for product in catalog["summary"]["matrix_products"]:
+        assert row_2016["cells"][product] in {"EXPECTED", "MISSING", "UNKNOWN"}
 
 
 def test_year_product_matrix_ocean2d_split_folders() -> None:
@@ -277,12 +287,17 @@ def test_day_coverage_2015_cls_january_and_sparse_internal() -> None:
     cls_o2 = cov["streams"]["cls_brazil"]["products"]["ocean2d"]
     assert cls_o2["present_count"] == 31
     internal = cov["streams"]["internal"]["products"]["wrf2d"]
-    assert internal["present_count"] == 1
-    assert internal["missing_count"] == 364
+    assert internal["present_count"] == 342
+    assert internal["missing_count"] == 23
     sample = next(d for d in internal["days"] if d["date"] == "20150113")
     assert sample["state"] == "PRESENT"
-    # Must not treat sparse internal as full-year present
-    assert cov["streams"]["internal"]["all_required"]["present_count"] == 1
+    jan20 = next(d for d in internal["days"] if d["date"] == "20150120")
+    assert jan20["state"] == "MISSING"
+    dec31 = next(d for d in internal["days"] if d["date"] == "20151231")
+    assert dec31["state"] == "PRESENT"
+    # Must not treat incomplete January as full-year present
+    assert cov["streams"]["internal"]["all_required"]["present_count"] == 342
+    assert cov["streams"]["internal"]["all_required"]["present_count"] < 365
 
 
 def test_dashboard_includes_identity_report() -> None:

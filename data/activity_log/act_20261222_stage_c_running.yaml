@@ -1,0 +1,10 @@
+id: act_20261222_stage_c_running
+timestamp: '2026-12-10T03:47:34+00:00'
+actor: cawohdcst_ft2
+entity_type: stage
+entity_id: stage_c_hindcast_execution
+action: status_change
+previous_state: READY
+new_state: RUNNING
+evidence_reference: docs/reports/ft2_2015_year_inventory_20261222.md
+notes: Hindcast execution in progress for remaining-internal 2015; January gap remains.

@@ -1,0 +1,35 @@
+id: task_2015_january_gap
+title: Fill 2015 January internal postprocess gap
+description: Produce and postprocess missing remaining-internal days 2015-01-08 through
+  2015-01-12 and 2015-01-14 through 2015-01-31, and complete ocean2d for 2015-01-13
+  (currently 8 files vs 24). Week 2015-01-01 through 2015-01-07 is already present
+  from the CLS-aligned rerun.
+workflow_stage_id: stage_c_hindcast_execution
+priority: HIGH
+owner: member_02
+reviewer: null
+status: READY
+start_date: null
+due_date: null
+depends_on: []
+evidence:
+- type: inventory
+  reference: data/manifests/internal_cawo_post_2015_20261222.json
+  notes: 2026-12-22 directory inventory; 23 missing January days
+completion_criteria:
+- Day directories present for 20150108-20150112 and 20150114-20150131 for ocean2d,
+  ocean3d, wrf2d, wrf3d
+- 20150113 ocean2d has 24 files
+- Catalog day_presence_2015.json updated from a new inventory scan
+related_dataset_ids:
+- dataset_internal_post_ocean2d_2015
+- dataset_internal_post_ocean3d_2015
+- dataset_internal_post_wrf2d_2015
+- dataset_internal_post_wrf3d_2015
+related_period_ids:
+- period_2015
+related_product: null
+completed_date: null
+last_updated: '2026-12-22'
+notes: Does not imply integrity VERIFIED or scientific ACCEPTED. February–December
+  2015 directories are already present per the 2026-12-22 scan.

@@ -1,0 +1,10 @@
+id: act_20261222_period_2015_ready
+timestamp: '2026-12-10T03:47:00+00:00'
+actor: cawohdcst_ft2
+entity_type: period
+entity_id: period_2015
+action: status_change
+previous_state: NOT_STARTED
+new_state: READY
+evidence_reference: docs/reports/ft2_cls_20150101_07_parity_post_cls_align.md
+notes: CLS-aligned January week-1 production ready to run (job 633132).

@@ -1,0 +1,10 @@
+id: act_20261222_run_2015_jan_w1_cls_running
+timestamp: '2026-12-10T03:47:34+00:00'
+actor: cawohdcst_ft2
+entity_type: run
+entity_id: run_2015_jan_w1_cls
+action: status_change
+previous_state: READY
+new_state: RUNNING
+evidence_reference: sacct job 633132 Start=2026-12-10T03:47:34
+notes: Job 633132 running.

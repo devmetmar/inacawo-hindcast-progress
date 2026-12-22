@@ -1,0 +1,39 @@
+id: run_2015_jul_aug
+period_id: period_2015
+attempt_number: 1
+simulation_start: '2015-07-01'
+simulation_end: '2015-08-31'
+owner: null
+configuration_id: null
+hpc_user: cawohdcst_ft2
+partition: DEV1
+job_id: '647982'
+submission_time: null
+execution_start_time: '2026-12-17T03:13:24'
+execution_end_time: '2026-12-18T16:12:46'
+execution_status: COMPLETED
+exit_code: 0
+log_locations:
+- $HOME/inacawo-iht/logs/hindcast/range2015_cls_slurm_647982.out
+restart_checkpoint: null
+failure_info: null
+retry_of: null
+source_revisions:
+  inacawo_iht: null
+  inacawo_src: null
+  inacawo_deps: null
+  coawst_tarball_sha256: null
+input_dataset_ids: []
+output_dataset_ids:
+- dataset_internal_post_ocean2d_2015
+- dataset_internal_post_ocean3d_2015
+- dataset_internal_post_wrf2d_2015
+- dataset_internal_post_wrf3d_2015
+validation_status: NOT_VALIDATED
+evidence:
+- type: slurm_sacct
+  reference: job 647982 jul_aug_2015 COMPLETED
+  notes: Orchestrator COMPLETED; marker JUL_AUG_2015_CLS_ALIGN_OK (reported). Not
+    scientific ACCEPTED.
+notes: Orchestrator COMPLETED; marker JUL_AUG_2015_CLS_ALIGN_OK (reported). Not scientific
+  ACCEPTED.

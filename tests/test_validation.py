@@ -92,4 +92,6 @@ def test_progress_counts_remaining_years(store: TrackingStore) -> None:
     progress = compute_progress(store)
     assert progress["remaining_year_count"] == 11  # provisional 2015-2025 inclusive
     assert progress["historical_year_count"] == 20
-    assert len(progress["remaining_execution_buckets"]["NOT_STARTED"]) == 11
+    assert len(progress["remaining_execution_buckets"]["NOT_STARTED"]) == 9
+    assert progress["remaining_execution_buckets"]["READY"] == [2016]
+    assert progress["remaining_execution_buckets"]["RUNNING"] == [2015]

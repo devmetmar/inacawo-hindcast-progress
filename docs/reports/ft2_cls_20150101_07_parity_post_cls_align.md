@@ -71,7 +71,7 @@ The identical result is real. The rerun wrote new files today, and the compariso
 
 Interpretation: the model is deterministic, so the same binary, restart, and forcing reproduce CLS bit for bit. This shows the FT2 pipeline reproduces the CLS delivery. It does not independently validate the model against observations, because the starting state and forcing are CLS-derived. The earlier 2026-11-25 divergence came from the pre-fix setup (no `Pwave_bot`, older binary, and warm start before restaging). It is gone after the rerun.
 
-Limitation: I could not confirm byte equality of the FT2 forcing files with the CLS-side source, because the expected CLS `roms_forcing/f20150103` path does not exist on `/scratch/cawohdcst`.
+Limitation: I could not confirm byte equality of the FT2 forcing files with the CLS-side source, because the expected CLS `roms_forcing/f20150103` path does not exist on `$SCRATCH_HISTORICAL`.
 
 ## Open items
 

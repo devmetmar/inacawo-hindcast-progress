@@ -1,0 +1,11 @@
+id: act_20261222_run_2015_feb_apr_completed
+timestamp: '2026-12-12T23:11:17+00:00'
+actor: cawohdcst_ft2
+entity_type: run
+entity_id: run_2015_feb_apr
+action: status_change
+previous_state: RUNNING
+new_state: COMPLETED
+evidence_reference: sacct job 635614 End=2026-12-12T23:11:17 State=COMPLETED Exit=0:0
+notes: Orchestrator COMPLETED; marker FEB_MAR_APR_2015_CLS_ALIGN_OK (reported). Not
+  scientific ACCEPTED.

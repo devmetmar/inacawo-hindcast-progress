@@ -1,0 +1,66 @@
+{
+  "scan_date": "2026-12-22",
+  "basis": "directory_names",
+  "location": "$CAWO_HINDCAST_BASE/cawo_post",
+  "notes": "2015 internal postprocess day directories only. CLS historical inventory remains in inventory_scan_20261123.json. Not integrity VERIFIED.",
+  "products": {
+    "ocean2d": {
+      "day_dirs": 342,
+      "span": [
+        "20150101",
+        "20151231"
+      ],
+      "years": {
+        "2015": 342
+      },
+      "nc_file_count": 8192,
+      "complete_days_expected_files": 24,
+      "complete_days": 341,
+      "partial_days": {
+        "20150113": 8
+      }
+    },
+    "ocean3d": {
+      "day_dirs": 342,
+      "span": [
+        "20150101",
+        "20151231"
+      ],
+      "years": {
+        "2015": 342
+      },
+      "nc_file_count": 2736,
+      "complete_days_expected_files": 8,
+      "complete_days": 342,
+      "partial_days": {}
+    },
+    "wrf2d": {
+      "day_dirs": 342,
+      "span": [
+        "20150101",
+        "20151231"
+      ],
+      "years": {
+        "2015": 342
+      },
+      "nc_file_count": 2736,
+      "complete_days_expected_files": 8,
+      "complete_days": 342,
+      "partial_days": {}
+    },
+    "wrf3d": {
+      "day_dirs": 342,
+      "span": [
+        "20150101",
+        "20151231"
+      ],
+      "years": {
+        "2015": 342
+      },
+      "nc_file_count": 2736,
+      "complete_days_expected_files": 8,
+      "complete_days": 342,
+      "partial_days": {}
+    }
+  }
+}

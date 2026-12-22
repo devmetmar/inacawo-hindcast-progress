@@ -1,0 +1,10 @@
+id: act_20261222_task_2016_ready
+timestamp: "2026-12-22T03:46:30+00:00"
+actor: cawohdcst_ft2
+entity_type: task
+entity_id: task_2016_hindcast_pipeline
+action: status_change
+previous_state: NOT_STARTED
+new_state: READY
+evidence_reference: docs/reports/ft2_2016_pipeline_start.md
+notes: 2016 pipeline task ready after triad check.

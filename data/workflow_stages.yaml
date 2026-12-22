@@ -23,16 +23,21 @@ stages:
     name: Hindcast Execution
     order: 3
     description: Per-period/per-run simulation execution with HPC evidence.
-    status: NOT_STARTED
+    status: RUNNING
     evidence_layer: reported
-    notes: No verified continuous 2015+ production runs recorded for cawohdcst_ft2.
+    notes: >
+      2015 orchestrator jobs 633132/635614/635615/647982/647983/647984 COMPLETED
+      (reported sacct). Period 2015 remains RUNNING: January 8–12 and 14–31
+      postprocess still missing. Not scientifically ACCEPTED.
   - id: stage_d_output_processing
     name: Output Processing
     order: 4
     description: Output inventory, completeness, integrity, post-processing status.
-    status: NOT_STARTED
+    status: RUNNING
     evidence_layer: reported
-    notes: Internal cawo_post currently shows only f20150113 sample.
+    notes: >
+      2026-12-22 inventory: 342/365 internal 2015 day dirs under cawo_post.
+      20150113 ocean2d still 8/24 files. Integrity NOT_VERIFIED.
   - id: stage_e_scientific_validation
     name: Scientific Validation
     order: 5

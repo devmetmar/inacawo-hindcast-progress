@@ -1,0 +1,29 @@
+id: dataset_internal_post_wrf2d_2015
+name: Internal postprocessed wrf2d 2015
+origin: internal
+product: wrf2d
+period_coverage:
+  start: '2015-01-01'
+  end: '2015-12-31'
+  basis: directory_names
+location: $CAWO_HINDCAST_BASE/cawo_post/wrf2d
+file_count: 2736
+size_bytes: null
+size_human: UNKNOWN
+manifest_ref: data/manifests/internal_cawo_post_2015_20261222.json
+checksum_ref: null
+integrity_status: NOT_VERIFIED
+validation_status: NOT_VALIDATED
+lifecycle_status: INCOMPLETE
+owner: null
+created_at: null
+created_at_provenance: null
+catalogued_at: '2026-12-22'
+verified_at: null
+accepted_at: null
+last_inventory_scan: '2026-12-22'
+related_task_ids:
+- task_2015_january_gap
+notes: 'Inventory 2026-12-22: 342 day dirs (8 files/day expected) under $CAWO_HINDCAST_BASE/cawo_post/wrf2d.
+  Missing 23 January days (20150108-20150112, 20150114-20150131). nc file_count=2736.
+  created_at/owner/checksums UNKNOWN. Integrity NOT_VERIFIED. Year coverage INCOMPLETE.'

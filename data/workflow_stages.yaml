@@ -28,7 +28,8 @@ stages:
     notes: >
       2015 orchestrator jobs 633132/635614/635615/647982/647983/647984 COMPLETED
       (reported sacct). Period 2015 remains RUNNING: January 8–12 and 14–31
-      postprocess still missing. Not scientifically ACCEPTED.
+      postprocess still missing. 2016 pipeline BLOCKED on ERA5 PL 20160811;
+      no 2016 production jobs. Not scientifically ACCEPTED.
   - id: stage_d_output_processing
     name: Output Processing
     order: 4
@@ -36,8 +37,9 @@ stages:
     status: RUNNING
     evidence_layer: reported
     notes: >
-      2026-12-22 inventory: 342/365 internal 2015 day dirs under cawo_post.
-      20150113 ocean2d still 8/24 files. Integrity NOT_VERIFIED.
+      2026-12-24 scan: 2015 January gap unchanged (23 missing ocean2d days;
+      20150113 ocean2d 8/24). No 2016 postprocess day dirs. Integrity
+      NOT_VERIFIED.
   - id: stage_e_scientific_validation
     name: Scientific Validation
     order: 5

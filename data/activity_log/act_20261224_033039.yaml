@@ -1,0 +1,11 @@
+id: act_20261224_033039
+timestamp: '2026-12-24T03:30:39+00:00'
+actor: member_02
+entity_type: task
+entity_id: task_2016_hindcast_pipeline
+action: status_change
+previous_state: RUNNING
+new_state: BLOCKED
+evidence_reference: docs/reports/ft2_2016_download_progress_20261224.md
+notes: ERA5 download rc=1 (CDS SSL EOF on 20160811 PL); staging/submit exited before
+  2016_FORCING_OK. GLORYS and waves complete. No 2016 jobs. Not VERIFIED, not ACCEPTED.

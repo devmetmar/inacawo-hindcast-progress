@@ -7,14 +7,17 @@ workflow_stage_id: stage_c_hindcast_execution
 priority: HIGH
 owner: member_02
 reviewer: null
-status: RUNNING
+status: BLOCKED
 start_date: "2026-12-22"
 due_date: null
 depends_on: []
 evidence:
   - type: inventory
-    reference: $HOME/inacawo-iht/logs/hindcast/forcing_checklist_2016.md
-    notes: 2026-12-22T06:40:56Z PL 30/367, waves 87/367, GLORYS 334/367
+    reference: docs/reports/ft2_2016_download_progress_20261224.md
+    notes: 2026-12-24T03:24:47Z PL missing 20160811; GLORYS and waves complete
+  - type: log
+    reference: $WORK_BASE/logs/hindcast/y2016_era5_latest.log
+    notes: preprocess rc=1 at 2026-12-23T14:37:07Z (CDS SSL EOF)
 completion_criteria:
   - ERA5 four GRIB parts and waves present for 20160101-20170101
   - GLORYS files present for 20160101-20170101
@@ -25,7 +28,9 @@ related_period_ids:
   - period_2016
 related_product: null
 completed_date: null
-last_updated: "2026-12-22"
+last_updated: "2026-12-24"
 notes: >
-  Task RUNNING while tmux downloads run. ERA5 PL is the bottleneck.
-  Does not imply integrity VERIFIED or scientific ACCEPTED.
+  Task BLOCKED: ERA5 download and staging processes exited before
+  2016_FORCING_OK. Remaining gap is ERA5 pressure-level 20160811.
+  GLORYS and waves reported complete. No production jobs. Does not imply
+  integrity VERIFIED or scientific ACCEPTED.

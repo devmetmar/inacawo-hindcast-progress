@@ -1,0 +1,42 @@
+id: hpc_20261224T065216
+collected_at: '2026-12-24T06:52:16+00:00'
+collector: scripts/collect_slurm_readonly.py
+mode: readonly_slurm
+collection_ok: true
+hpc_user: cawohdcst_ft2
+commands_used:
+- squeue -u cawohdcst_ft2 -o %.18i|%.9P|%j|%.2t|%.10M|%.6D --noheader
+- sacct -u cawohdcst_ft2 -S 2026-12-24 -n -X -o JobID,JobName,Partition,State,Elapsed,ExitCode
+  -P
+jobs:
+- job_id: 658259_[235-365%4]
+  partition: DEV1
+  name: run_metgrid
+  state: PD
+  elapsed: 0:00
+  nodes: '1'
+- job_id: '658259_234'
+  partition: DEV1
+  name: run_metgrid
+  state: R
+  elapsed: '1:46'
+  nodes: '1'
+- job_id: '658259_233'
+  partition: DEV1
+  name: run_metgrid
+  state: R
+  elapsed: '2:04'
+  nodes: '1'
+- job_id: '658259_232'
+  partition: DEV1
+  name: run_metgrid
+  state: R
+  elapsed: '2:17'
+  nodes: '1'
+- job_id: '658259_231'
+  partition: DEV1
+  name: run_metgrid
+  state: R
+  elapsed: '2:27'
+  nodes: '1'
+notes: sacct_rc=0; sacct_rows=601

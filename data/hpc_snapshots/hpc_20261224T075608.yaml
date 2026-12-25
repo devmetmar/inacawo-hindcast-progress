@@ -1,0 +1,114 @@
+id: hpc_20261224T075608
+collected_at: '2026-12-24T07:56:08+00:00'
+collector: scripts/collect_slurm_readonly.py
+mode: readonly_slurm
+collection_ok: true
+hpc_user: cawohdcst_ft2
+commands_used:
+- squeue -u cawohdcst_ft2 -o %.18i|%.9P|%j|%.2t|%.10M|%.6D --noheader
+- sacct -u cawohdcst_ft2 -S 2026-12-24 -n -X -o JobID,JobName,Partition,State,Elapsed,ExitCode
+  -P
+jobs:
+- job_id: 658259_[333-365%4]
+  partition: DEV1
+  name: run_metgrid
+  state: PD
+  elapsed: 0:00
+  nodes: '1'
+- job_id: 658627_[12-91%2]
+  partition: DEV1
+  name: run_real
+  state: PD
+  elapsed: 0:00
+  nodes: '1'
+- job_id: 658628_[11-90%2]
+  partition: DEV1
+  name: run_real
+  state: PD
+  elapsed: 0:00
+  nodes: '1'
+- job_id: 658626_[12-90%2]
+  partition: DEV1
+  name: run_real
+  state: PD
+  elapsed: 0:00
+  nodes: '1'
+- job_id: '658259_332'
+  partition: DEV1
+  name: run_metgrid
+  state: R
+  elapsed: 0:20
+  nodes: '1'
+- job_id: '658259_331'
+  partition: DEV1
+  name: run_metgrid
+  state: R
+  elapsed: 0:23
+  nodes: '1'
+- job_id: '658259_330'
+  partition: DEV1
+  name: run_metgrid
+  state: R
+  elapsed: '1:01'
+  nodes: '1'
+- job_id: '658259_329'
+  partition: DEV1
+  name: run_metgrid
+  state: R
+  elapsed: '2:39'
+  nodes: '1'
+- job_id: '658627_11'
+  partition: DEV1
+  name: run_real
+  state: R
+  elapsed: '2:44'
+  nodes: '1'
+- job_id: '658628_10'
+  partition: DEV1
+  name: run_real
+  state: R
+  elapsed: '3:38'
+  nodes: '1'
+- job_id: '658626_11'
+  partition: DEV1
+  name: run_real
+  state: R
+  elapsed: '4:28'
+  nodes: '1'
+- job_id: '658628_9'
+  partition: DEV1
+  name: run_real
+  state: R
+  elapsed: '4:36'
+  nodes: '1'
+- job_id: '658627_10'
+  partition: DEV1
+  name: run_real
+  state: R
+  elapsed: '4:52'
+  nodes: '1'
+- job_id: '658626_10'
+  partition: DEV1
+  name: run_real
+  state: R
+  elapsed: '4:53'
+  nodes: '1'
+- job_id: '658631'
+  partition: DEV1
+  name: forcing_parallel
+  state: R
+  elapsed: '31:13'
+  nodes: '1'
+- job_id: '658632'
+  partition: DEV1
+  name: forcing_parallel
+  state: R
+  elapsed: '31:13'
+  nodes: '1'
+- job_id: '658633'
+  partition: DEV1
+  name: forcing_parallel
+  state: R
+  elapsed: '31:13'
+  nodes: '1'
+notes: sacct_rc=0; sacct_rows=1011

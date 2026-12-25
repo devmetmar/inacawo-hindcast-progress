@@ -1,0 +1,11 @@
+id: act_20261224_041745
+timestamp: '2026-12-24T04:17:45+00:00'
+actor: member_02
+entity_type: task
+entity_id: task_2016_hindcast_pipeline
+action: status_change
+previous_state: BLOCKED
+new_state: RUNNING
+evidence_reference: docs/reports/ft2_2016_pipeline_resume_20261224.md
+notes: ERA5 20160811 complete; STAGE_DOWNLOADS_OK; WPS ungrib array running; submit
+  waiter armed. No six-batch sbatch yet. Not VERIFIED, not ACCEPTED.

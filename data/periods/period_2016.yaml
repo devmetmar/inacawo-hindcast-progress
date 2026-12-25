@@ -4,7 +4,7 @@ start_date: "2016-01-01"
 end_date: "2016-12-31"
 stream: remaining_internal
 scope_basis: provisional
-execution_status: READY
+execution_status: RUNNING
 scientific_status: NOT_VALIDATED
 owner: null
 reviewer: null
@@ -13,7 +13,7 @@ related_run_ids: []
 related_dataset_ids: []
 fully_complete: "NO"
 notes: >
-  Provisional remaining year (OPEN_QUESTIONS Q1). Execution READY (no 2016
-  production jobs). Inventory 2026-12-24T03:24:47Z: ERA5 sfc 367/367, PL
-  366/367 (missing 20160811), waves 367/367, GLORYS 367/367. WPS/SWAN/ROMS
-  still 20160101 only. 2016_FORCING_OK not reached. Not VERIFIED, not ACCEPTED.
+  Provisional remaining year (OPEN_QUESTIONS Q1). Execution RUNNING: one
+  DEV1 orchestrator q1_2016 plus serial HDCAST days. Inventory
+  2026-12-25T06:20Z: Q1 forcing pad 92/92; rst complete 20160101–05 (5/91);
+  20160106 coupler running. Not VERIFIED, not ACCEPTED. Keep 2015.

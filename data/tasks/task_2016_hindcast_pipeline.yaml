@@ -7,30 +7,28 @@ workflow_stage_id: stage_c_hindcast_execution
 priority: HIGH
 owner: member_02
 reviewer: null
-status: BLOCKED
+status: RUNNING
 start_date: "2026-12-22"
 due_date: null
 depends_on: []
 evidence:
   - type: inventory
-    reference: docs/reports/ft2_2016_download_progress_20261224.md
-    notes: 2026-12-24T03:24:47Z PL missing 20160811; GLORYS and waves complete
+    reference: docs/reports/ft2_2016_chunk_progress_20261224.md
+    notes: 2026-12-24 preprocess snapshot; later Q1 forcing completed
   - type: log
-    reference: $WORK_BASE/logs/hindcast/y2016_era5_latest.log
-    notes: preprocess rc=1 at 2026-12-23T14:37:07Z (CDS SSL EOF)
+    reference: $WORK_BASE/logs/hindcast/q1_2016_latest.log
+    notes: 2026-12-25T06:20Z q1_2016 660205; HDCST 20160106; rst 5/91
 completion_criteria:
   - ERA5 four GRIB parts and waves present for 20160101-20170101
   - GLORYS files present for 20160101-20170101
-  - 2016_FORCING_OK in y2016_stage_latest.log
-  - Six orchestrator jobs submitted with afterok chain
+  - Q1 forcing pad 20160101-20160401 on disk
+  - One q1_2016 orchestrator serial HDCAST days 20160101-20160331
 related_dataset_ids: []
 related_period_ids:
   - period_2016
 related_product: null
 completed_date: null
-last_updated: "2026-12-24"
+last_updated: "2026-12-25"
 notes: >
-  Task BLOCKED: ERA5 download and staging processes exited before
-  2016_FORCING_OK. Remaining gap is ERA5 pressure-level 20160811.
-  GLORYS and waves reported complete. No production jobs. Does not imply
-  integrity VERIFIED or scientific ACCEPTED.
+  Task RUNNING: single q1_2016 orchestrator; Q1 rst 5/91 at 2026-12-25T06:20Z.
+  Q2–Q4 not started. Not VERIFIED, not ACCEPTED.

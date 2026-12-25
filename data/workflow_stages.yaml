@@ -27,9 +27,10 @@ stages:
     evidence_layer: reported
     notes: >
       2015 orchestrator jobs 633132/635614/635615/647982/647983/647984 COMPLETED
-      (reported sacct). Period 2015 remains RUNNING: January 8–12 and 14–31
-      postprocess still missing. 2016 pipeline BLOCKED on ERA5 PL 20160811;
-      no 2016 production jobs. Not scientifically ACCEPTED.
+      (reported sacct). Period 2015 remains RUNNING (ft2 January gap; CLS has
+      January). 2016 Q1 coupler running via one q1_2016 orchestrator
+      (2026-12-25T06:20Z rst 5/91). Q2–Q4 not started. Not scientifically
+      ACCEPTED.
   - id: stage_d_output_processing
     name: Output Processing
     order: 4

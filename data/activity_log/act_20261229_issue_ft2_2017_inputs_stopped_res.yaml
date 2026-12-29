@@ -1,0 +1,10 @@
+id: act_20261229_issue_ft2_2017_inputs_stopped_res
+timestamp: '2026-12-29T08:03:48+00:00'
+actor: cawohdcst_ft2
+entity_type: issue
+entity_id: issue_ft2_2017_inputs_stopped
+action: status_change
+previous_state: OPEN
+new_state: RESOLVED
+evidence_reference: null
+notes: Input campaign restarted and seen running.

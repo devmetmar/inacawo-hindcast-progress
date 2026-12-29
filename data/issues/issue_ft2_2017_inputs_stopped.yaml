@@ -7,10 +7,12 @@ severity: HIGH
 impact: >
   2017 hindcast days cannot start until the inputs are complete.
 owner: member_02
-status: OPEN
+status: RESOLVED
 opened_date: '2026-12-28'
 next_step: Check running jobs and scratch space, then restart the input campaign.
-resolution: null
+resolution: >
+  The 2017-2026 input campaign was restarted on 2026-12-29T07:59Z under a
+  supervisor. 2017 WPS metgrid was running at 08:03Z. Inputs are not yet complete.
 related_task_ids: []
 related_run_ids: []
 related_period_ids:

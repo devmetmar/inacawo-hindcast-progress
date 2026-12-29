@@ -60,7 +60,7 @@ entries:
 - date: '2026-12-19'
   area: Download
   problem: ERA5 surface download for 2016-2025 stopped at 8 May 2019.
-  fix: Download restarted by the later input campaign; 2019 still incomplete.
+  fix: Still incomplete; only 1 day of 2019 has all four files.
   status: Open
 - date: '2026-12-23'
   area: Download
@@ -107,8 +107,8 @@ entries:
   area: Preprocess
   problem: '2017 input campaign stopped: monitoring treated the scheduler outage as
     job failure.'
-  fix: Restart still needed.
-  status: Open
+  fix: Campaign restarted on 29 December under a supervisor and extended to 2026.
+  status: Resolved
 - date: '2026-12-29'
   area: Postprocess
   problem: 'QC of 23,030 files found one unreadable wrf3d file (2016-04-02 06:00, HDF error).'

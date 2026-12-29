@@ -60,7 +60,7 @@ entries:
 - date: '2026-12-19'
   area: Download
   problem: ERA5 surface download for 2016-2025 stopped at 8 May 2019.
-  fix: Still incomplete; only 1 day of 2019 has all four files.
+  fix: Download resumed by the restarted campaign; 57 of 365 days complete at 13:08 UTC on 29 December.
   status: Open
 - date: '2026-12-23'
   area: Download

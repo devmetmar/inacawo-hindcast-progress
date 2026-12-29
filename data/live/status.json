@@ -1,0 +1,142 @@
+{
+ "checked_at": "2026-12-29T13:12:30+00:00",
+ "inputs": {
+  "2016": {
+   "days": 366,
+   "ERA5 surface": 366,
+   "ERA5 pressure": 366,
+   "ERA5 waves": 366,
+   "GLORYS": 366,
+   "WPS real": 342,
+   "SWAN boundary": 366,
+   "ROMS forcing": 138
+  },
+  "2017": {
+   "days": 365,
+   "ERA5 surface": 365,
+   "ERA5 pressure": 365,
+   "ERA5 waves": 365,
+   "GLORYS": 365,
+   "WPS real": 365,
+   "SWAN boundary": 365,
+   "ROMS forcing": 365
+  },
+  "2018": {
+   "days": 365,
+   "ERA5 surface": 365,
+   "ERA5 pressure": 365,
+   "ERA5 waves": 365,
+   "GLORYS": 365,
+   "WPS real": 9,
+   "SWAN boundary": 365,
+   "ROMS forcing": 41
+  },
+  "2019": {
+   "days": 365,
+   "ERA5 surface": 199,
+   "ERA5 pressure": 58,
+   "ERA5 waves": 95,
+   "GLORYS": 365,
+   "WPS real": 0,
+   "SWAN boundary": 1,
+   "ROMS forcing": 0
+  },
+  "2020": {
+   "days": 366,
+   "ERA5 surface": 0,
+   "ERA5 pressure": 0,
+   "ERA5 waves": 0,
+   "GLORYS": 1,
+   "WPS real": 0,
+   "SWAN boundary": 0,
+   "ROMS forcing": 0
+  },
+  "2021": {
+   "days": 365,
+   "ERA5 surface": 0,
+   "ERA5 pressure": 0,
+   "ERA5 waves": 0,
+   "GLORYS": 8,
+   "WPS real": 0,
+   "SWAN boundary": 0,
+   "ROMS forcing": 0
+  },
+  "2022": {
+   "days": 365,
+   "ERA5 surface": 0,
+   "ERA5 pressure": 0,
+   "ERA5 waves": 0,
+   "GLORYS": 0,
+   "WPS real": 0,
+   "SWAN boundary": 0,
+   "ROMS forcing": 0
+  },
+  "2023": {
+   "days": 365,
+   "ERA5 surface": 0,
+   "ERA5 pressure": 0,
+   "ERA5 waves": 0,
+   "GLORYS": 0,
+   "WPS real": 0,
+   "SWAN boundary": 0,
+   "ROMS forcing": 0
+  },
+  "2024": {
+   "days": 366,
+   "ERA5 surface": 0,
+   "ERA5 pressure": 0,
+   "ERA5 waves": 0,
+   "GLORYS": 0,
+   "WPS real": 0,
+   "SWAN boundary": 0,
+   "ROMS forcing": 0
+  },
+  "2025": {
+   "days": 365,
+   "ERA5 surface": 1,
+   "ERA5 pressure": 1,
+   "ERA5 waves": 1,
+   "GLORYS": 1,
+   "WPS real": 0,
+   "SWAN boundary": 1,
+   "ROMS forcing": 1
+  },
+  "2026": {
+   "days": 365,
+   "ERA5 surface": 5,
+   "ERA5 pressure": 5,
+   "ERA5 waves": 5,
+   "GLORYS": 5,
+   "WPS real": 0,
+   "SWAN boundary": 5,
+   "ROMS forcing": 5
+  }
+ },
+ "queue": {
+  "HDCST-FT": {
+   "running": 1
+  },
+  "forcing_days": {
+   "pending": 317,
+   "running": 8
+  },
+  "postR2d_days": {
+   "running": 1
+  },
+  "postR3d_days": {
+   "running": 1
+  },
+  "run_real": {
+   "pending": 355,
+   "running": 2
+  },
+  "y2016": {
+   "running": 1
+  },
+  "y2016pre": {
+   "running": 1
+  }
+ },
+ "scratch_use_percent": 84,
+ "days_last_24h": 31
+}

@@ -1,0 +1,10 @@
+id: act_20261229_issue_ft2_era5_2019_in_progress
+timestamp: '2026-12-29T13:08:51+00:00'
+actor: cawohdcst_ft2
+entity_type: issue
+entity_id: issue_ft2_era5_2019_incomplete
+action: status_change
+previous_state: OPEN
+new_state: IN_PROGRESS
+evidence_reference: null
+notes: The 2019 download was seen running.

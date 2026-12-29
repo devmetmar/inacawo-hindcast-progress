@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 import sys
 from datetime import date, timedelta
@@ -48,6 +49,11 @@ a.card:hover{background:var(--soft)}
 .meter.run i{background:var(--run)}
 .schedule{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--line);border-radius:.5rem;
   padding:.7rem .85rem;margin-top:.6rem}
+table.inputs td,table.inputs th{text-align:right;white-space:nowrap}
+table.inputs tbody th{text-align:left}
+td.full{background:var(--done-bg);color:var(--done)}
+td.some{background:var(--part-bg);color:var(--part)}
+td.none{color:var(--muted)}
 ul.items{list-style:none;padding:0;margin:0}
 ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
   padding:.5rem 0;border-bottom:1px solid var(--line)}
@@ -577,6 +583,40 @@ def _running_card(running: list[dict], years: dict) -> str:
     return f'<a class="card half count" href="#running"><span class="muted">Running now</span>{inner}</a>'
 
 
+def _live_status() -> dict:
+    """Automatic counts written by scripts/live/collect.py; empty without them."""
+    path = ROOT / "data" / "live" / "status.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def _live_section(live: dict) -> str:
+    if not live:
+        return ""
+    names = [n for n in next(iter(live["inputs"].values())) if n != "days"]
+    head = "".join(f'<th scope="col">{_esc(n)}</th>' for n in names)
+    rows = ""
+    for year, counts in live["inputs"].items():
+        cells = "".join(
+            f'<td class="{"full" if counts[n] >= counts["days"] else "some" if counts[n] else "none"}">'
+            f"{counts[n]}</td>"
+            for n in names
+        )
+        rows += f'<tr><th scope="row">{year} <small>/{counts["days"]}</small></th>{cells}</tr>'
+    jobs = ", ".join(
+        f"{_esc(name)} ({', '.join(f'{n} {state}' for state, n in states.items())})"
+        for name, states in live["queue"].items()
+    ) or "none"
+    stamp = live["checked_at"]
+    return (
+        f'<section id="inputs"><h2>Input data</h2>'
+        f'<p class="muted">Days ready per year. Collected automatically, last change '
+        f"{_day(stamp)} {stamp[11:16]} UTC. Scratch {live['scratch_use_percent']}% full.</p>"
+        f'<div class="table-wrap"><table class="inputs"><thead><tr><th scope="col">Year</th>{head}</tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
+        f'<p class="muted">Jobs in the queue: {jobs}.</p></section>'
+    )
+
+
 def _running_items(tasks: list[dict], today: str) -> str:
     items = []
     for task in tasks:
@@ -685,6 +725,10 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
         for r in reports
     )
     metadata = store.project.get("metadata") or {}
+    live = _live_status()
+    if live.get("days_last_24h"):
+        measured = live["checked_at"][:10]
+        metadata = {**metadata, "pace": {"days_per_day": live["days_last_24h"], "measured": measured}}
     target = metadata.get("target")
     if not progress.get("scope_confirmed"):
         scope = " The hindcast period is provisional and not yet confirmed."
@@ -705,7 +749,8 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
 {_schedule(metadata, totals["internal"][1] - totals["internal"][0])}
 {f'<p class="muted">Historical data: {_esc(delivery)}</p>' if delivery else ""}
 <section id="running"><h2>Running now</h2><ul class="items">{_running_items(running, str(progress["generated_at"]))}</ul>
-<p class="muted">Output from a running task is counted after the next directory listing.</p></section>
+<p class="muted">Day counts are refreshed automatically; task status is updated by hand.</p></section>
+{_live_section(live)}
 <section id="years"><h2>Progress by year</h2>
 <p class="muted">Days that have all four products (ocean2d, ocean3d, wrf2d, wrf3d). Select a year for details.
 <span class="key" style="background:var(--all)"></span>all

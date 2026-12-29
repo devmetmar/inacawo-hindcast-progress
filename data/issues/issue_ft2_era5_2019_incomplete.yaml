@@ -1,15 +1,16 @@
 id: issue_ft2_era5_2019_incomplete
-title: ERA5 surface download incomplete for 2019
+title: ERA5 2019 download in progress
 description: >
-  The ERA5 download stopped on 2019-05-08. On 2026-12-29, 1 day of 2019 had all
-  four files, 126 days had surface files only, and the rest had none.
+  The download stopped on 2019-05-08 and was resumed by the restarted campaign.
+  At 2026-12-29T13:08Z, 57 of 365 days had all four files.
 severity: MEDIUM
 impact: >
-  364 of 365 days of 2019 lack forcing, so 2019 cannot start yet.
+  2019 cannot start until its forcing is complete. Current counts are in the
+  Input data table.
 owner: member_02
-status: OPEN
+status: IN_PROGRESS
 opened_date: '2026-12-19'
-next_step: The restarted campaign covers 2019; check the download when it reaches that year.
+next_step: Close this once every 2019 input is complete.
 resolution: null
 related_task_ids: []
 related_run_ids: []

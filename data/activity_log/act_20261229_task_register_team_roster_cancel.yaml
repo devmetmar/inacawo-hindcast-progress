@@ -1,0 +1,10 @@
+id: act_20261229_task_register_team_roster_cancel
+timestamp: '2026-12-29T07:06:19+00:00'
+actor: cawohdcst_ft2
+entity_type: task
+entity_id: task_register_team_roster
+action: status_change
+previous_state: NOT_STARTED
+new_state: CANCELLED
+evidence_reference: null
+notes: Removed from the to-do list at the project owner's request.

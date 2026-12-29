@@ -5,7 +5,7 @@ workflow_stage_id: stage_a_project_preparation
 priority: MEDIUM
 owner: member_01
 reviewer: null
-status: NOT_STARTED
+status: CANCELLED
 start_date: null
 due_date: null
 depends_on: []
@@ -17,5 +17,5 @@ related_dataset_ids: []
 related_period_ids: []
 related_product: null
 completed_date: null
-last_updated: null
-notes: Do not invent names.
+last_updated: '2026-12-29T07:06:19+00:00'
+notes: Removed from the to-do list at the project owner's request.

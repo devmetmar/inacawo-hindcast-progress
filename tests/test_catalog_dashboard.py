@@ -136,9 +136,9 @@ def test_timeline_ordering_known_before_unknown() -> None:
 def test_todo_counts_grouping_and_dataset_links() -> None:
     store = TrackingStore.load(ROOT)
     catalog = build_catalog_view(store)
-    assert catalog["summary"]["outstanding_todos"] == 2
+    assert catalog["summary"]["outstanding_todos"] == 1
     groups = catalog["todo_groups"]
-    assert len(groups["not_started"]) >= 1  # READY + NOT_STARTED
+    assert groups["not_started"] == []  # roster task cancelled
     assert len(groups["completed_recently"]) == 2
 
     linked = tasks_for_dataset(store, "dataset_cls_post_ocean2d")

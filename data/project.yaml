@@ -64,4 +64,7 @@ metadata:
   target:
     run_through: '2026-12-31'
     finish_by: '2027-03-31'
+  pace:
+    days_per_day: 24
+    measured: '2026-12-29'
   historical_delivery: Approved; datasets are in the MANDALA datalake (reported 2026-12-29).

@@ -109,3 +109,8 @@ entries:
     job failure.'
   fix: Restart still needed.
   status: Open
+- date: '2026-12-29'
+  area: Postprocess
+  problem: 'QC of 23,030 files found one unreadable wrf3d file (2016-04-02 06:00, HDF error).'
+  fix: Regenerated from the model output for that hour; it passes the QC.
+  status: Fixed

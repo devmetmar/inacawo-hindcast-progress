@@ -8,6 +8,7 @@ import re
 import sys
 from datetime import date, timedelta
 from itertools import groupby
+from math import ceil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,9 @@ a.card:hover{background:var(--soft)}
 .card .muted{display:block}
 .meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
 .meter i{display:block;height:100%;background:var(--all)}
+.meter.run i{background:var(--run)}
+.schedule{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--line);border-radius:.5rem;
+  padding:.7rem .85rem;margin-top:.6rem}
 ul.items{list-style:none;padding:0;margin:0}
 ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
   padding:.5rem 0;border-bottom:1px solid var(--line)}
@@ -86,6 +90,7 @@ dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
 dd{margin:0}
 @media(max-width:40rem){
   .cards{grid-template-columns:1fr 1fr}
+  .schedule{flex-direction:column;gap:.4rem}
   .card.half.count{grid-column:span 1}
   .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
   .row>.strip,.row>.months{grid-column:2/-1}
@@ -462,9 +467,10 @@ def _group_rows(rows: list[dict]) -> str:
     return "".join(out)
 
 
-def _year_rows(periods: list[dict], coverage: dict) -> tuple[str, dict, set]:
+def _year_rows(periods: list[dict], coverage: dict) -> tuple[str, dict, set, dict]:
     totals = {stream: [0, 0] for stream in _STREAM.values()}
     scans: set[str] = set()
+    years: dict[int, tuple[int, int]] = {}
     rows = []
     for period in sorted(periods, key=lambda p: p["calendar_year"]):
         year = period["calendar_year"]
@@ -483,6 +489,7 @@ def _year_rows(periods: list[dict], coverage: dict) -> tuple[str, dict, set]:
         expected = every.get("expected_count") or (date(year, 12, 31)).timetuple().tm_yday
         totals[stream][0] += present
         totals[stream][1] += expected
+        years[year] = (present, expected)
         if cov.get("scan_date"):
             scans.add(str(cov["scan_date"]))
         label, css = _year_status(period, present, expected)
@@ -529,7 +536,45 @@ def _year_rows(periods: list[dict], coverage: dict) -> tuple[str, dict, set]:
                 "html": html_row,
             }
         )
-    return _group_rows(rows), totals, scans
+    return _group_rows(rows), totals, scans, years
+
+
+def _schedule(metadata: dict, remaining: int) -> str:
+    """Required pace against the measured one. Empty when either is not recorded."""
+    target, pace = metadata.get("target"), metadata.get("pace")
+    if not target or not pace or remaining <= 0:
+        return ""
+    measured = date.fromisoformat(str(pace["measured"]))
+    rate = pace["days_per_day"]
+    left = (date.fromisoformat(str(target["finish_by"])) - measured).days
+    eta = measured + timedelta(days=ceil(remaining / rate))
+    late = left <= 0 or eta > date.fromisoformat(str(target["finish_by"]))
+    tag = '<span class="tag bad">Behind target</span>' if late else '<span class="tag done">On track</span>'
+    need = f", need about {ceil(remaining / left)}" if left > 0 else ""
+    return (
+        f'<div class="schedule">{tag}<div>About <strong>{rate}</strong> model days per day{need} '
+        f'to finish by {_day(target["finish_by"])}. At this pace: <strong>{_day(eta)}</strong>.'
+        f'<div class="muted">{remaining:,} days left, pace measured {_day(measured)}. '
+        "Assumes inputs are ready in time.</div></div></div>"
+    )
+
+
+def _running_card(running: list[dict], years: dict) -> str:
+    """The running year's day count; falls back to a task count."""
+    year = None
+    if len(running) == 1:
+        ids = running[0].get("related_period_ids") or []
+        year = next((y for y in years if f"period_{y}" in ids), None)
+    if year is None:
+        note = "task" if len(running) == 1 else "tasks"
+        inner = f'<span class="stat">{len(running)} <small>{note}</small></span>'
+    else:
+        present, expected = years[year]
+        inner = (
+            f'<span class="stat">{present:,} <small>of {expected:,} days of {year}</small></span>'
+            f'<span class="meter run" aria-hidden="true"><i style="width:{100 * present / expected:.1f}%"></i></span>'
+        )
+    return f'<a class="card half count" href="#running"><span class="muted">Running now</span>{inner}</a>'
 
 
 def _running_items(tasks: list[dict], today: str) -> str:
@@ -557,6 +602,16 @@ def _running_items(tasks: list[dict], today: str) -> str:
     return "".join(items) or '<li class="muted">Nothing is recorded as running.</li>'
 
 
+def _context(item: dict) -> str:
+    """Since when, impact and next step, for entries that record them."""
+    parts = [f'Since {_day(item["opened_date"])}.'] if item.get("opened_date") else []
+    if item.get("impact"):
+        parts.append(str(item["impact"]).strip())
+    if item.get("next_step"):
+        parts.append(f'Next: {item["next_step"]}')
+    return f'<div class="muted">{_esc(" ".join(parts))}</div>' if parts else ""
+
+
 def _open_items(tasks: list[dict], issues: list[dict]) -> str:
     entries = [
         (t.get("priority"), "Task", t, t.get("status")) for t in tasks
@@ -566,7 +621,7 @@ def _open_items(tasks: list[dict], issues: list[dict]) -> str:
         f'<li id="{_esc(item["id"])}">'
         f'<span class="tag {"bad" if rank == "CRITICAL" else "part" if rank == "HIGH" else ""}">'
         f"{_esc(_words(rank))}</span><div>{_esc(item['title'])} "
-        f'<span class="muted">{kind}, {_esc(_words(status).lower())}</span></div></li>'
+        f'<span class="muted">{kind}, {_esc(_words(status).lower())}</span>{_context(item)}</div></li>'
         for rank, kind, item, status in entries
     ) or '<li class="muted">Nothing open.</li>'
 
@@ -591,7 +646,7 @@ def _troubleshooting() -> str:
 
 def render(store: TrackingStore, progress: dict, catalog: dict | None = None) -> str:
     catalog = catalog or build_catalog_view(store)
-    rows, totals, scans = _year_rows(store.periods, catalog.get("day_coverage") or {})
+    rows, totals, scans, years = _year_rows(store.periods, catalog.get("day_coverage") or {})
     running = [t for t in store.tasks if t.get("status") == "RUNNING"]
     todo = [
         t
@@ -605,6 +660,7 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
         return f"{min(years)}\u2013{max(years)}" if years else "no years"
 
     cards = ""
+    as_of = max(scans) if scans else None
     for name, stream_name, key in (
         ("Historical", "historical_baseline", "cls_brazil"),
         ("Hindcast", "remaining_internal", "internal"),
@@ -614,16 +670,14 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
         cards += (
             f'<a class="card half" href="#years"><span class="muted">{name} {span(stream_name)}</span>'
             f'<span class="stat">{present:,} <small>of {expected:,} days have files</small></span>'
-            f'<span class="meter" aria-hidden="true"><i style="width:{share:.1f}%"></i></span></a>'
+            f'<span class="meter" aria-hidden="true"><i style="width:{share:.1f}%"></i></span>'
+            f'<span class="muted">As of {_esc(_day(as_of))}</span></a>'
         )
-    for name, target, value, note in (
-        ("Running now", "running", len(running), "task" if len(running) == 1 else "tasks"),
-        ("Open issues", "open", len(issues), "to resolve"),
-    ):
-        cards += (
-            f'<a class="card half count" href="#{target}"><span class="muted">{name}</span>'
-            f'<span class="stat">{value} <small>{note}</small></span></a>'
-        )
+    cards += _running_card(running, years)
+    cards += (
+        '<a class="card half count" href="#open"><span class="muted">Open issues</span>'
+        f'<span class="stat">{len(issues)} <small>to resolve</small></span></a>'
+    )
     reports = _report_records()
     links = "".join(
         f'<li id="report-{_esc(r["slug"])}"><a href="reports/{_esc(r["slug"])}.html">'
@@ -648,6 +702,7 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
 </header>
 <main>
 <div class="cards">{cards}</div>
+{_schedule(metadata, totals["internal"][1] - totals["internal"][0])}
 {f'<p class="muted">Historical data: {_esc(delivery)}</p>' if delivery else ""}
 <section id="running"><h2>Running now</h2><ul class="items">{_running_items(running, str(progress["generated_at"]))}</ul>
 <p class="muted">Output from a running task is counted after the next directory listing.</p></section>

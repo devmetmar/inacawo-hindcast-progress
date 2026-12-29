@@ -1,5 +1,5 @@
 id: task_2016_hindcast_pipeline
-title: Run 2016 remaining-internal hindcast from f20151231
+title: Hindcast 2016
 description: 'Prepare 2016 inputs and run the 2016 hindcast days in order, warm-started
   from 20151231, with one year orchestrator.
 

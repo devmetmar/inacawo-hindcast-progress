@@ -8,6 +8,8 @@ impact: >
   2017 hindcast days cannot start until the inputs are complete.
 owner: member_02
 status: OPEN
+opened_date: '2026-12-28'
+next_step: Check running jobs and scratch space, then restart the input campaign.
 resolution: null
 related_task_ids: []
 related_run_ids: []

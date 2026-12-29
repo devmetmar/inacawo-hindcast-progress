@@ -50,6 +50,8 @@ python scripts/log_activity.py \
 - Day counts come from `day_presence_YYYY.json` when present, otherwise from the latest `inventory_scan_*.json`. Output from running jobs appears only after a new listing.
 - **Year status**: Running, Blocked and Failed follow the period's `execution_status`. "Files present" and "Partial" follow the day counts. "Verified" and "Accepted" appear only when the period records them.
 - **Troubleshooting record** comes from `data/troubleshooting.yaml`. Add an entry (date, area, problem, fix, status) for each new problem.
+- **QC** of post-processed files: `scripts/qc/qc_postprocessed.py` (read-only). Run it as a Slurm array, not on the login node.
+- The schedule box compares `metadata.pace` with `metadata.target` in `data/project.yaml`. Update `pace` when you re-measure it; it is not calculated automatically.
 - **Running now** and **To do and issues** follow task and issue `status`.
 - Dataset records, workflow stages, metrics and HPC snapshots are not on the page. Read them in `data/` or run `python scripts/compute_progress.py`.
 

@@ -18,6 +18,8 @@
       "type": "string",
       "enum": ["OPEN", "IN_PROGRESS", "BLOCKED", "RESOLVED", "CLOSED"]
     },
+    "opened_date": {"type": ["string", "null"]},
+    "next_step": {"type": ["string", "null"]},
     "resolution": { "type": ["string", "null"] },
     "related_task_ids": {
       "type": "array",

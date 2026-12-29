@@ -1,0 +1,22 @@
+id: issue_ft2_era5_2019_incomplete
+title: ERA5 surface download incomplete for 2019
+description: >
+  The ERA5 surface download stopped at 8 May 2019. On 2026-12-29, 128 of 365
+  days of 2019 were present.
+severity: MEDIUM
+impact: >
+  2019 hindcast days after 8 May cannot start without this forcing.
+owner: member_02
+status: OPEN
+opened_date: '2026-12-19'
+next_step: Restart the ERA5 download for the missing days.
+resolution: null
+related_task_ids: []
+related_run_ids: []
+related_period_ids:
+  - period_2019
+evidence:
+  - type: inventory
+    reference: $CAWO_INPUT/era5
+    notes: Day folder count
+notes: Also listed in the troubleshooting record.

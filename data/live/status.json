@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T21:45:05+00:00",
+ "checked_at": "2026-12-29T22:00:05+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -27,15 +27,15 @@
    "ERA5 pressure": 365,
    "ERA5 waves": 365,
    "GLORYS": 365,
-   "WPS real": 201,
+   "WPS real": 207,
    "SWAN boundary": 365,
    "ROMS forcing": 177
   },
   "2019": {
    "days": 365,
-   "ERA5 surface": 310,
-   "ERA5 pressure": 153,
-   "ERA5 waves": 228,
+   "ERA5 surface": 314,
+   "ERA5 pressure": 156,
+   "ERA5 waves": 232,
    "GLORYS": 365,
    "WPS real": 0,
    "SWAN boundary": 1,
@@ -118,16 +118,22 @@
   },
   "forcing_days": {
    "pending": 181,
-   "running": 8
+   "running": 11
+  },
+  "post2d_days": {
+   "running": 1
+  },
+  "post3d_days": {
+   "running": 1
   },
   "postR2d_days": {
-   "running": 2
+   "running": 3
   },
   "postR3d_days": {
-   "running": 2
+   "running": 1
   },
   "run_real": {
-   "pending": 165,
+   "pending": 159,
    "running": 2
   },
   "y2016": {
@@ -138,5 +144,5 @@
   }
  },
  "scratch_use_percent": 68,
- "days_last_24h": 33
+ "days_last_24h": 32
 }

@@ -87,7 +87,7 @@ def test_dashboard_omits_scope_banner_and_shows_years() -> None:
     assert "overall % suppressed" not in html
     assert "period_2015" not in html  # shows years, not necessarily ids
     assert "2015" in html
-    assert "issue_period_discrepancy" in html
+    assert "issue_period_discrepancy" not in html  # resolved
 
 
 def test_completed_job_not_automatic_acceptance() -> None:

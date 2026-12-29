@@ -3,7 +3,7 @@ calendar_year: 2015
 start_date: '2015-01-01'
 end_date: '2015-12-31'
 stream: remaining_internal
-scope_basis: provisional
+scope_basis: confirmed
 execution_status: COMPLETED
 scientific_status: NOT_VALIDATED
 owner: null
@@ -22,7 +22,7 @@ related_dataset_ids:
 - dataset_internal_post_wrf2d_2015
 - dataset_internal_post_wrf3d_2015
 fully_complete: "NO"
-notes: >
-  Provisional remaining year (OPEN_QUESTIONS Q1). Orchestrator jobs
-  633132/635614/635615/647982/647983/647984 COMPLETED. January 2015 is covered
-  by cawohdcst output. Not VERIFIED, not ACCEPTED.
+notes: 'Provisional remaining year (OPEN_QUESTIONS Q1). Orchestrator jobs 633132/635614/635615/647982/647983/647984
+  COMPLETED. January 2015 is covered by cawohdcst output. Not VERIFIED, not ACCEPTED.
+
+  '

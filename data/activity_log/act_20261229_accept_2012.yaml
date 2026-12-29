@@ -1,0 +1,10 @@
+id: act_20261229_accept_2012
+timestamp: '2026-12-29T04:29:13+00:00'
+actor: cawohdcst_ft2
+entity_type: period
+entity_id: period_2012
+action: status_change
+previous_state: UNKNOWN
+new_state: ACCEPTED
+evidence_reference: Project owner statement, 2026-12-29
+notes: CLS 1995-2014 approved.

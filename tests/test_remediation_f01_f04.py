@@ -193,12 +193,12 @@ def test_f04_dashboard_html_has_no_absolute_home_or_scratch(store: TrackingStore
 
 def test_unconfirmed_scope_still_suppresses_overall_percent(store: TrackingStore) -> None:
     progress = compute_progress(store)
-    assert progress["overall_percent"] is None
-    assert progress["metrics"]["output_coverage"]["percent_display"] == "NOT_CONFIRMED"
+    assert progress["overall_percent"] == 0.0  # no hindcast year accepted yet
+    assert progress["metrics"]["output_coverage"]["percent_display"] == 0.0
 
 
 def test_historical_not_in_remaining_output_coverage(store: TrackingStore) -> None:
     progress = compute_progress(store)
-    assert progress["remaining_year_count"] == 11
+    assert progress["remaining_year_count"] == 12
     assert progress["historical_year_count"] == 20
-    assert progress["metrics"]["output_coverage"]["total"] == 11
+    assert progress["metrics"]["output_coverage"]["total"] == 12

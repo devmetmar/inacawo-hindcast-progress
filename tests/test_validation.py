@@ -33,10 +33,12 @@ def test_repo_data_validates(store: TrackingStore) -> None:
 def test_unique_period_ids(store: TrackingStore) -> None:
     ids = [p["id"] for p in store.periods]
     assert len(ids) == len(set(ids))
-    assert len(store.periods) == 31
+    assert len(store.periods) == 32
 
 
 def test_scope_unconfirmed_suppresses_overall_percent(store: TrackingStore) -> None:
+    store = copy.deepcopy(store)
+    store.project["scope"]["confirmed"] = None
     progress = compute_progress(store)
     assert progress["scope_confirmed"] is False
     assert progress["overall_percent"] is None
@@ -90,7 +92,7 @@ def test_date_consistency_for_periods(store: TrackingStore) -> None:
 
 def test_progress_counts_remaining_years(store: TrackingStore) -> None:
     progress = compute_progress(store)
-    assert progress["remaining_year_count"] == 11  # provisional 2015-2025 inclusive
+    assert progress["remaining_year_count"] == 12  # 2015-2026 inclusive
     assert progress["historical_year_count"] == 20
-    assert len(progress["remaining_execution_buckets"]["NOT_STARTED"]) == 9
+    assert len(progress["remaining_execution_buckets"]["NOT_STARTED"]) == 10
     assert progress["remaining_execution_buckets"]["RUNNING"] == [2016]

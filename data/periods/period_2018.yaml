@@ -1,9 +1,9 @@
 id: period_2018
 calendar_year: 2018
-start_date: "2018-01-01"
-end_date: "2018-12-31"
+start_date: '2018-01-01'
+end_date: '2018-12-31'
 stream: remaining_internal
-scope_basis: provisional
+scope_basis: confirmed
 execution_status: NOT_STARTED
 scientific_status: NOT_VALIDATED
 owner: null
@@ -12,6 +12,7 @@ configuration_id: null
 related_run_ids: []
 related_dataset_ids: []
 fully_complete: "NO"
-notes: >
-  Provisional remaining-year stub. End year 2025 is NOT CONFIRMED
-  (see OPEN_QUESTIONS Q1). No verified production completion recorded.
+notes: 'Provisional remaining-year stub. End year 2025 is NOT CONFIRMED (see OPEN_QUESTIONS
+  Q1). No verified production completion recorded.
+
+  '

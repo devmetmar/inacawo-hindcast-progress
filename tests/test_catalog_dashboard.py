@@ -105,10 +105,13 @@ def test_lifecycle_not_auto_advanced_without_evidence() -> None:
     store = TrackingStore.load(ROOT)
     catalog = build_catalog_view(store)
     assert catalog["summary"]["verified_datasets"] == 0
-    assert catalog["summary"]["accepted_datasets"] == 0
+    assert catalog["summary"]["accepted_datasets"] == 4
     # Directory presence alone must not mark VERIFIED/ACCEPTED
+    # Only the approved historical datasets are ACCEPTED; nothing internal is.
     assert all(
-        r["lifecycle"] not in {"VERIFIED", "ACCEPTED"} for r in catalog["datasets"]
+        r["lifecycle"] not in {"VERIFIED", "ACCEPTED"}
+        for r in catalog["datasets"]
+        if r["origin"] == "internal"
     )
 
 
@@ -133,15 +136,15 @@ def test_timeline_ordering_known_before_unknown() -> None:
 def test_todo_counts_grouping_and_dataset_links() -> None:
     store = TrackingStore.load(ROOT)
     catalog = build_catalog_view(store)
-    assert catalog["summary"]["outstanding_todos"] == 4
+    assert catalog["summary"]["outstanding_todos"] == 2
     groups = catalog["todo_groups"]
     assert len(groups["not_started"]) >= 1  # READY + NOT_STARTED
-    assert len(groups["completed_recently"]) == 0
+    assert len(groups["completed_recently"]) == 2
 
     linked = tasks_for_dataset(store, "dataset_cls_post_ocean2d")
     assert any(t["id"] == "task_historical_inventory_acceptance" for t in linked)
     ocean2d = next(r for r in catalog["datasets"] if r["id"] == "dataset_cls_post_ocean2d")
-    assert ocean2d["todo_count"] >= 1
+    assert ocean2d["todo_count"] == 0  # linked task is completed
 
 
 def test_historical_internal_separation_in_matrix() -> None:
@@ -174,9 +177,9 @@ def test_year_product_matrix_ocean2d_split_folders() -> None:
     row_1996 = next(r for r in catalog["historical_matrix"] if r["year"] == 1996)
     row_2005 = next(r for r in catalog["historical_matrix"] if r["year"] == 2005)
     # Unified ocean2d covers legacy + tm01 trees through 2015-01-31
-    assert row_1996["cells"]["ocean2d"] == "CATALOGUED"
-    assert row_2005["cells"]["ocean2d"] == "CATALOGUED"
-    assert row_2005["cells"]["ocean3d"] in {"CATALOGUED", "INCOMPLETE", "NOT_VERIFIED"}
+    assert row_1996["cells"]["ocean2d"] == "ACCEPTED"
+    assert row_2005["cells"]["ocean2d"] == "ACCEPTED"
+    assert row_2005["cells"]["ocean3d"] in {"ACCEPTED", "CATALOGUED", "INCOMPLETE", "NOT_VERIFIED"}
     ids = {d["id"] for d in store.datasets}
     assert "dataset_cls_post_ocean2d" in ids
     assert "dataset_cls_post_ocean2d_with_tm01" not in ids
@@ -185,7 +188,7 @@ def test_year_product_matrix_ocean2d_split_folders() -> None:
 def test_dashboard_header_omits_scope_and_acceptance_banner() -> None:
     store = TrackingStore.load(ROOT)
     progress = compute_progress(store)
-    assert not progress["scope_confirmed"]
+    assert progress["scope_confirmed"]
     mod = _load_generate()
     catalog = build_catalog_view(store)
     html = mod.render(store, progress, catalog)
@@ -311,15 +314,16 @@ def test_dashboard_year_rows() -> None:
     def row(year: int) -> str:
         return html.split(f'id="year-{year}"', 1)[1].split('class="year"', 1)[0]
 
-    assert html.count('class="year"') == 31
-    assert "Files present" in row(1995) and "365/365" in row(1995)
+    assert html.count('class="year"') == 32
+    assert "Accepted" in row(1995) and "365/365" in row(1995)
     assert "Files present" in row(2015) and "365/365" in row(2015)
     assert "historical (cawohdcst) output" in row(2015)
     assert "Not started" in row(2017)
     for product in ("ocean2d", "ocean3d", "wrf2d", "wrf3d"):
         assert product in row(2015)
-    # Files on disk must never read as verified or accepted.
-    assert ">Verified<" not in html and ">Accepted<" not in html
+    # Files on disk alone must never read as verified or accepted.
+    for year in range(2015, 2027):
+        assert ">Verified<" not in row(year) and ">Accepted<" not in row(year)
 
 
 def test_dashboard_is_a_single_simple_page() -> None:
@@ -329,8 +333,8 @@ def test_dashboard_is_a_single_simple_page() -> None:
     for section in ("running", "years", "open", "reports"):
         assert f'id="{section}"' in html
     assert 'id="task_2016_hindcast_pipeline"' in html
-    assert 'id="task_confirm_scope"' in html
-    assert 'class="tag bad">Critical</span>' in html
+    assert 'id="task_confirm_scope"' not in html  # completed
+    assert 'id="troubleshooting"' in html
     assert "<script" not in html
     assert len(html.encode("utf-8")) < 80_000
 

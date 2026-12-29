@@ -1,0 +1,17 @@
+id: period_2026
+calendar_year: 2026
+start_date: '2026-01-01'
+end_date: '2026-12-31'
+stream: remaining_internal
+scope_basis: confirmed
+execution_status: NOT_STARTED
+scientific_status: NOT_VALIDATED
+owner: null
+reviewer: null
+configuration_id: null
+related_run_ids: []
+related_dataset_ids: []
+fully_complete: "NO"
+notes: 'Added 2026-12-29 when the scope was extended to 2026-12-31.
+
+  '

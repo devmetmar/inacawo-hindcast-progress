@@ -1,0 +1,12 @@
+id: act_20261229_issue_ft2_missing_wave_mean_period_res
+timestamp: '2026-12-29T04:29:13+00:00'
+actor: cawohdcst_ft2
+entity_type: issue
+entity_id: issue_ft2_missing_wave_mean_period
+action: status_change
+previous_state: OPEN
+new_state: RESOLVED
+evidence_reference: Project owner statement, 2026-12-29
+notes: No rerun needed. Every ft2 day checked for 2015 and 2016 has the variable,
+  except the old 20150113 sample, which CLS output covers. CLS output carries it from
+  2002 (file sizes and a 2002 file header); 1995-2001 does not.

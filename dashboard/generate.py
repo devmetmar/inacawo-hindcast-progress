@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from lib.catalog import build_catalog_view  # noqa: E402
-from lib.tracking import TrackingStore, compute_progress  # noqa: E402
+from lib.tracking import TrackingStore, compute_progress, load_yaml  # noqa: E402
 
 _CSS = """
 :root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
@@ -571,6 +571,24 @@ def _open_items(tasks: list[dict], issues: list[dict]) -> str:
     ) or '<li class="muted">Nothing open.</li>'
 
 
+def _troubleshooting() -> str:
+    path = ROOT / "data" / "troubleshooting.yaml"
+    entries = (load_yaml(path) or {}).get("entries", []) if path.is_file() else []
+    entries = sorted(entries, key=lambda e: str(e["date"]), reverse=True)
+    items = "".join(
+        f'<li><span class="tag {"bad" if e["status"] == "Open" else "part" if e["status"] == "Workaround" else "done"}">'
+        f'{_esc(e["status"])}</span><div>{_esc(e["problem"])} <span class="muted">{_esc(e["area"])}, '
+        f'{_esc(_day(e["date"]))}</span><div class="muted">{_esc(e["fix"])}</div></div></li>'
+        for e in entries
+    )
+    still_open = sum(1 for e in entries if e["status"] == "Open")
+    return (
+        f'<section id="troubleshooting"><h2>Troubleshooting record</h2><details>'
+        f"<summary>{len(entries)} records, {still_open} still open</summary>"
+        f'<ul class="items">{items}</ul></details></section>'
+    )
+
+
 def render(store: TrackingStore, progress: dict, catalog: dict | None = None) -> str:
     catalog = catalog or build_catalog_view(store)
     rows, totals, scans = _year_rows(store.periods, catalog.get("day_coverage") or {})
@@ -612,17 +630,25 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
         f'{_inline_md(r["title"])}</a> <span class="muted">{_esc(_day(r["date"])) if r["date"] else ""}</span></li>'
         for r in reports
     )
-    scope = (
-        ""
-        if progress.get("scope_confirmed")
-        else " The 2015\u20132025 scope is provisional and not yet confirmed."
-    )
+    metadata = store.project.get("metadata") or {}
+    target = metadata.get("target")
+    if not progress.get("scope_confirmed"):
+        scope = " The hindcast period is provisional and not yet confirmed."
+    elif target:
+        scope = (
+            f' Target: run through {_day(target["run_through"])}, '
+            f'finished by {_day(target["finish_by"])}.'
+        )
+    else:
+        scope = ""
+    delivery = metadata.get("historical_delivery")
     body = f"""<header>
 <h1>INACAWO Hindcast Progress</h1>
 <div class="muted">Updated {_esc(_day(progress["generated_at"]))}.{scope}</div>
 </header>
 <main>
 <div class="cards">{cards}</div>
+{f'<p class="muted">Historical data: {_esc(delivery)}</p>' if delivery else ""}
 <section id="running"><h2>Running now</h2><ul class="items">{_running_items(running, str(progress["generated_at"]))}</ul>
 <p class="muted">Output from a running task is counted after the next directory listing.</p></section>
 <section id="years"><h2>Progress by year</h2>
@@ -633,6 +659,7 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
 <div class="row head">{_months()}</div>
 {rows}</section>
 <section id="open"><h2>To do and issues</h2><ul class="items">{_open_items(todo, issues)}</ul></section>
+{_troubleshooting()}
 <section id="reports"><h2>Reports</h2>
 <details><summary>{len(reports)} reports, newest first</summary><ul class="items plain">{links}</ul></details></section>
 </main>

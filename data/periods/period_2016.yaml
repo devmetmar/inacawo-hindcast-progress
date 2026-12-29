@@ -1,9 +1,9 @@
 id: period_2016
 calendar_year: 2016
-start_date: "2016-01-01"
-end_date: "2016-12-31"
+start_date: '2016-01-01'
+end_date: '2016-12-31'
 stream: remaining_internal
-scope_basis: provisional
+scope_basis: confirmed
 execution_status: RUNNING
 scientific_status: NOT_VALIDATED
 owner: null
@@ -12,7 +12,7 @@ configuration_id: null
 related_run_ids: []
 related_dataset_ids: []
 fully_complete: "NO"
-notes: >
-  Provisional remaining year (OPEN_QUESTIONS Q1). Execution RUNNING:
-  112 of 366 days complete (to 2016-04-21) at 2026-12-29T03:02Z.
-  Not VERIFIED, not ACCEPTED. Keep 2015.
+notes: 'Execution RUNNING: 113 of 366 days complete (to 2016-04-22). Not VERIFIED,
+  not ACCEPTED. Keep 2015.
+
+  '

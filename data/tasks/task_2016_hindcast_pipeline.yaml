@@ -1,36 +1,39 @@
 id: task_2016_hindcast_pipeline
 title: Run 2016 remaining-internal hindcast from f20151231
-description: >
-  Prepare 2016 inputs and run the 2016 hindcast days in order, warm-started
+description: 'Prepare 2016 inputs and run the 2016 hindcast days in order, warm-started
   from 20151231, with one year orchestrator.
+
+  '
 workflow_stage_id: stage_c_hindcast_execution
 priority: HIGH
 owner: member_02
 reviewer: null
 status: RUNNING
-start_date: "2026-12-22"
+start_date: '2026-12-22'
 due_date: null
 depends_on: []
 evidence:
-  - type: inventory
-    reference: docs/reports/ft2_2016_progress_20261229.md
-    notes: 112 days with full file counts
-  - type: inventory
-    reference: docs/reports/ft2_2016_chunk_progress_20261224.md
-    notes: 2026-12-24 preprocess snapshot; later Q1 forcing completed
-  - type: log
-    reference: $WORK_BASE/logs/hindcast/q1_2016_latest.log
-    notes: 2026-12-25T06:20Z q1_2016 660205; HDCST 20160106; rst 5/91
+- type: inventory
+  reference: docs/reports/ft2_2016_progress_20261229.md
+  notes: 113 days with full file counts
+- type: inventory
+  reference: docs/reports/ft2_2016_chunk_progress_20261224.md
+  notes: 2026-12-24 preprocess snapshot; later Q1 forcing completed
+- type: log
+  reference: $WORK_BASE/logs/hindcast/q1_2016_latest.log
+  notes: 2026-12-25T06:20Z q1_2016 660205; HDCST 20160106; rst 5/91
 completion_criteria:
-  - ERA5 four GRIB parts and waves present for 20160101-20170101
-  - GLORYS files present for 20160101-20170101
-  - Q1 forcing pad 20160101-20160401 on disk
-  - One q1_2016 orchestrator serial HDCAST days 20160101-20160331
+- ERA5 four GRIB parts and waves present for 20160101-20170101
+- GLORYS files present for 20160101-20170101
+- Q1 forcing pad 20160101-20160401 on disk
+- One q1_2016 orchestrator serial HDCAST days 20160101-20160331
 related_dataset_ids: []
 related_period_ids:
-  - period_2016
+- period_2016
 related_product: null
 completed_date: null
-last_updated: "2026-12-29"
-notes: >
-  112 of 366 days complete (to 2016-04-21) at 2026-12-29T03:02Z. Run still active. Not VERIFIED, not ACCEPTED.
+last_updated: '2026-12-29'
+notes: '113 of 366 days complete (to 2016-04-22) at 2026-12-29T04:29Z. Run still active.
+  Not VERIFIED, not ACCEPTED.
+
+  '

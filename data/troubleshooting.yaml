@@ -1,0 +1,111 @@
+entries:
+- date: '2026-10-01'
+  area: Setup
+  problem: Offline installation failed.
+  fix: Installer corrected.
+  status: Fixed
+- date: '2026-10-12'
+  area: Preprocess
+  problem: ROMS initial-condition step could not find its variable definitions and
+    grid.
+  fix: Pointed the tools at the shared files and improved error reporting.
+  status: Fixed
+- date: '2026-10-13'
+  area: Model run
+  problem: Runs and preprocess failed on the DEV1 partition; first-day namelist had
+    unfilled values.
+  fix: Selected network and memory settings per partition; fixed the placeholders.
+  status: Fixed
+- date: '2026-10-14'
+  area: Model run
+  problem: Model hung after start-up on DEV1.
+  fix: Changed the MPI network settings to the proven recipe.
+  status: Fixed
+- date: '2026-10-19'
+  area: Setup
+  problem: Environment setup stopped when an old private environment was missing.
+  fix: Falls back to the shared environment.
+  status: Fixed
+- date: '2026-10-21'
+  area: Tutorials
+  problem: Jupyter login refused connections for trainees.
+  fix: Proxy now waits for the server and stays up.
+  status: Fixed
+- date: '2026-11-25'
+  area: Model run
+  problem: ft2 output for 1 January 2015 did not match CLS.
+  fix: Fixed wave output, binary, warm start and post-processing; 1 to 7 January then
+    matched exactly.
+  status: Fixed
+- date: '2026-12-01'
+  area: Preprocess
+  problem: Atmosphere preprocessing (metgrid) failed for 1 January 2015.
+  fix: Used the CLS atmosphere input files for that day.
+  status: Workaround
+- date: '2026-12-03'
+  area: Output
+  problem: Wave mean period (TM01) missing from ft2 output.
+  fix: Patched wave coupling, rebuilt the model and updated post-processing.
+  status: Fixed
+- date: '2026-12-08'
+  area: Output
+  problem: Two wave length variables differed between ft2 and CLS ocean2d.
+  fix: CLS confirmed they are omitted on purpose; ft2 aligned.
+  status: Fixed
+- date: '2026-12-10'
+  area: Output
+  problem: Post-processed files did not follow the CLS standard.
+  fix: Aligned cadence, variables, rainfall totals and file names.
+  status: Fixed
+- date: '2026-12-19'
+  area: Download
+  problem: ERA5 surface download for 2016-2025 stopped at 8 May 2019.
+  fix: Download restarted by the later input campaign; 2019 still incomplete.
+  status: Open
+- date: '2026-12-23'
+  area: Download
+  problem: ERA5 pressure-level download failed on a network error (11 August 2016).
+  fix: Downloaded only the missing day.
+  status: Fixed
+- date: '2026-12-25'
+  area: Preprocess
+  problem: Ocean initial-condition jobs were killed for running out of memory.
+  fix: Limited parallel tasks and skipped finished days.
+  status: Fixed
+- date: '2026-12-25'
+  area: Storage
+  problem: 2016 keeps all files and could fill the shared scratch disk.
+  fix: Added a free-space check; from 29 December it stops above 95% use.
+  status: Fixed
+- date: '2026-12-28'
+  area: Preprocess
+  problem: ocnG forcing failed for all 2017 days (wrong Python, missing xarray).
+  fix: Put the hindcast environment first in PATH.
+  status: Fixed
+- date: '2026-12-28'
+  area: Model run
+  problem: 2016 job stopped whenever one step failed.
+  fix: The year job now resubmits missing steps and keeps running.
+  status: Fixed
+- date: '2026-12-28'
+  area: Model run
+  problem: Model runs were retried every 30 seconds before forcing was ready.
+  fix: Waits for both forcing days and a 5 minute cool-down.
+  status: Fixed
+- date: '2026-12-28'
+  area: Model run
+  problem: A retry after a preempted run failed because the backup folder was not
+    empty.
+  fix: Each retry now uses a new backup folder.
+  status: Fixed
+- date: '2026-12-28'
+  area: Cluster
+  problem: Job scheduler (Slurm controller) was down.
+  fix: Cluster service recovered; scheduler answered again on 29 December.
+  status: Resolved
+- date: '2026-12-28'
+  area: Preprocess
+  problem: '2017 input campaign stopped: monitoring treated the scheduler outage as
+    job failure.'
+  fix: Restart still needed.
+  status: Open

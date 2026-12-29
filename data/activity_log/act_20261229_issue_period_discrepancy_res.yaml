@@ -1,0 +1,10 @@
+id: act_20261229_issue_period_discrepancy_res
+timestamp: '2026-12-29T04:29:13+00:00'
+actor: cawohdcst_ft2
+entity_type: issue
+entity_id: issue_period_discrepancy
+action: status_change
+previous_state: OPEN
+new_state: RESOLVED
+evidence_reference: Project owner statement, 2026-12-29
+notes: Period confirmed as 1995 to 2026.

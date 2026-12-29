@@ -3,7 +3,7 @@
  "basis": "file_counts",
  "source_inventory": "$CAWO_POST",
  "year": 2016,
- "notes": "Days with full file counts per product (ocean2d 24, ocean3d 8, wrf2d 8, wrf3d 8) at 2026-12-29T03:02Z. The 2016 run was still active. Not integrity VERIFIED.",
+ "notes": "Days with full file counts per product (ocean2d 24, ocean3d 8, wrf2d 8, wrf3d 8) at 2026-12-29T04:29Z. The 2016 run was still active. Not integrity VERIFIED.",
  "streams": {
   "cls_brazil": {
    "ocean2d": [],
@@ -124,7 +124,8 @@
     "20160418",
     "20160419",
     "20160420",
-    "20160421"
+    "20160421",
+    "20160422"
    ],
    "ocean3d": [
     "20160101",
@@ -238,7 +239,8 @@
     "20160418",
     "20160419",
     "20160420",
-    "20160421"
+    "20160421",
+    "20160422"
    ],
    "wrf2d": [
     "20160101",
@@ -352,7 +354,9 @@
     "20160418",
     "20160419",
     "20160420",
-    "20160421"
+    "20160421",
+    "20160422",
+    "20160423"
    ],
    "wrf3d": [
     "20160101",
@@ -466,7 +470,9 @@
     "20160418",
     "20160419",
     "20160420",
-    "20160421"
+    "20160421",
+    "20160422",
+    "20160423"
    ]
   }
  }

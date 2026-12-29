@@ -69,8 +69,8 @@
 
 | ID | Resolution | Date | Decided by |
 |----|------------|------|------------|
-| Q1 | *Unresolved* | | |
-| Q2 | *Unresolved* | | |
+| Q1 | 2015-01-01 to 2026-12-31; finish by end of Q1 2027 | 2026-12-29 | Project owner |
+| Q2 | CLS 1995–2014 approved; in the MANDALA datalake | 2026-12-29 | Project owner |
 | Q3 | *Unresolved* | | |
 | Q4 | *Unresolved* | | |
 | Q5 | *Unresolved* | | |

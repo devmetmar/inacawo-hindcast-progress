@@ -1,0 +1,10 @@
+id: act_20261229_task_confirm_scope_done
+timestamp: '2026-12-29T04:29:13+00:00'
+actor: cawohdcst_ft2
+entity_type: task
+entity_id: task_confirm_scope
+action: status_change
+previous_state: RUNNING
+new_state: COMPLETED
+evidence_reference: Project owner statement, 2026-12-29
+notes: 'Scope confirmed: 2015-01-01 to 2026-12-31, finish by end of Q1 2027.'

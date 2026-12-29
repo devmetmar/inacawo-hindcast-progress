@@ -1,0 +1,10 @@
+id: act_20261229_issue_uneven_historical_products_res
+timestamp: '2026-12-29T04:29:13+00:00'
+actor: cawohdcst_ft2
+entity_type: issue
+entity_id: issue_uneven_historical_products
+action: status_change
+previous_state: OPEN
+new_state: RESOLVED
+evidence_reference: Project owner statement, 2026-12-29
+notes: CLS 1995-2014 approved; datasets in the MANDALA datalake.

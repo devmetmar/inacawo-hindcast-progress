@@ -1,24 +1,27 @@
 id: task_confirm_scope
 title: Confirm final hindcast simulation period
-description: >
-  Resolve OPEN_QUESTIONS Q1 (2015-2024 vs 2015-2025 or other exact dates)
+description: 'Resolve OPEN_QUESTIONS Q1 (2015-2024 vs 2015-2025 or other exact dates)
   and record scope.confirmed in data/project.yaml.
+
+  '
 workflow_stage_id: stage_a_project_preparation
 priority: CRITICAL
 owner: member_01
 reviewer: member_01
-status: READY
-start_date: "2026-11-23"
+status: COMPLETED
+start_date: '2026-11-23'
 due_date: null
 depends_on: []
 evidence: []
 completion_criteria:
-  - Owner decision recorded in OPEN_QUESTIONS.md Resolutions
-  - data/project.yaml scope.confirmed populated
-  - Activity log entry created
+- Owner decision recorded in OPEN_QUESTIONS.md Resolutions
+- data/project.yaml scope.confirmed populated
+- Activity log entry created
 related_dataset_ids: []
 related_period_ids: []
 related_product: null
-completed_date: null
-last_updated: "2026-11-23"
-notes: Blocking authoritative completion percentages.
+completed_date: '2026-12-29'
+last_updated: '2026-12-29'
+notes: 'Scope confirmed: 2015-01-01 to 2026-12-31, finish by end of Q1 2027.
+
+  '

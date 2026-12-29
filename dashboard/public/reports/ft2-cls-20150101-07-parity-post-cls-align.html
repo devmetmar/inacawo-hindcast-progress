@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>FT2 vs CLS parity, 2015-01-01 through 2015-01-07, after CLS alignment</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
+  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
+  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:1.45rem;margin:0;line-height:1.25}
+h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:.86rem}
+.warn{color:var(--part);font-weight:600}
+.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
+  color:inherit;text-decoration:none}
+a.card:hover{background:var(--soft)}
+.card.half{grid-column:span 2}
+.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
+.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.card .muted{display:block}
+.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;background:var(--all)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.items.plain li{display:block}
+.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.tag.done{background:var(--done-bg);color:var(--done)}
+.tag.run{background:var(--run-bg);color:var(--run)}
+.tag.part{background:var(--part-bg);color:var(--part)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
+details.year,details.group{border-bottom:1px solid var(--line)}
+details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
+.row strong{white-space:nowrap}
+.row::-webkit-details-marker{display:none}
+.row::before{content:"\25B8";color:var(--muted)}
+details[open]>.row::before{content:"\25BE"}
+.row:hover{background:var(--soft)}
+.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
+.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
+.head{padding:0}
+.head::before{content:""}
+.head .months{grid-column:5}
+.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
+.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
+.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
+footer{margin-top:2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre code{overflow-wrap:normal}
+img{max-width:100%;height:auto;background:#fff}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dd{margin:0}
+@media(max-width:40rem){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.half.count{grid-column:span 1}
+  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+  .row>.strip,.row>.months{grid-column:2/-1}
+  .detail{padding-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
+  .product>span:empty:not([class]){display:none}
+  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to progress</a></p><h1>FT2 vs CLS parity, 2015-01-01 through 2015-01-07, after CLS alignment</h1><dl><dt>Date</dt><dd>2026-12-10</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators; CLS/BMKG reviewers</dd><dt>Claim level</dt><dd>reported (computed from NetCDF outputs by Slurm jobs <code>633297</code> and <code>633382</code>)</dd><dt>Status</dt><dd>Supersedes the 2026-11-25 chain-divergence finding in <a href="reports/ft2-cls-20150101-identity.html"><code>ft2_cls_20150101_identity.md</code></a>. Not catalog VERIFIED and not scientifically ACCEPTED.</dd></dl><h4>Run</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Rerun job</td><td><code>633132</code> (<code>jan2015_w1_cls</code>, DEV1). Log: <code>logs/hindcast/jan2015_w1_cls_align_latest.log</code>. Final marker <code>JAN2015_W1_CLS_ALIGN_OK</code></td></tr><tr><td>Warm start</td><td><code>f20141231</code> triad on ft2 (5952 <code>wrfrst</code>, 672 <code>swan_rst</code>, 14 GiB ROMS restart). Binary <code>no_ramp_tides/coawstM</code> md5 <code>e9a23c3f…</code></td></tr><tr><td>Postprocess</td><td><code>inacawo-iht</code> commit <code>9d3f66f</code> (CLS-aligned <code>ocean2d</code>, <code>ocean3d</code>, <code>wrf2d</code>, <code>wrf3d</code>)</td></tr><tr><td>Raw TM01 check</td><td><code>Pwave_bot</code> present in first and last history record of each day 2015-01-01 to 2015-01-07</td></tr><tr><td>Comparison job</td><td><code>633297</code> (<code>compare_ft2_cls_jan2015_w1.py</code>). Summary: <code>logs/compare/jan2015_w1_cls_parity_summary.json</code></td></tr><tr><td>Plot job</td><td><code>633382</code> (<code>plot_jan2015_w1.py</code>). Stats: <code>logs/compare/jan2015_w1_plot_stats.json</code></td></tr></tbody></table></div>
+<h4>File counts and schema parity</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Product</th><th scope="col">Matched files</th><th scope="col">Expected</th><th scope="col">Schema and metadata diffs</th></tr></thead><tbody><tr><td><code>ocean2d</code> (<code>ocean2d_with_tm01</code> on CLS)</td><td>168</td><td>168</td><td>0</td></tr><tr><td><code>ocean3d</code></td><td>56</td><td>56</td><td>0</td></tr><tr><td><code>wrf2d</code></td><td>56</td><td>56</td><td>0</td></tr><tr><td><code>wrf3d</code></td><td>56</td><td>56</td><td>0</td></tr></tbody></table></div>
+<p>Schema covers filenames, dimensions, variable set, dtype, dimensions per variable, <code>standard_name</code>, <code>long_name</code>, <code>units</code>, <code>var_desc</code>, and global attributes (<code>NVARS</code>, <code>VAR-LIST</code>, <code>NCOLS</code>, <code>NROWS</code>, <code>NLAYS</code>). The first and last matched file of each product were compared. One ocean2d file was also checked header-by-header with <code>ncdump -h</code>: 0 differing lines.</p>
+<h4>Numeric parity</h4>
+<p>Every matched file for every variable in the four products was compared pointwise on finite points valid in both files (<strong>17,202,481,976</strong> valid <code>float32</code> values across 336 postprocessed files, plus raw model outputs in <code>notebooks/compare_ft2_cls_20150101.ipynb</code>).</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Product</th><th scope="col">Files</th><th scope="col">Variables</th><th scope="col">Valid <code>float32</code> points</th><th scope="col">Bias (all)</th><th scope="col">RMSE (all)</th><th scope="col">Max abs diff (all)</th><th scope="col">Pearson corr</th></tr></thead><tbody><tr><td><code>ocean2d</code></td><td>168</td><td>18</td><td>6,445,135,872</td><td>0</td><td>0</td><td>0</td><td>1.000000</td></tr><tr><td><code>ocean3d</code></td><td>56</td><td>5</td><td>4,392,036,496</td><td>0</td><td>0</td><td>0</td><td>1.000000</td></tr><tr><td><code>wrf2d</code></td><td>56</td><td>13</td><td>1,924,395,928</td><td>0</td><td>0</td><td>0</td><td>1.000000</td></tr><tr><td><code>wrf3d</code></td><td>56</td><td>5</td><td>4,440,913,680</td><td>0</td><td>0</td><td>0</td><td>1.000000</td></tr><tr><td><strong>Total</strong></td><td><strong>336</strong></td><td><strong>41</strong></td><td><strong>17,202,481,976</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>1.000000</strong></td></tr></tbody></table></div>
+<p>Includes <code>sea_surface_wave_mean_period</code> and <code>ACCUM_PCP_TOT</code>, both of which carry the CLS-aligned definitions.</p>
+<p>Raw output comparison (<code>notebooks/compare_ft2_cls_20150101.ipynb</code>, job <code>633458</code>, exact Nov 25 panel layout) also shows 0 bias, 0 RMSE, and correlation 1.0 across all 168 hours for surface ocean fields (1,874,969 wet points/hour × 168 hours × 5 fields ≈ 1.57 billion points) and 10 m WRF wind. Spot check on <code>cawo_g2.8.0_his_20150103_12_00002.nc</code> confirms 3D <code>temp</code> and <code>salt</code> (<code>70 × 1128 × 2038</code> = 160,920,480 points each) plus <code>Hwave</code>, <code>zeta</code>, and <code>Pwave_bot</code> are bitwise identical (<code>np.array_equal == True</code>, <code>maxabs = 0.0</code>).</p>
+<h4>Time series and spatial plots</h4>
+<p>Regenerated from the same 2015-01-01 to 2015-01-07 data:</p>
+<ul><li><code>dashboard/public/reports/ft2_cls_20150101_timeseries.png</code>: hourly ocean2d domain means for 168 hours (SWH, mean wave period, surface current speed, surface temperature, zeta). FT2 and CLS overlap in every panel.</li><li><code>dashboard/public/reports/ft2_cls_20150101_wind_timeseries.png</code>: 3-hourly 10 m wind speed (56 samples). FT2 and CLS overlap.</li><li><code>dashboard/public/reports/ft2_cls_2015010[1-7]_spatial.png</code>: day-mean SWH maps for FT2 and CLS, with an absolute-difference panel. The difference is 0 for all seven days.</li></ul>
+<p>Maximum hourly domain-mean absolute difference: 0.0 for SWH, mean period, speed, SST, and zeta. Maximum 10 m wind speed difference: 0.0 m/s.</p>
+<h4>Interpretation</h4>
+<ul><li>The CLS-aligned FT2 postprocess and the rerun reproduce the CLS <code>ocean2d_with_tm01</code>, <code>ocean3d</code>, <code>wrf2d</code>, and <code>wrf3d</code> values exactly for 2015-01-01 to 2015-01-07, with zero diff on every checked metric.</li><li>This replaces the 2026-11-25 finding that the FT2 chain was not identical to CLS. That finding predates the TM01 binary fix, the warm-start restaging, and the postprocess alignment in <code>9d3f66f</code>.</li><li>Claim scope: this is a reported numeric and metadata comparison of the 7-day outputs. It is not an integrity verification and not a scientific acceptance.</li></ul>
+<h4>Why the result is identical (provenance check, 2026-12-10)</h4>
+<p>The identical result is real. The rerun wrote new files today, and the comparison read those files. It is not a copy of CLS output and not a comparison of the same path. Three checks support this:</p>
+<ul><li><strong>The model ran.</strong> <code>log_run_633159.out</code> (f20150103) shows <code>WRF: SUCCESS COMPLETE</code>, and history files were written at roughly one-minute intervals from 05:00 UTC. The FT2 raw history paths and md5 differ from CLS.</li><li><strong>Raw ROMS history matches CLS.</strong> For <code>cawo_g2.8.0_his_20150103_12_00002.nc</code>, the values of <code>Hwave</code>, <code>temp</code>, <code>salt</code>, <code>zeta</code>, and <code>Pwave_bot</code> are identical (max abs diff 0). The file header differs only in path strings (<code>file</code>, <code>rst_file</code>, <code>ini_file</code>, <code>bry_file_01</code>). The byte difference is in those paths.</li><li><strong>Same binary, same start state, same forcing.</strong> The run uses the same patched <code>coawstM</code> (md5 <code>e9a23c3f…</code>) and the <code>f20141231</code> restart. The FT2 forcing files in <code>cawo_input/roms_forcing/</code> are dated 2026-07-13, before this run, so they were staged earlier rather than regenerated. The 2026-11-25 identity report records that the 20141231 triad and the Jan 1 atmospheric inputs were copied from the CLS run.</li></ul>
+<p>Interpretation: the model is deterministic, so the same binary, restart, and forcing reproduce CLS bit for bit. This shows the FT2 pipeline reproduces the CLS delivery. It does not independently validate the model against observations, because the starting state and forcing are CLS-derived. The earlier 2026-11-25 divergence came from the pre-fix setup (no <code>Pwave_bot</code>, older binary, and warm start before restaging). It is gone after the rerun.</p>
+<p>Limitation: I could not confirm byte equality of the FT2 forcing files with the CLS-side source, because the expected CLS <code>roms_forcing/f20150103</code> path does not exist on <code>$SCRATCH_HISTORICAL</code>.</p>
+<h4>Open items</h4>
+<ul><li>The previous report (<code>ft2_cls_20150101_identity.md</code>) still describes the pre-fix chain and is kept for history.</li><li>Scientific acceptance of the 2015 remaining stream is not yet recorded in the catalog.</li></ul>
+</body>
+</html>

@@ -1,8 +1,8 @@
 id: task_2016_hindcast_pipeline
 title: Run 2016 remaining-internal hindcast from f20151231
 description: >
-  Download missing 2016 ERA5 PL/waves and GLORYS, stage WPS/SWAN/ROMS, then
-  submit six CLS-aligned two-month DEV1 jobs warm-started from 20151231.
+  Prepare 2016 inputs and run the 2016 hindcast days in order, warm-started
+  from 20151231, with one year orchestrator.
 workflow_stage_id: stage_c_hindcast_execution
 priority: HIGH
 owner: member_02
@@ -12,6 +12,9 @@ start_date: "2026-12-22"
 due_date: null
 depends_on: []
 evidence:
+  - type: inventory
+    reference: docs/reports/ft2_2016_progress_20261229.md
+    notes: 112 days with full file counts
   - type: inventory
     reference: docs/reports/ft2_2016_chunk_progress_20261224.md
     notes: 2026-12-24 preprocess snapshot; later Q1 forcing completed
@@ -28,7 +31,6 @@ related_period_ids:
   - period_2016
 related_product: null
 completed_date: null
-last_updated: "2026-12-25"
+last_updated: "2026-12-29"
 notes: >
-  Task RUNNING: single q1_2016 orchestrator; Q1 rst 5/91 at 2026-12-25T06:20Z.
-  Q2–Q4 not started. Not VERIFIED, not ACCEPTED.
+  112 of 366 days complete (to 2016-04-21) at 2026-12-29T03:02Z. Run still active. Not VERIFIED, not ACCEPTED.

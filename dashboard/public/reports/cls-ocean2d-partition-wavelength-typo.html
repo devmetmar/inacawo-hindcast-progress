@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>CLS ocean2d missing partition wavelengths — `W1PT` vs `WlPT` remap typo</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
+  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
+  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:1.45rem;margin:0;line-height:1.25}
+h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:.86rem}
+.warn{color:var(--part);font-weight:600}
+.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
+  color:inherit;text-decoration:none}
+a.card:hover{background:var(--soft)}
+.card.half{grid-column:span 2}
+.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
+.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.card .muted{display:block}
+.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;background:var(--all)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.items.plain li{display:block}
+.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.tag.done{background:var(--done-bg);color:var(--done)}
+.tag.run{background:var(--run-bg);color:var(--run)}
+.tag.part{background:var(--part-bg);color:var(--part)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
+details.year,details.group{border-bottom:1px solid var(--line)}
+details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
+.row strong{white-space:nowrap}
+.row::-webkit-details-marker{display:none}
+.row::before{content:"\25B8";color:var(--muted)}
+details[open]>.row::before{content:"\25BE"}
+.row:hover{background:var(--soft)}
+.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
+.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
+.head{padding:0}
+.head::before{content:""}
+.head .months{grid-column:5}
+.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
+.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
+.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
+footer{margin-top:2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre code{overflow-wrap:normal}
+img{max-width:100%;height:auto;background:#fff}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dd{margin:0}
+@media(max-width:40rem){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.half.count{grid-column:span 1}
+  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+  .row>.strip,.row>.months{grid-column:2/-1}
+  .detail{padding-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
+  .product>span:empty:not([class]){display:none}
+  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to progress</a></p><h1>CLS ocean2d missing partition wavelengths — <code>W1PT</code> vs <code>WlPT</code> remap typo</h1><dl><dt>Date</dt><dd>2026-12-08 (resolved 2026-12-10)</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators; CLS/BMKG reviewers</dd><dt>Claim level</dt><dd>reported (NetCDF headers + postprocess source inspection + CLS confirmation)</dd><dt>Status</dt><dd><strong>Resolved (2026-12-10).</strong> Francisco Dos Santos (CLS) confirmed that omitting <code>wind_sea_wlen</code> and <code>prim_swell_wlen</code> from <code>ocean2d_with_tm01</code> was intentional per the BMKG SWAN surface technical specification (13 SWAN surface variables + 5 ocean surface variables + 3 coordinate/grid = <code>NVARS=21</code>). FT2 <code>inacawo-iht</code> (<code>postprocess/post_roms2d/post_roms2d_xesmf.py</code>, commit <code>9d3f66f</code>) has been aligned to CLS by removing <code>WlPT01</code>/<code>WlPT02</code> from <code>WAVE_REMAP</code>.</dd></dl><h4>1. Observation</h4>
+<p>Header comparison of postprocessed ocean2d:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Side</th><th scope="col">Sample</th><th scope="col"><code>wind_sea_wlen</code> / <code>prim_swell_wlen</code></th></tr></thead><tbody><tr><td>CLS <code>ocean2d_with_tm01</code></td><td>2013-01-15, 2014-01-15, 2015-01-13</td><td><strong>absent</strong></td></tr><tr><td>ft2 <code>cawo_post/ocean2d</code></td><td>2015-02-15 (TM01 production)</td><td><strong>present</strong></td></tr></tbody></table></div>
+<p>All other CLS ocean2d variables (including partition Hs/period/dir and <code>sea_surface_wave_mean_period</code>) are present on both sides for those samples. Raw ROMS history on <strong>both</strong> CLS and ft2 contains <code>WlPT01</code> and <code>WlPT02</code> (Average wave length of partitions 01/02).</p>
+<h4>2. Root cause</h4>
+<p>Postprocess <code>WAVE_REMAP</code> in CLS vs ft2:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Source</th><th scope="col">Keys for wavelengths</th></tr></thead><tbody><tr><td>CLS <code>$SCRATCH_HISTORICAL/data/home_cawohdcst/postprocess/post_roms2d_xesmf.py</code></td><td><code>&quot;W1PT01&quot;</code> / <code>&quot;W1PT02&quot;</code> (<strong>digit 1</strong>)</td></tr><tr><td>ft2 <code>inacawo-iht/postprocess/post_roms2d/post_roms2d_xesmf.py</code></td><td><code>&quot;WlPT01&quot;</code> / <code>&quot;WlPT02&quot;</code> (<strong>letter l</strong>)</td></tr></tbody></table></div>
+<p>ROMS history variable names use letter <strong>l</strong> (<code>WlPT*</code>). The CLS remap keys never match, so those fields are silently skipped even though the script still declares output attribute metadata for <code>wind_sea_wlen</code> / <code>prim_swell_wlen</code>. ft2 maps the real names and writes the fields.</p>
+<p>This is a <strong>postprocess delivery gap</strong>, not a model-output gap. Raw <code>WlPT01</code>/<code>WlPT02</code> remain available for re-postprocessing if CLS or BMKG want those wavelengths backfilled.</p>
+<h4>3. Scope (what we can say)</h4>
+<ul><li>Affects CLS <strong>postprocessed ocean2d</strong> produced with that remapper.</li><li>Spot-checked 2013–2015 <code>ocean2d_with_tm01</code> on the mounted scratch: no</li></ul>
+<p>wavelength vars; other partition fields and TM01 present.</p>
+<ul><li>Earlier CLS <code>ocean2d_with_tm01</code> years were not all visible under the</li></ul>
+<p>roots checked on 2026-12-03/08 (see inventory report); do not invent coverage for unmounted years.</p>
+<ul><li>ocean3d / wrf2d / wrf3d variable inventories match between CLS and ft2</li></ul>
+<p>production samples (no analogous extras).</p>
+<h4>4. Operator implications</h4>
+<ul><li>Keep ft2 <code>WlPT*</code> → wavelength mapping unless BMKG asks to drop them.</li><li>Optionally notify CLS that fixing <code>W1PT</code> → <code>WlPT</code> in their remapper</li></ul>
+<p>would allow regenerating ocean2d wavelengths from existing raw history without a model rerun.</p>
+<ul><li>Do not change catalog <code>integrity_status</code> / <code>validation_status</code> from this</li></ul>
+<p>report alone.</p>
+<h4>References</h4>
+<ul><li><code>docs/reports/cls_vs_ft2_output_comparison.md</code></li><li><code>docs/reports/francisco_reply_wave_mean_period_draft.md</code></li><li>ft2: <code>inacawo-iht/postprocess/post_roms2d/post_roms2d_xesmf.py</code></li><li>CLS: <code>$SCRATCH_HISTORICAL/data/home_cawohdcst/postprocess/post_roms2d_xesmf.py</code></li></ul>
+</body>
+</html>

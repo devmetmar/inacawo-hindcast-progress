@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>CLS vs ft2 output comparison — what exists on `cawohdcst`, what is missing on `cawohdcst_ft2`</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
+  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
+  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:1.45rem;margin:0;line-height:1.25}
+h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:.86rem}
+.warn{color:var(--part);font-weight:600}
+.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
+  color:inherit;text-decoration:none}
+a.card:hover{background:var(--soft)}
+.card.half{grid-column:span 2}
+.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
+.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.card .muted{display:block}
+.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;background:var(--all)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.items.plain li{display:block}
+.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.tag.done{background:var(--done-bg);color:var(--done)}
+.tag.run{background:var(--run-bg);color:var(--run)}
+.tag.part{background:var(--part-bg);color:var(--part)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
+details.year,details.group{border-bottom:1px solid var(--line)}
+details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
+.row strong{white-space:nowrap}
+.row::-webkit-details-marker{display:none}
+.row::before{content:"\25B8";color:var(--muted)}
+details[open]>.row::before{content:"\25BE"}
+.row:hover{background:var(--soft)}
+.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
+.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
+.head{padding:0}
+.head::before{content:""}
+.head .months{grid-column:5}
+.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
+.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
+.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
+footer{margin-top:2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre code{overflow-wrap:normal}
+img{max-width:100%;height:auto;background:#fff}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dd{margin:0}
+@media(max-width:40rem){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.half.count{grid-column:span 1}
+  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+  .row>.strip,.row>.months{grid-column:2/-1}
+  .detail{padding-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
+  .product>span:empty:not([class]){display:none}
+  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to progress</a></p><h1>CLS vs ft2 output comparison — what exists on <code>cawohdcst</code>, what is missing on <code>cawohdcst_ft2</code></h1><dl><dt>Date</dt><dd>2026-12-03</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators; CLS/BMKG hindcast reviewers</dd><dt>Claim level</dt><dd>reported</dd><dt>Status</dt><dd>Read-only inventory on 2026-12-03: directory names, file counts, and</dd></dl><p>NetCDF header (<code>ncdump -h</code>) variable lists only. Nothing here is integrity VERIFIED or scientifically ACCEPTED. Directory presence ≠ created-with-provenance ≠ verified ≠ accepted (see <code>docs/progress_metrics.md</code>). This report compares *output inventories*; the numeric ft2-vs-CLS identity check for 2015-01-01..07 is in <code>ft2_cls_20150101_identity.md</code>, and the fix plan for the one model-level gap found here is tracked separately (wave mean period, manual rev01 §2.2).</p>
+<h4>1. Purpose and method</h4>
+<p>Answer one question before any fix is applied: <strong>which outputs that exist on the CLS account (<code>cawohdcst</code>) are missing on the ft2 account (<code>cawohdcst_ft2</code>), and which can be recovered without rerunning the model?</strong></p>
+<p>Roots checked (portable placeholders; CLS roots read-only):</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Side</th><th scope="col">Roots checked</th></tr></thead><tbody><tr><td>CLS</td><td><code>$SCRATCH_HISTORICAL/data/postprocessed/{ocean2d,ocean2d_with_tm01,ocean3d,wrf2d,wrf3d,tm01,tm01_vs_era5,roms_rst}</code>, <code>$SCRATCH_HISTORICAL/data/cawo_hindcast_outputs</code>, <code>$SCRATCH_HISTORICAL/data/cawo_hindcast_run</code>, <code>$SCRATCH_HISTORICAL/data/hindcast_comparison</code></td></tr><tr><td>ft2</td><td><code>$CAWO_HINDCAST_BASE/cawo_output</code>, <code>$CAWO_HINDCAST_BASE/cawo_post/{ocean2d,ocean3d,wrf2d,wrf3d}</code>, <code>$CAWO_HINDCAST_BASE/cawo_hindcast_run</code>, <code>$CAWO_HINDCAST_BASE/validation</code></td></tr></tbody></table></div>
+<p>Method: count <code>fYYYYMMDD</code> day directories and files per day; compare variable inventories from <code>ncdump -h</code> on sample files for the same calendar day (2015-01-13 postprocessed; raw history 2015-01-15 CLS vs 2015-02-15 ft2 — variable inventory only, not values). Counts below are as found on 2026-12-03, which in two places differs from the 2026-11-23 catalog manifest (<code>data/manifests/inventory_scan_20261123.json</code>); both numbers are reported and the difference is flagged, not resolved.</p>
+<h4>2. Coverage summary</h4>
+<h5>2.1 CLS (<code>cawohdcst</code>), as found 2026-12-03</h5>
+<div class="table-wrap"><table><thead><tr><th scope="col">Product</th><th scope="col">Day dirs</th><th scope="col">Span found</th><th scope="col">Files/day (sample)</th><th scope="col">Note</th></tr></thead><tbody><tr><td><code>postprocessed/ocean3d</code></td><td>7336</td><td>1995-01-01 .. 2015-01-31</td><td>8–9</td><td>matches catalog</td></tr><tr><td><code>postprocessed/wrf2d</code></td><td>7336</td><td>1995-01-01 .. 2015-01-31</td><td>8</td><td>matches catalog</td></tr><tr><td><code>postprocessed/wrf3d</code></td><td>7336</td><td>1995-01-01 .. 2015-01-31</td><td>8</td><td>matches catalog</td></tr><tr><td><code>postprocessed/roms_rst</code></td><td>7336</td><td>1995-01-01 .. 2015-01-31</td><td>1</td><td>archived ROMS restarts, ~14 GiB/day per catalog</td></tr><tr><td><code>postprocessed/ocean2d_with_tm01</code></td><td><strong>761</strong></td><td><strong>2013-01-01 .. 2015-01-31</strong></td><td>24</td><td>catalog (2026-11-23) recorded <strong>4779</strong> days, 2002-01-01 .. 2015-01-31 — earlier years <strong>not found</strong> under the roots checked today; status UNKNOWN (moved/archived/not mounted — unresolved)</td></tr><tr><td><code>postprocessed/ocean2d</code> (legacy)</td><td><strong>0</strong></td><td>—</td><td>—</td><td>only <code>ls_ocean2d_YYYY.txt</code> inventory listings remain; catalog recorded 2557 days, 1995-01-01 .. 2001-12-31 — same unresolved discrepancy</td></tr><tr><td><code>postprocessed/tm01</code> (standalone)</td><td>2239</td><td>2002-01-01 .. 2008-02-17</td><td>24</td><td>single variable <code>tm01</code> (old native-SWAN method)</td></tr><tr><td><code>postprocessed/tm01_vs_era5</code></td><td>—</td><td>yearly files 2002 .. 2007</td><td>30 files</td><td>points/stats/timeseries/scatter CSV+PNG vs ERA5</td></tr><tr><td><code>hindcast_comparison/</code></td><td>—</td><td>—</td><td>8 suites</td><td>AVISO, GDP, GLOSS, INSTANT, OISST, TAC, WOD, WRF_ERA5</td></tr><tr><td><code>cawo_hindcast_outputs</code> (raw, retained)</td><td>47</td><td>sparse (year-ends + Jan 2015)</td><td>74 in Jan 2015 sample</td><td>24 history + 25 <code>wrfhtr</code> + 25 <code>wrfplev</code>; ROMS restart archived separately under <code>roms_rst</code></td></tr><tr><td><code>cawo_hindcast_run</code> (remaining staged)</td><td>731</td><td>2023-01-01 .. 2024-12-31</td><td>4</td><td>stripped input folders only; not hindcast production days</td></tr></tbody></table></div>
+<h5>2.2 ft2 (<code>cawohdcst_ft2</code>), as found 2026-12-03</h5>
+<div class="table-wrap"><table><thead><tr><th scope="col">Product</th><th scope="col">Day dirs</th><th scope="col">Span found</th><th scope="col">Files/day (sample)</th><th scope="col">Note</th></tr></thead><tbody><tr><td><code>cawo_output</code> (raw model output)</td><td>160</td><td>2014-12-31, 9 days in Jan 2015, then <strong>2015-02-01 .. 2015-06-30 complete by month (28/31/30/31/30)</strong></td><td>75</td><td>24 history + 1 ROMS restart + 25 <code>wrfhtr</code> + 25 <code>wrfplev</code>; samples checked 2015-02-01, 03-15, 04-15, 05-15, 06-30 all 24 history files</td></tr><tr><td><code>cawo_post/ocean2d</code></td><td>1</td><td>2015-01-13 only</td><td>8</td><td>sample/staging day only (catalogued as <code>dataset_internal_post_sample_20150113</code>); timestamps 3-hourly, see §4</td></tr><tr><td><code>cawo_post/ocean3d</code></td><td>1</td><td>2015-01-13 only</td><td>8</td><td>idem</td></tr><tr><td><code>cawo_post/wrf2d</code></td><td>1</td><td>2015-01-13 only</td><td>8</td><td>idem</td></tr><tr><td><code>cawo_post/wrf3d</code></td><td>1</td><td>2015-01-13 only</td><td>8</td><td>idem</td></tr><tr><td><code>cawo_hindcast_run</code> (staged)</td><td>159</td><td>2014-12-31 .. 2015-06-30</td><td>varies</td><td>many mid-chain folders pruned to 0 files by the chain driver</td></tr><tr><td><code>validation/</code> (scratch)</td><td>—</td><td>partial</td><td>—</td><td><code>argo_data</code>, <code>wod_comparison</code>, <code>wrf_era5_comparison</code>, <code>comparison_plots</code> (1995-12..1996-01 sample); not the CLS 8-suite set</td></tr></tbody></table></div>
+<h4>3. Variable-level comparison (NetCDF headers)</h4>
+<p>Same-day postprocessed samples (2015-01-13) and raw history samples:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">File pair</th><th scope="col">CLS-only variables</th><th scope="col">ft2-only variables</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td>Raw ROMS history (CLS 2015-01-15 vs ft2 2015-02-15)</td><td><strong><code>Pwave_bot</code></strong></td><td>—</td><td><strong>Exactly one variable missing in ft2 raw output.</strong> All other history variables (incl. <code>Hwave</code>, <code>Pwave_top</code>, partition <code>HsPT/TpPT/WlPT/DrPT</code>) present on both sides.</td></tr><tr><td><code>ocean2d</code> (2015-01-13)</td><td><strong><code>sea_surface_wave_mean_period</code></strong></td><td><code>wind_sea_wlen</code>, <code>prim_swell_wlen</code></td><td>The missing raw <code>Pwave_bot</code> propagates here. ft2 additionally carries two partition wavelengths the CLS delivery does not (see §5).</td></tr><tr><td><code>ocean3d</code> (2015-01-13)</td><td>—</td><td>—</td><td>Identical variable inventory and <code>VAR-LIST</code> (<code>TEMP, SALT, Uearth_RHO, Vearth_RHO, W_RHO</code>).</td></tr><tr><td><code>wrf2d</code> (2015-01-13)</td><td>—</td><td>—</td><td>Identical variable names. <code>VAR-LIST</code> ordering differs; the <code>ACCUM_PCP_TOT</code> description differs at script level (ft2: accumulated total; CLS: 3-hour difference) — semantics to confirm before any bulk postprocessing, not a missing variable.</td></tr><tr><td><code>wrf3d</code> (2015-01-13)</td><td>—</td><td>—</td><td>Identical variable inventory. <strong>File naming differs:</strong> ft2 sample is <code>post3d_2015-01-13_15:00:00.nc</code>, CLS convention is <code>inacawo_hindcast_wrf3d_2015-01-13_15:00:00.nc</code>.</td></tr></tbody></table></div>
+<p>Metadata difference in <code>ocean2d</code> (same sample day): CLS wave variables carry CF attributes (<code>standard_name</code>, <code>long_name</code>, <code>units</code>, <code>var_desc = &quot;from …&quot;</code>, e.g. <code>sea_surface_wave_mean_period</code> with <code>var_desc = &quot;from Pwave_bot&quot;</code>); ft2 wave variables carry only <code>_FillValue</code>. The ft2 <code>ocean2d</code> sample day also has <strong>8 files at 3-hourly timestamps</strong> (15, 18, 21, … UTC, from the staged <code>HIS_LIST</code> subset) versus <strong>24 hourly files</strong> in the CLS delivery — whether full ft2 delivery must be hourly is an operator confirmation item, so this is recorded as a sample-level gap, not a product redefinition.</p>
+<h4>4. What is missing on ft2, by recoverability</h4>
+<h5>A. Missing at model level — requires rerun (cannot be backfilled)</h5>
+<ol><li><code>Pwave_bot</code> in every ft2 ROMS history file produced so far (verified absent</li></ol>
+<p>in samples 2015-02-01, 03-01, 04-01, 05-01, 06-01, 06-30; template <code>Hout(idWpbt) == F</code> plus the unpatched SWAN coupling are the cause).</p>
+<ol><li>Consequently <code>sea_surface_wave_mean_period</code> in <code>ocean2d</code>/<code>cawo2d</code> for all</li></ol>
+<p>ft2 days — the variable requested by BMKG, present in CLS <code>ocean2d_with_tm01</code> from 2002 onward. Existing ft2 history files do not contain the source field, so no postprocessing can invent it.</p>
+<h5>B. Missing because postprocessing has not been run — recoverable from existing ft2 raw output</h5>
+<ol><li><code>ocean2d</code>, <code>ocean3d</code>, <code>wrf2d</code>, <code>wrf3d</code> for all ft2 raw days except the</li></ol>
+<p>2015-01-13 sample (raw Feb–Jun 2015 is complete: 150 days × 24 history files + <code>wrfhtr</code>/<code>wrfplev</code>). All variables except <code>sea_surface_wave_mean_period</code> can be generated from the history files already on disk once the postprocessing is run.</p>
+<h5>C. Missing products / metadata on ft2</h5>
+<ol><li>CF wave attributes (<code>standard_name</code>/<code>long_name</code>/<code>units</code>/<code>var_desc</code>) in</li></ol>
+<p>ft2 <code>ocean2d</code> — present on CLS, absent on ft2 (only <code>_FillValue</code>).</p>
+<ol><li><code>inacawo_hindcast_wrf3d_*</code> file naming (ft2 sample uses <code>post3d_*</code>).</li><li>Standalone <code>tm01</code> product and <code>tm01_vs_era5</code> validation files — CLS</li></ol>
+<p>artefacts of the old native-SWAN method (2002..2008 / 2002..2007). The streamlined CLS method (TM01 via <code>Pwave_bot</code>, manual rev01 §2.2) makes these unnecessary going forward; recorded here as inventory difference, <strong>not</strong> as items ft2 must recreate.</p>
+<ol><li>The 8 CLS <code>hindcast_comparison</code> suites (AVISO/GDP/GLOSS/INSTANT/OISST/</li></ol>
+<p>TAC/WOD/WRF_ERA5). ft2 has a partial <code>validation/</code> scratch set (Argo, WOD, WRF–ERA5, 1995-12..1996-01 plots). Completing evaluation suites is separate from the output fix.</p>
+<h5>D. Coverage difference that is *not* an ft2 obligation</h5>
+<ol><li>CLS postprocessed baseline 1995..2015-01-31 (<code>ocean3d</code>/<code>wrf2d</code>/<code>wrf3d</code>/</li></ol>
+<p><code>roms_rst</code> 7336 days each). ft2&#x27;s role is continuation <strong>after</strong> 2015-01-31, not recreation of the CLS baseline; these are listed so the boundary is explicit. Note the unresolved found-today discrepancy in §2.1 for <code>ocean2d</code>/<code>ocean2d_with_tm01</code> earlier years — if the 2002..2012 <code>ocean2d_with_tm01</code> folders are needed as validation reference, their current location must be confirmed with the CLS account owners first. Samples for 2013..2015-01 are present and usable.</p>
+<h5>E. Present on ft2, absent on CLS</h5>
+<ol><li>Complete raw output for <strong>2015-02-01 .. 2015-06-30</strong> (150 days, with the</li></ol>
+<p>ROMS restart retained per day in <code>cawo_output</code> — CLS retains no output at all for Feb–Jun 2015, and archives restarts separately under <code>postprocessed/roms_rst</code>). There is therefore no CLS numeric counterpart for Feb–Jun 2015; the only ft2-vs-CLS numeric comparison remains 2015-01-01..07 (<code>ft2_cls_20150101_identity.md</code>).</p>
+<ol><li><code>wind_sea_wlen</code> / <code>prim_swell_wlen</code> in the ft2 <code>ocean2d</code> sample (from</li></ol>
+<p><code>WlPT01</code>/<code>WlPT02</code> in history). CLS delivery omits them. Whether the BMKG delivery specification wants them kept is an open confirmation item — do not silently drop or silently ship.</p>
+<h4>5. Implications</h4>
+<ul><li>The <strong>only model-level omission</strong> in ft2 output is the wave mean period</li></ul>
+<p>chain (<code>Pwave_bot</code> → <code>sea_surface_wave_mean_period</code>). Everything else missing on ft2 is either un-run postprocessing (§4B), metadata/naming (§4C), or out-of-scope baseline/evaluation material (§4C–D).</p>
+<ul><li>Fix order therefore stays: (1) patch source + templates and rebuild,</li></ul>
+<p>(2) test-run and validate, (3) run the pending postprocessing for Feb–Jun 2015 raw days, (4) decide separately on rerunning Feb–Jun 2015 for the wave variable — no other variable requires that rerun.</p>
+<ul><li>No claim in this report upgrades any dataset&#x27;s <code>integrity_status</code> or</li></ul>
+<p><code>validation_status</code>; catalog YAML updates, if wanted, are a separate change through <code>scripts/validate_data.py</code>.</p>
+<h4>References</h4>
+<ul><li><code>data/manifests/inventory_scan_20261123.json</code> (2026-11-23 catalog inventory)</li><li><code>data/datasets/dataset_cls_post_*.yaml</code>, <code>data/datasets/dataset_internal_post_sample_20150113.yaml</code></li><li><code>docs/reports/cls_baseline_warm_start_findings.md</code>, <code>docs/reports/ft2_cls_20150101_identity.md</code></li><li>Manual rev01 §2.2 (wave mean period workaround) and §8 (postprocessing), in <code>docs/resources/</code></li><li>CLS postprocessing reference: <code>$SCRATCH_HISTORICAL/data/home_cawohdcst/postprocess/</code> (read-only)</li></ul>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>Postprocessed Hindcast Product Specification (CLS Reference Standard)</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
+  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
+  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:1.45rem;margin:0;line-height:1.25}
+h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:.86rem}
+.warn{color:var(--part);font-weight:600}
+.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
+  color:inherit;text-decoration:none}
+a.card:hover{background:var(--soft)}
+.card.half{grid-column:span 2}
+.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
+.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.card .muted{display:block}
+.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;background:var(--all)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.items.plain li{display:block}
+.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.tag.done{background:var(--done-bg);color:var(--done)}
+.tag.run{background:var(--run-bg);color:var(--run)}
+.tag.part{background:var(--part-bg);color:var(--part)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
+details.year,details.group{border-bottom:1px solid var(--line)}
+details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
+.row strong{white-space:nowrap}
+.row::-webkit-details-marker{display:none}
+.row::before{content:"\25B8";color:var(--muted)}
+details[open]>.row::before{content:"\25BE"}
+.row:hover{background:var(--soft)}
+.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
+.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
+.head{padding:0}
+.head::before{content:""}
+.head .months{grid-column:5}
+.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
+.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
+.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
+footer{margin-top:2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre code{overflow-wrap:normal}
+img{max-width:100%;height:auto;background:#fff}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dd{margin:0}
+@media(max-width:40rem){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.half.count{grid-column:span 1}
+  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+  .row>.strip,.row>.months{grid-column:2/-1}
+  .detail{padding-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
+  .product>span:empty:not([class]){display:none}
+  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to progress</a></p><h1>Postprocessed Hindcast Product Specification (CLS Reference Standard)</h1><dl><dt>Date</dt><dd>2026-12-10</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators; BMKG / CLS hindcast reviewers</dd><dt>Claim level</dt><dd>reported (derived from NetCDF headers of CLS <code>cawohdcst</code> reference deliveries <code>f20150101</code> / <code>f20150113</code>, CLS postprocess scripts under <code>$SCRATCH_HISTORICAL/data/home_cawohdcst/postprocess/</code>, BMKG SWAN surface technical specification, and F. Dos Santos email confirmation on 2026-12-10).</dd></dl><h4>1. Overview &amp; Pipeline</h4>
+<p>Each hindcast day (<code>fYYYYMMDD</code>) integrates coupled <strong>WRF–ROMS–SWAN (COAWST)</strong> from <code>YYYY-MM-DD 12:00 UTC</code> to <code>YYYY-MM-DD+1 12:00 UTC</code> (24 hours), producing raw history files that are regridded onto the common <strong>CAWO LL0.025</strong> grid (<code>ROW=1201</code>, <code>COL=2201</code>, <code>0.025°</code>, <code>lon: 90°E..145°E</code>, <code>lat: -15°S..15°N</code>) in IOAPI/CF NetCDF format across four postprocessed products.</p>
+<pre><code>flowchart LR
+  subgraph raw [Raw Daily Output fYYYYMMDD]
+    romsHis[&quot;ROMS+SWAN history&lt;br/&gt;cawo_g2.8.0_his_*_00002..00025&lt;br/&gt;24 hourly files&quot;]
+    wrfHtr[&quot;WRF surface/2D&lt;br/&gt;wrfhtr_d01_*&lt;br/&gt;25 hourly files&quot;]
+    wrfPlev[&quot;WRF pressure levels&lt;br/&gt;wrfplev_d01_*&lt;br/&gt;25 hourly files&quot;]
+  end
+
+  subgraph post [Postprocessed Products - CAWO LL0.025 1201x2201]
+    o2d[&quot;ocean2d&lt;br/&gt;24 files/day - Hourly&lt;br/&gt;18 data vars, NVARS=21&quot;]
+    o3d[&quot;ocean3d&lt;br/&gt;8 files/day - 3-hourly&lt;br/&gt;5 data vars, 9 z-levels&quot;]
+    w2d[&quot;wrf2d&lt;br/&gt;8 files/day - 3-hourly&lt;br/&gt;13 data vars, 3h precip&quot;]
+    w3d[&quot;wrf3d&lt;br/&gt;8 files/day - 3-hourly&lt;br/&gt;5 data vars, 6 p-levels&quot;]
+  end
+
+  romsHis --&gt;|&quot;seq 1 25&quot;| o2d
+  romsHis --&gt;|&quot;HIS 1,4,7,...,25&quot;| o3d
+  wrfHtr --&gt;|&quot;3-hourly + diff t-3h&quot;| w2d
+  wrfPlev --&gt;|&quot;3-hourly&quot;| w3d</code></pre>
+<h4>2. Product Summary</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Product</th><th scope="col">Cadence</th><th scope="col">Files / day</th><th scope="col">Timestamps (UTC)</th><th scope="col">Filename convention</th><th scope="col">Grid dims (<code>TSTEP, LAY, ROW, COL</code>)</th><th scope="col"><code>NVARS</code> (<code>VAR</code>)</th><th scope="col">Total NC vars</th></tr></thead><tbody><tr><td><strong><code>ocean2d</code></strong></td><td><strong>Hourly</strong></td><td><strong>24</strong></td><td><code>13:00</code> .. <code>12:00</code> (+1d)</td><td><code>inacawo_hindcast_ocean2d_YYYY-MM-DD_HH:00:00.nc</code></td><td><code>(1, 1, 1201, 2201)</code></td><td><code>21</code></td><td><code>27</code></td></tr><tr><td><strong><code>ocean3d</code></strong></td><td><strong>3-hourly</strong></td><td><strong>8</strong></td><td><code>15, 18, 21, 00, 03, 06, 09, 12</code></td><td><code>inacawo_hindcast_ocean3d_YYYY-MM-DD_HH:00:00.nc</code></td><td><code>(1, 9, 1201, 2201)</code></td><td><code>5</code></td><td><code>14</code></td></tr><tr><td><strong><code>wrf2d</code></strong></td><td><strong>3-hourly</strong></td><td><strong>8</strong></td><td><code>15, 18, 21, 00, 03, 06, 09, 12</code></td><td><code>inacawo_hindcast_wrf2d_YYYY-MM-DD_HH:00:00.nc</code></td><td><code>(1, 1, 1201, 2201)</code></td><td><code>13</code></td><td><code>22</code></td></tr><tr><td><strong><code>wrf3d</code></strong></td><td><strong>3-hourly</strong></td><td><strong>8</strong></td><td><code>15, 18, 21, 00, 03, 06, 09, 12</code></td><td><code>inacawo_hindcast_wrf3d_YYYY-MM-DD_HH:00:00.nc</code></td><td><code>(1, 6, 1201, 2201)</code></td><td><code>5</code></td><td><code>14</code></td></tr></tbody></table></div>
+<p>&gt; <strong>Note on <code>ocean2d</code>:</strong> Only <code>ocean2d</code> is hourly (24 files/day). The other three products (<code>ocean3d</code>, <code>wrf2d</code>, <code>wrf3d</code>) are 3-hourly (8 files/day).</p>
+<h4>3. Detailed Variable Inventory</h4>
+<p>All data variables use <code>float</code> (<code>float32</code>), shape <code>(TSTEP, LAY, ROW, COL)</code>, <code>_FillValue = -9.999e+36f</code>.</p>
+<h5>3.1 <code>ocean2d</code> (18 data variables; <code>NVARS = 21</code> including <code>lon</code>, <code>lat</code>, <code>geographic</code>)</h5>
+<p><strong>Ocean surface (5 variables, from ROMS):</strong></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Variable</th><th scope="col">Units</th><th scope="col"><code>standard_name</code></th><th scope="col"><code>long_name</code></th><th scope="col"><code>var_desc</code></th></tr></thead><tbody><tr><td>1</td><td><code>temp_sur</code></td><td><code>degC</code></td><td><code>sea_surface_temperature</code></td><td>Sea surface potential temperature</td><td>surface temperature from ROMS</td></tr><tr><td>2</td><td><code>salt_sur</code></td><td><code>1</code></td><td><code>sea_surface_salinity</code></td><td>Sea surface salinity</td><td>surface salinity from ROMS</td></tr><tr><td>3</td><td><code>u_sur_eastward</code></td><td><code>m s-1</code></td><td><code>eastward_sea_water_velocity</code></td><td>Surface eastward sea water velocity</td><td>surface eastward velocity from ROMS</td></tr><tr><td>4</td><td><code>v_sur_northward</code></td><td><code>m s-1</code></td><td><code>northward_sea_water_velocity</code></td><td>Surface northward sea water velocity</td><td>surface northward velocity from ROMS</td></tr><tr><td>5</td><td><code>zeta</code></td><td><code>m</code></td><td><code>sea_surface_height_above_mean_sea_level</code></td><td>Sea surface height</td><td>sea surface height from ROMS</td></tr></tbody></table></div>
+<p><strong>SWAN surface wave (13 variables, matching BMKG technical specification):</strong></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Variable</th><th scope="col">Units</th><th scope="col"><code>standard_name</code></th><th scope="col"><code>long_name</code></th><th scope="col"><code>var_desc</code> (raw source)</th></tr></thead><tbody><tr><td>6</td><td><code>sig_wave_height</code></td><td><code>m</code></td><td><code>sea_surface_wave_significant_height</code></td><td>Significant wave height</td><td>from <code>Hwave</code></td></tr><tr><td>7</td><td><code>mean_wave_dir</code></td><td><code>degrees</code></td><td><code>sea_surface_wave_from_direction</code></td><td>Mean wave direction</td><td>from <code>Dwave</code></td></tr><tr><td>8</td><td><code>peak_wave_dir</code></td><td><code>degrees</code></td><td><code>sea_surface_wave_from_direction</code></td><td>Peak wave direction</td><td>from <code>Dwavep</code></td></tr><tr><td>9</td><td><code>mean_wave_len</code></td><td><code>m</code></td><td>—</td><td>Mean wave length</td><td>from <code>Lwave</code></td></tr><tr><td>10</td><td><code>peak_wave_len</code></td><td><code>m</code></td><td>—</td><td>Peak wave length</td><td>from <code>Lwavep</code></td></tr><tr><td>11</td><td><code>peak_wave_period</code></td><td><code>s</code></td><td><code>sea_surface_wave_period_at_variance_spectral_density_maximum</code></td><td>Peak wave period</td><td>from <code>Pwave_top</code></td></tr><tr><td>12</td><td><code>sea_surface_wave_mean_period</code></td><td><code>s</code></td><td><code>sea_surface_wave_mean_period</code></td><td>Mean wave period</td><td>from <code>Pwave_bot</code> (SWAN TM01 via TMBOT)</td></tr><tr><td>13</td><td><code>wind_sea_swht</code></td><td><code>m</code></td><td>—</td><td>Wind sea significant wave height</td><td>from <code>HsPT01</code></td></tr><tr><td>14</td><td><code>wind_sea_perd</code></td><td><code>s</code></td><td>—</td><td>Wind sea peak period</td><td>from <code>TpPT01</code></td></tr><tr><td>15</td><td><code>wind_sea_dir</code></td><td><code>degrees</code></td><td>—</td><td>Wind sea direction</td><td>from <code>DrPT01</code></td></tr><tr><td>16</td><td><code>prim_swell_swht</code></td><td><code>m</code></td><td>—</td><td>Primary swell significant wave height</td><td>from <code>HsPT02</code></td></tr><tr><td>17</td><td><code>prim_swell_perd</code></td><td><code>s</code></td><td>—</td><td>Primary swell peak period</td><td>from <code>TpPT02</code></td></tr><tr><td>18</td><td><code>prim_swell_dir</code></td><td><code>degrees</code></td><td>—</td><td>Primary swell direction</td><td>from <code>DrPT02</code></td></tr></tbody></table></div>
+<p>&gt; <strong>Partition wavelengths (<code>wind_sea_wlen</code>, <code>prim_swell_wlen</code>):</strong> Confirmed on 2026-12-10 against both the BMKG technical specification (13 SWAN surface variables) and F. Dos Santos (CLS) that these two variables were <strong>not</strong> requested by BMKG and were intentionally excluded from CLS <code>ocean2d_with_tm01</code> delivery. They remain in raw ROMS history (<code>WlPT01</code>, <code>WlPT02</code>).</p>
+<h5>3.2 <code>ocean3d</code> (5 data variables; <code>LAY = 9</code> z-levels; <code>NVARS = 5</code>)</h5>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Variable</th><th scope="col">Units</th><th scope="col"><code>standard_name</code></th><th scope="col"><code>long_name</code></th><th scope="col"><code>var_desc</code></th></tr></thead><tbody><tr><td>1</td><td><code>TEMP</code></td><td><code>Celsius</code></td><td><code>sea_water_potential_temperature</code></td><td><code>TEMP</code></td><td>Ocean potential temperature on z-levels, scalar, series</td></tr><tr><td>2</td><td><code>SALT</code></td><td><code>1</code></td><td><code>sea_water_salinity</code></td><td><code>SALT</code></td><td>Ocean salinity on z-levels, scalar, series</td></tr><tr><td>3</td><td><code>Uearth_RHO</code></td><td><code>m s-1</code></td><td><code>eastward_sea_water_velocity</code></td><td><code>Uearth_RHO</code></td><td>Ocean U current eastward on z-levels, scalar, series</td></tr><tr><td>4</td><td><code>Vearth_RHO</code></td><td><code>m s-1</code></td><td><code>northward_sea_water_velocity</code></td><td><code>Vearth_RHO</code></td><td>Ocean V current northward on z-levels, scalar, series</td></tr><tr><td>5</td><td><code>W_RHO</code></td><td><code>m s-1</code></td><td><code>upward_sea_water_velocity</code></td><td><code>W_RHO</code></td><td>w-velocity on z-levels, scalar, series</td></tr></tbody></table></div>
+<h5>3.3 <code>wrf2d</code> (13 data variables; <code>LAY = 1</code>; <code>NVARS = 13</code>)</h5>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Variable</th><th scope="col">Units</th><th scope="col"><code>standard_name</code></th><th scope="col"><code>long_name</code></th><th scope="col"><code>var_desc</code></th></tr></thead><tbody><tr><td>1</td><td><code>SEA_SFC_TEMP</code></td><td><code>K</code></td><td><code>sea_surface_temperature</code></td><td><code>SEA_SFC_TEMP</code></td><td>SEA SURFACE TEMPERATURE</td></tr><tr><td>2</td><td><code>RELHUM_2M</code></td><td><code>%</code></td><td><code>relative_humidity</code></td><td><code>RELHUM_2M</code></td><td>2 meter relative humidity</td></tr><tr><td>3</td><td><code>U_EASTWARD_10M</code></td><td><code>m s-1</code></td><td><code>eastward_wind</code></td><td><code>U_EASTWARD_10M</code></td><td>Earth-relative UWIND at 10-meters</td></tr><tr><td>4</td><td><code>V_NORTHWARD_10M</code></td><td><code>m s-1</code></td><td><code>northward_wind</code></td><td><code>V_NORTHWARD_10M</code></td><td>Earth-relative VWIND at 10-meters</td></tr><tr><td>5</td><td><code>GUST_SPEED_10M</code></td><td><code>m s-1</code></td><td><code>GUST_SPEED_10M</code></td><td><code>GUST_SPEED_10M</code></td><td>Estimated max gust speed 10-meters above ground</td></tr><tr><td>6</td><td><code>MLCAPE</code></td><td><code>J kg-1</code></td><td><code>atmosphere_convective_available_potential_energy</code></td><td><code>MLCAPE</code></td><td>Mixed-layer CAPE</td></tr><tr><td>7</td><td><code>MEAN_SEALEV_PRS</code></td><td><code>hPa</code></td><td><code>air_pressure_at_mean_sea_level</code></td><td><code>MEAN_SEALEV_PRS</code></td><td>WRF Mean-sea-level pressure</td></tr><tr><td>8</td><td><code>VISIBILITY_IN_AIR</code></td><td><code>m</code></td><td><code>visibility_in_air</code></td><td><code>VISIBILITY</code></td><td>Near-surface horizontal visibility</td></tr><tr><td>9</td><td><code>TOTFLSHRT_PHR</code></td><td><code>Flshs/hr</code></td><td><code>total_lightning_flash_rate_per_hour</code></td><td><code>TOTLSHRT_PHR</code></td><td>Total lightning flash rate per hour</td></tr><tr><td>10</td><td><code>LOW_CLOUD_FRACTION</code></td><td><code>none</code></td><td><code>low_cloud_fraction</code></td><td><code>LOW_CLOUD_FRACTION</code></td><td>Low cloud fraction</td></tr><tr><td>11</td><td><code>MID_CLOUD_FRACTION</code></td><td><code>none</code></td><td><code>mid_cloud_fraction</code></td><td><code>MID_CLOUD_FRACTION</code></td><td>Mid cloud fraction</td></tr><tr><td>12</td><td><code>HIGH_CLOUD_FRACTION</code></td><td><code>none</code></td><td><code>high_cloud_fraction</code></td><td><code>HIGH_CLOUD_FRACTION</code></td><td>High cloud fraction</td></tr><tr><td>13</td><td><code>ACCUM_PCP_TOT</code></td><td><code>mm</code></td><td><code>precipitation_amount</code></td><td><code>ACCUM_PCP_TOT</code></td><td>total precipitation accumulated over the previous 3 hours (<code>PCPTOTAL_CUM[t]-PCPTOTAL_CUM[t-3h]</code>)</td></tr></tbody></table></div>
+<h5>3.4 <code>wrf3d</code> (5 data variables; <code>LAY = 6</code> pressure levels; <code>NVARS = 5</code>)</h5>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Variable</th><th scope="col">Units</th><th scope="col"><code>standard_name</code></th><th scope="col"><code>long_name</code></th><th scope="col"><code>var_desc</code></th></tr></thead><tbody><tr><td>1</td><td><code>DEWPT_TMP</code></td><td><code>K</code></td><td><code>dew_point_temperature</code></td><td><code>DEWPT_TMP</code></td><td>Pressure level data, Dew point temperature</td></tr><tr><td>2</td><td><code>RELHUM</code></td><td><code>%</code></td><td><code>relative_humidity</code></td><td><code>RELHUM</code></td><td>Pressure level data, Relative humidity</td></tr><tr><td>3</td><td><code>U_WIND</code></td><td><code>m s-1</code></td><td><code>eastward_wind</code></td><td><code>U_WIND</code></td><td>Pressure level data, U wind</td></tr><tr><td>4</td><td><code>V_WIND</code></td><td><code>m s-1</code></td><td><code>northward_wind</code></td><td><code>V_WIND</code></td><td>Pressure level data, V wind</td></tr><tr><td>5</td><td><code>TEMP_AIR</code></td><td><code>K</code></td><td><code>air_temperature</code></td><td><code>TEMP_AIR</code></td><td>Pressure level data, Temperature</td></tr></tbody></table></div>
+<h5>3.5 Shared Coordinate &amp; IOAPI Metadata Variables (all 4 products)</h5>
+<div class="table-wrap"><table><thead><tr><th scope="col">Variable</th><th scope="col">Dtype</th><th scope="col">Shape</th><th scope="col">Units</th><th scope="col"><code>standard_name</code></th></tr></thead><tbody><tr><td><code>TSTEP</code></td><td><code>double</code></td><td><code>(TSTEP)</code></td><td><code>seconds since 1970-1-1 0:0:0</code></td><td><code>time</code></td></tr><tr><td><code>ROW</code></td><td><code>double</code></td><td><code>(ROW)</code></td><td><code>degrees_north</code></td><td><code>projection_y_coordinate</code></td></tr><tr><td><code>COL</code></td><td><code>double</code></td><td><code>(COL)</code></td><td><code>degrees_east</code></td><td><code>projection_x_coordinate</code></td></tr><tr><td><code>LAY</code></td><td><code>double</code> (2D) / <code>float</code> (3D)</td><td><code>(LAY)</code></td><td><code>m</code> (ocean) / <code>1</code> (wrf2d) / <code>Pa</code> (wrf3d)</td><td><code>depth_below_geoid</code> / — / <code>air_pressure</code></td></tr><tr><td><code>lat</code></td><td><code>float</code></td><td><code>(ROW)</code></td><td><code>degrees_north</code></td><td><code>latitude</code></td></tr><tr><td><code>lon</code></td><td><code>float</code></td><td><code>(COL)</code></td><td><code>degrees_east</code></td><td><code>longitude</code></td></tr><tr><td><code>geographic</code></td><td><code>char</code></td><td><code>(string1)</code></td><td>—</td><td>—</td></tr><tr><td><code>TFLAG</code></td><td><code>int</code></td><td><code>(TSTEP, VAR, DATE-TIME)</code></td><td><code>&lt;YYYYDDD,HHMMSS&gt;</code></td><td>—</td></tr><tr><td><code>RUNTIME</code></td><td><code>double</code></td><td><code>(TSTEP)</code></td><td><code>seconds since 1970-1-1 0:0:0</code></td><td><code>forecast_reference_time</code></td></tr></tbody></table></div>
+<h4>4. FT2 vs CLS Alignment Status (updated 2026-12-10, <code>inacawo-iht</code> commit <code>9d3f66f</code>)</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Product</th><th scope="col">Status before alignment</th><th scope="col">Applied change in <code>inacawo-iht/postprocess/</code></th><th scope="col">Status</th></tr></thead><tbody><tr><td><strong><code>ocean3d</code></strong></td><td><strong>Identical</strong> (dims, vars, attrs, filename, cadence)</td><td>None</td><td>Aligned</td></tr><tr><td><strong><code>wrf3d</code></strong></td><td>Content identical; filename used <code>post3d_*.nc</code></td><td>Renamed output to <code>inacawo_hindcast_wrf3d_${TIMEPART}.nc</code> in <code>post_wrf3d/slurm_run_post_wrf3d.bash</code></td><td>Aligned (<code>9d3f66f</code>)</td></tr><tr><td><strong><code>wrf2d</code></strong></td><td><code>ACCUM_PCP_TOT</code> was cumulative (<code>kg m-2</code>) instead of 3h diff (<code>mm</code>); <code>VAR-LIST</code> order differed</td><td>Synced <code>post_wrf2d/post_wrf2d_xesmf.py</code> &amp; <code>slurm_run_post_wrf2d.bash</code> to CLS 3-hour difference (<code>PCPTOTAL_CUM[t] - PCPTOTAL_CUM[t-3h]</code>, <code>units=&quot;mm&quot;</code>, CLS <code>VAR-LIST</code>)</td><td>Aligned (<code>9d3f66f</code>)</td></tr><tr><td><strong><code>ocean2d</code></strong></td><td>8 files/day (3-hourly); 17 vars lacked CF attrs; included extra <code>wind_sea_wlen</code> &amp; <code>prim_swell_wlen</code></td><td>Synced <code>post_roms2d/slurm_run_post_roms2d.bash</code> to <code>HIS_LIST=$(seq 1 25)</code> (24 hourly files/day); synced <code>post_roms2d/post_roms2d_xesmf.py</code> to CLS CF attributes and removed <code>WlPT01</code>/<code>WlPT02</code> (<code>NVARS=21</code>)</td><td>Aligned (<code>9d3f66f</code>)</td></tr></tbody></table></div>
+<h4>References</h4>
+<ul><li><code>docs/reports/cls_vs_ft2_output_comparison.md</code></li><li><code>docs/reports/tm01_test_validation_20150630.md</code></li><li><code>docs/reports/ft2_cls_20150101_identity.md</code></li><li>CLS postprocess reference: <code>$SCRATCH_HISTORICAL/data/home_cawohdcst/postprocess/</code></li><li>FT2 postprocess scripts: <code>inacawo-iht/postprocess/</code></li></ul>
+</body>
+</html>

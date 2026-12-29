@@ -70,15 +70,11 @@ Rules:
 - Missing records are never treated as complete.
 - While scope is `PROVISIONAL / NOT CONFIRMED`, the dashboard suppresses overall acceptance % and shows catalog **counts** instead.
 
-## Year × product matrix cells
+## Year rows (dashboard)
 
-Matrix rows are calendar years (historical CLS vs remaining internal, separate tables). Columns are required postprocessed products (`ocean2d`, `ocean3d`, `wrf2d`, `wrf3d`). Cell values are evidence-based (`EXPECTED`, `MISSING`, `CATALOGUED`, `INCOMPLETE`, `VERIFIED`, …) and never infer a full year from a single product or a sparse sample day.
+The dashboard shows one row per year, separate from the four remaining-stream metrics above.
 
-## Daily inventory coverage (dashboard)
-
-The **Daily inventory coverage** panel is separate from year×product lifecycle cells and from the four remaining-stream metrics above.
-
-- Source: `data/manifests/day_presence_YYYY.json` (directory_names evidence). Catalog products only: `ocean2d`, `ocean3d`, `wrf2d`, `wrf3d`. On-disk CLS `ocean2d_with_tm01` folders are folded into catalog `ocean2d`.
-- Per-day states: `PRESENT`, `MISSING`, `OUT_OF_SPAN` (plus aggregate `PARTIAL` when not all required products are present).
+- Count: days on which all four products (`ocean2d`, `ocean3d`, `wrf2d`, `wrf3d`) have files. Historical years use the CLS stream, later years the internal stream.
+- Source: `data/manifests/day_presence_YYYY.json`, otherwise synthesized from the latest `inventory_scan_*.json` (directory_names evidence). On-disk CLS `ocean2d_with_tm01` folders are folded into `ocean2d`.
 - **Does not** imply integrity `VERIFIED` or scientific `ACCEPTED`.
-- Sparse internal sample days must not be treated as year completion (same rule as matrix cells).
+- Sparse internal sample days must not be treated as year completion.

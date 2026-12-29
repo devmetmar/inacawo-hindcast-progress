@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>FT2 2017–2025 input download and preprocess resume</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
+  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
+  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:1.45rem;margin:0;line-height:1.25}
+h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:.86rem}
+.warn{color:var(--part);font-weight:600}
+.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
+  color:inherit;text-decoration:none}
+a.card:hover{background:var(--soft)}
+.card.half{grid-column:span 2}
+.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
+.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.card .muted{display:block}
+.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;background:var(--all)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.items.plain li{display:block}
+.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.tag.done{background:var(--done-bg);color:var(--done)}
+.tag.run{background:var(--run-bg);color:var(--run)}
+.tag.part{background:var(--part-bg);color:var(--part)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
+details.year,details.group{border-bottom:1px solid var(--line)}
+details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
+.row strong{white-space:nowrap}
+.row::-webkit-details-marker{display:none}
+.row::before{content:"\25B8";color:var(--muted)}
+details[open]>.row::before{content:"\25BE"}
+.row:hover{background:var(--soft)}
+.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
+.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
+.head{padding:0}
+.head::before{content:""}
+.head .months{grid-column:5}
+.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
+.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
+.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
+footer{margin-top:2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre code{overflow-wrap:normal}
+img{max-width:100%;height:auto;background:#fff}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dd{margin:0}
+@media(max-width:40rem){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.half.count{grid-column:span 1}
+  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+  .row>.strip,.row>.months{grid-column:2/-1}
+  .detail{padding-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
+  .product>span:empty:not([class]){display:none}
+  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to progress</a></p><h1>FT2 2017–2025 input download and preprocess resume</h1><dl><dt>Date</dt><dd>2026-12-28</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators</dd><dt>Claim level</dt><dd>reported inventory (file-presence gates at 2026-12-28T02:50:40Z, plus later job logs). Not integrity VERIFIED and not scientifically ACCEPTED.</dd><dt>Status</dt><dd>The 2017–2025 input campaign was relaunched in tmux <code>inputs1725</code> after orchestrator and environment fixes. 2017 WPS ungrib and ROMS ocnG are running. This note does not claim that any campaign year is finished.</dd></dl><p>Tracker Q1 (final simulation period) remains unresolved, so this note gives counts only and no overall completion percentage.</p>
+<h4>Scope</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Work</td><td>ERA5 sfc/PL/waves, GLORYS, WPS real, SWAN TPAR, ROMS ocnG</td></tr><tr><td>Window</td><td>20170101–20251231 plus pad 20260101</td></tr><tr><td>Partition</td><td>exclusive HDCAST, no nodelist pin</td></tr><tr><td>Scratch gate</td><td>stop at <code>/scratch</code> Use% &gt;= 95; scan at relaunch was 91%</td></tr><tr><td>Out of scope</td><td>coupler/hindcast submits</td></tr><tr><td>Location</td><td><code>$CAWO_INPUT/{era5,era5_waves,mercator,wps_run,swan_bcs,roms_forcing}</code></td></tr></tbody></table></div>
+<p>Complete-day gates used for the reported counts: ERA5/GLORYS size checks, <code>real</code> (<code>wrfinput_d01</code>, <code>wrfbdy_d01</code>, <code>wrflowinp_d01</code>), SWAN directory with 340 files, ROMS <code>ocnG/ocean_clm.nc</code> and <code>ocean_bry.nc</code>.</p>
+<h4>Reported inventory (pad included)</h4>
+<p>Scan time: 2026-12-28T02:50:40Z. After the 20170101 ocnG smoke, 2017 ROMS was 1/366 at 2026-12-28T03:25:43Z. Other rows were not rescanned after relaunch.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Year</th><th scope="col">Days</th><th scope="col">sfc</th><th scope="col">pl</th><th scope="col">waves</th><th scope="col">GLORYS</th><th scope="col">real</th><th scope="col">SWAN</th><th scope="col">ROMS</th></tr></thead><tbody><tr><td>2017</td><td>366</td><td>366</td><td>366</td><td>366</td><td>366</td><td>0</td><td>366</td><td>0</td></tr><tr><td>2018</td><td>366</td><td>366</td><td>366</td><td>366</td><td>366</td><td>0</td><td>1</td><td>0</td></tr><tr><td>2019</td><td>366</td><td>127</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2020</td><td>367</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2021</td><td>366</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2022</td><td>366</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2023</td><td>366</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2024</td><td>367</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2025</td><td>366</td><td>2</td><td>2</td><td>2</td><td>2</td><td>0</td><td>2</td><td>2</td></tr></tbody></table></div>
+<p>2018 SWAN 1/366 is the shared pad day 20180101. 2025 counts are the pad-edge days already present before this resume.</p>
+<h4>Failure and resume evidence</h4>
+<p>The previous campaign stopped on 2026-12-26 after 2017 stage failure. Resume work on 2026-12-28 applied these operator-reported fixes:</p>
+<ol><li><code>run_preprocess.bash</code> now preserves the original exit code in the EXIT trap.</li><li>HDCAST metgrid and real submit with <code>--nodes=1 --ntasks-per-node=32</code>.</li><li>Slurm <code>--export</code> clears <code>LD_PRELOAD</code>.</li><li><code>slurm_run_ocnA0_par.bash</code> waits only real PIDs.</li><li>Year download/stage/campaign scripts skip complete gates and fail on a non-zero stage rc.</li><li><code>setup_env.bash</code> puts the hindcast env <code>bin</code> first on <code>PATH</code> after <code>conda activate</code>. Campaign operators prepend <code>/usr/bin</code>, which had left <code>python</code> as <code>/usr/bin/python</code> and made ocnG fail with <code>ModuleNotFoundError: No module named &#x27;xarray&#x27;</code>.</li></ol>
+<p>Smoke and first-relaunch jobs:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Job</th><th scope="col">Name</th><th scope="col">State</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>665517</code></td><td>metgrid smoke 20170101</td><td>COMPLETED</td><td>exclusive HDCAST, 1 node, <code>Finished metgrid 20170101</code>, <code>met_em.d01*</code> present</td></tr><tr><td><code>665521</code></td><td>ungrib 2017</td><td>COMPLETED 366/366</td><td>first relaunch</td></tr><tr><td><code>665554</code></td><td>ocnA0 2017</td><td>COMPLETED</td><td>all days skipped on disk; empty-pid wait did not fail</td></tr><tr><td><code>665587</code></td><td>ocnG 2017</td><td>FAILED 366/366</td><td>system Python, missing xarray</td></tr><tr><td><code>666259</code></td><td>metgrid 2017</td><td>4 COMPLETED, rest cancelled</td><td>year array used 1 node / 32 ranks / shm:tcp; <code>666259_0</code> COMPLETED 00:02:37</td></tr><tr><td><code>666273</code></td><td>ocnG smoke 20170101</td><td>COMPLETED 00:30:31</td><td>after PATH repair; <code>ocean_clm.nc</code> and <code>ocean_bry.nc</code> written</td></tr></tbody></table></div>
+<p>The first 2026-12-28 relaunch was stopped after the ocnG xarray failure. Metgrid <code>666259</code> was cancelled so the second relaunch would not overlap it.</p>
+<h4>Current campaign jobs (second relaunch)</h4>
+<p>Campaign log: <code>$HOME/inacawo-iht/logs/hindcast/y2017_2025_campaign_latest.log</code> Start: 2026-12-28T03:23:52Z tmux: <code>inputs1725</code> windows <code>campaign</code>, <code>download</code>, <code>campaignlog</code>, <code>watch</code></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Time (UTC)</th><th scope="col">Event</th></tr></thead><tbody><tr><td>03:24:05</td><td><code>DOWNLOAD_2017_OK</code> skip</td></tr><tr><td>03:24:06</td><td>2017 stage launch; SWAN skip (already complete)</td></tr><tr><td>03:24:19</td><td><code>DOWNLOAD_2018_OK</code> skip; wait stage 2017</td></tr><tr><td>03:24:14</td><td>ungrib <code>666306</code> submitted</td></tr><tr><td>03:24:23</td><td>ocnA0 <code>666339</code> then ocnG <code>666373</code> submitted</td></tr></tbody></table></div>
+<p>At 2026-12-28T03:25:43Z: ocnA0 <code>666339</code> COMPLETED 00:00:03 exit 0:0; ocnG <code>666373_0</code> RUNNING and reading GLORYS with xarray; ungrib <code>666306</code> had 189 COMPLETED tasks. Campaign process was alive.</p>
+<h4>What this note does not show</h4>
+<ul><li>It does not show that 2017–2025 inputs are complete.</li><li>File-presence counts are reported inventory only. They are not integrity verification and not scientific acceptance.</li><li><code>created_at</code> remains UNKNOWN. Filesystem mtime is not used as creation evidence.</li><li>No overall completion percentage is given while Q1 is unresolved.</li><li>Catalog <code>integrity_status</code> and scientific acceptance stay <code>NOT_VERIFIED</code> / <code>NOT_VALIDATED</code>.</li></ul>
+<h4>Open items</h4>
+<ul><li>Let the tmux campaign finish remaining 2017 WPS real and ROMS ocnG, then 2018–2025 download and stage through pad 20260101.</li><li>Keep <code>/scratch</code> Use% below 95.</li><li>Do not treat Slurm COMPLETED or directory presence as VERIFIED or ACCEPTED.</li></ul>
+</body>
+</html>

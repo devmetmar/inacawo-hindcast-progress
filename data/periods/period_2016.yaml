@@ -13,7 +13,6 @@ related_run_ids: []
 related_dataset_ids: []
 fully_complete: "NO"
 notes: >
-  Provisional remaining year (OPEN_QUESTIONS Q1). Execution RUNNING: one
-  DEV1 orchestrator q1_2016 plus serial HDCAST days. Inventory
-  2026-12-25T06:20Z: Q1 forcing pad 92/92; rst complete 20160101–05 (5/91);
-  20160106 coupler running. Not VERIFIED, not ACCEPTED. Keep 2015.
+  Provisional remaining year (OPEN_QUESTIONS Q1). Execution RUNNING:
+  112 of 366 days complete (to 2016-04-21) at 2026-12-29T03:02Z.
+  Not VERIFIED, not ACCEPTED. Keep 2015.

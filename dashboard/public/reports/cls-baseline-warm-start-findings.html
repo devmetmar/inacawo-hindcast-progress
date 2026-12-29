@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>CLS baseline warm-start findings</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
+  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
+  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:1.45rem;margin:0;line-height:1.25}
+h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:.86rem}
+.warn{color:var(--part);font-weight:600}
+.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
+  color:inherit;text-decoration:none}
+a.card:hover{background:var(--soft)}
+.card.half{grid-column:span 2}
+.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
+.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.card .muted{display:block}
+.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;background:var(--all)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.items.plain li{display:block}
+.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.tag.done{background:var(--done-bg);color:var(--done)}
+.tag.run{background:var(--run-bg);color:var(--run)}
+.tag.part{background:var(--part-bg);color:var(--part)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
+details.year,details.group{border-bottom:1px solid var(--line)}
+details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
+.row strong{white-space:nowrap}
+.row::-webkit-details-marker{display:none}
+.row::before{content:"\25B8";color:var(--muted)}
+details[open]>.row::before{content:"\25BE"}
+.row:hover{background:var(--soft)}
+.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
+.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
+.head{padding:0}
+.head::before{content:""}
+.head .months{grid-column:5}
+.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
+.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
+.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
+footer{margin-top:2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre code{overflow-wrap:normal}
+img{max-width:100%;height:auto;background:#fff}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dd{margin:0}
+@media(max-width:40rem){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.half.count{grid-column:span 1}
+  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+  .row>.strip,.row>.months{grid-column:2/-1}
+  .detail{padding-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
+  .product>span:empty:not([class]){display:none}
+  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to progress</a></p><h1>CLS baseline warm-start findings</h1><dl><dt>Date</dt><dd>2026-11-23</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators continuing the hindcast after the CLS historical baseline</dd><dt>Status</dt><dd>ROMS restarts located under CLS <code>postprocessed/roms_rst</code> (2026-11-23 re-search). On 2026-11-25 an ft2 warm start of <strong>20150101</strong> was run and compared with CLS. The day is <strong>not identical</strong>. Days <code>20150102</code> through <code>20150107</code> were then chained from that ft2 restart and are in the same report. See <code>ft2_cls_20150101_identity.md</code>. On 2026-11-26 ft2 submitted a warm-start chain <strong>20150201–20150228</strong> from the CLS <code>20150131</code> triad (not from the diverged January ft2 restarts). Unified log: <code>$WORK_BASE/logs/hindcast/feb2015_cls_chain_*.log</code>. Claim level reported only. No CLS February history exists for identity comparison. On 2026-11-27 ft2 submitted a warm-start continuation <strong>20150301–20150630</strong> from the ft2 <code>20150228</code> triad (CLS forcing copy; no Mercator). Unified log: <code>$WORK_BASE/logs/hindcast/mar_jun2015_chain_*.log</code>. Cap is 30 Jun 2015. Claim level reported only. &lt;!-- MAR_JUN2015_CHAIN_NOTE --&gt;</dd></dl><h4>1. Purpose</h4>
+<p>This report records investigation results for January 2015 on the CLS historical archive and defines how an <strong>ft2</strong> warm-start continuation should proceed <strong>after ~20 years of CLS</strong> production (approximately 1995–2014, with January 2015 inventory extending some post products).</p>
+<p>Hindcast <strong>submit</strong> remains operator-deferred. The dashboard day-coverage panel, CLS <code>roms_rst</code> catalog record, and this document capture inventory and the warm-start handoff procedure now that ROMS restarts are located.</p>
+<h4>2. CLS ~20-year baseline</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Evidence-based statement</th></tr></thead><tbody><tr><td>Historical stream</td><td>Catalogued as <code>origin: cls_brazil</code> / <code>stream: historical_baseline</code> (~1995–2014)</td></tr><tr><td>Product coverage</td><td>Uneven (e.g. legacy <code>ocean2d</code> ends 2001-12-31; <code>ocean2d_with_tm01</code> / <code>ocean3d</code> / <code>wrf2d</code> / <code>wrf3d</code> extend through <strong>2015-01-31</strong>)</td></tr><tr><td>Acceptance</td><td><strong>Not</strong> treated as scientifically ACCEPTED here — see <code>OPEN_QUESTIONS.md</code> Q2 / Q3 / Q6</td></tr><tr><td>Scratch root</td><td><code>$SCRATCH_HISTORICAL</code> (read-only for ft2 continuation work)</td></tr></tbody></table></div>
+<p>January 2015 on CLS is <strong>inventory extension evidence</strong>, not ft2 internal delivery acceptance.</p>
+<h4>3. January 2015 inventory (CLS)</h4>
+<p>Under <code>$SCRATCH_HISTORICAL</code> (read-only checks, 2026-11-23):</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">Result</th></tr></thead><tbody><tr><td><code>cawo_hindcast_run/f201501*</code></td><td><strong>31/31</strong> day directories</td></tr><tr><td><code>cawo_hindcast_outputs/f201501*</code></td><td><strong>31/31</strong></td></tr><tr><td><code>postprocessed/ocean2d_with_tm01/f201501*</code></td><td><strong>31/31</strong></td></tr><tr><td><code>postprocessed/ocean3d</code>, <code>wrf2d</code>, <code>wrf3d</code></td><td><strong>31/31</strong> each</td></tr><tr><td><code>postprocessed/ocean2d</code> (legacy tree)</td><td><strong>0</strong> Jan 2015 dirs (delivery is under <code>ocean2d_with_tm01</code>)</td></tr><tr><td><code>postprocessed/roms_rst/f201501*</code></td><td><strong>31/31</strong> (<code>cawo_g2.8.0_rst_*_12.nc</code>, ~14 GiB each)</td></tr><tr><td>Sample completion</td><td><code>f20150101</code>, <code>f20150115</code>, <code>f20150131</code> logs include <code>ROMS/TOMS: DONE</code> and WRF SUCCESS through next-day 12Z</td></tr></tbody></table></div>
+<p><strong>January 2025:</strong> no <code>f202501*</code> run/output dirs on CLS — the finished month under discussion is <strong>2015</strong>.</p>
+<p>Tracking note: the 2015 period record remains remaining-internal / not year-complete; directory presence ≠ VERIFIED ≠ ACCEPTED.</p>
+<h4>4. Warm-start triad (from successful history)</h4>
+<p>Continuing (non–<code>--day1</code>) COAWST days in <code>inacawo-iht</code> require <strong>all three</strong> prior-day restarts:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Continuing template behaviour</th><th scope="col">Example from successful CLS day</th></tr></thead><tbody><tr><td><strong>ROMS</strong></td><td><code>NRREC == -1</code>, <code>ININAME</code> → prior <code>cawo_g2.8.0_rst_*_12.nc</code> under outputs</td><td><code>f20150131</code> read <code>.../f20150130/cawo_g2.8.0_rst_20150130_12.nc</code></td></tr><tr><td><strong>WRF</strong></td><td><code>restart = .true.</code>, <code>RST_INNAME</code> → <code>../f&lt;yesterday&gt;/wrfrst_d01_&lt;date&gt;</code></td><td>Log: <code>RESTART run: opening ../f20150130/wrfrst_...</code></td></tr><tr><td><strong>SWAN</strong></td><td><code>INITIAL HOTSTART MULTIPLE &#x27;../f&lt;yesterday&gt;/swan_rst.&lt;today&gt;.120000.dat&#x27;</code></td><td>Present in Jan 2015 run dirs</td></tr></tbody></table></div>
+<p>Same pattern on <code>f20150102</code> and <code>f20150115</code>.</p>
+<p><strong>Skipping ROMS is not a warm start.</strong> The only built-in path without that ROMS file is <code>--day1</code> (<code>NRREC == 0</code>, <code>ININAME</code> → <code>ocean_ini.nc</code>, WRF <code>restart = .false.</code>) — a <strong>cold</strong> ocean start, rejected for this continuation.</p>
+<p><code>copy_files_for_run.bash</code> does <strong>not</strong> stage restarts; they must already exist (or be copied into the ft2 tree).</p>
+<h4>5. Restart availability today (CLS-only)</h4>
+<h5>Where ROMS restarts actually live</h5>
+<p>An earlier check that only looked under <code>cawo_hindcast_outputs/</code> reported <strong>zero</strong> ROMS rst files. That was <strong>incomplete</strong>.</p>
+<p>A broader search found the archived ROMS restarts here:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Path</th><th scope="col">Contents</th></tr></thead><tbody><tr><td><code>$SCRATCH_HISTORICAL/data/postprocessed/roms_rst/</code></td><td><strong>7336</strong> day dirs <code>fYYYYMMDD</code></td></tr><tr><td>Span</td><td><code>f19950101</code> … <code>f20150131</code></td></tr><tr><td>Naming</td><td><code>cawo_g2.8.0_rst_&lt;YYYYMMDD&gt;_12.nc</code> (~14 GiB each)</td></tr><tr><td>January 2015</td><td><strong>31/31</strong> days present</td></tr></tbody></table></div>
+<p>Example (preferred prior day for Feb start):</p>
+<p><code>$SCRATCH_HISTORICAL/postprocessed/roms_rst/f20150131/cawo_g2.8.0_rst_20150131_12.nc</code></p>
+<p>They are <strong>not</strong> retained next to history files under <code>cawo_hindcast_outputs/</code> (run-time <code>RSTNAME</code> path); they are <strong>postprocessed/archived</strong> under <code>roms_rst/</code>.</p>
+<p>Other spots checked: <code>cawo_hindcast_run</code> (no ROMS nc rst), <code>mercator</code> (0), ft2/ft early trees (only sparse 1995 samples on ft2 — not needed for 2015 handoff).</p>
+<h5>Triad for preferred start <code>20150201</code> (prior day <code>20150131</code>)</h5>
+<div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead><tbody><tr><td><strong>ROMS</strong></td><td><code>postprocessed/roms_rst/f20150131/cawo_g2.8.0_rst_20150131_12.nc</code></td><td><strong>PRESENT</strong> (14 G)</td></tr><tr><td><strong>WRF</strong></td><td><code>cawo_hindcast_run/f20150131/wrfrst_d01_2015-02-01_12:00:00_*</code></td><td><strong>PRESENT</strong> (5952 shards)</td></tr><tr><td><strong>SWAN</strong></td><td><code>cawo_hindcast_run/f20150131/swan_rst.20150201.120000.dat-*</code></td><td><strong>PRESENT</strong> (672 shards)</td></tr></tbody></table></div>
+<p><strong>CLS warm-startable day (evidence):</strong> <strong><code>20150201</code></strong> (and any other Jan 2015+1 day whose prior <code>roms_rst</code> + WRF/SWAN exist — all Jan 2015 priors appear populated).</p>
+<h4>6. ft2 execution boundary (when runs resume)</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Role</th><th scope="col">Path / rule</th></tr></thead><tbody><tr><td>User</td><td><code>cawohdcst_ft2</code> only</td></tr><tr><td>Workflow / model / deps</td><td><code>$HOME/inacawo-iht</code>, <code>$HOME/inacawo-src</code>, <code>$HOME/inacawo-deps</code></td></tr><tr><td>Writable base</td><td><code>$CAWO_HINDCAST_BASE</code> (<code>cawo_hindcast_run</code>, <code>cawo_output</code>, <code>cawo_post</code>)</td></tr><tr><td>Shared static / offline</td><td>Read or symlink <strong>in</strong> per <code>inacawo-iht</code> preprocess design (<code>SHARED_DATA</code>, offline roots) — <strong>do not edit</strong> shared trees</td></tr><tr><td>CLS archive</td><td><strong>Read-only</strong>; never <code>sbatch</code> into CLS run dirs; never overwrite CLS post/raw</td></tr></tbody></table></div>
+<p>Tracking YAML may be updated under <code>$HOME/inacawo-hindcast-progress</code> without mutating scientific scratch.</p>
+<h4>7. How the hindcast should start after ~20 years of CLS</h4>
+<p>Intended handoff (once unblocked):</p>
+<ol><li>Treat CLS inventory through <strong>2015-01-31</strong> as the operational predecessor for remaining-internal work (subject to owner resolution of OPEN_QUESTIONS Q6 for catalog classification).</li><li><strong>ROMS rst is available</strong> at <code>postprocessed/roms_rst/f20150131/…</code> (not under <code>cawo_hindcast_outputs</code>). Preferred start <strong><code>S = 20150201</code></strong>.</li><li>Confirm WRF + SWAN for <code>f20150131</code> (confirmed present as of this report).</li><li><strong>Stage</strong> the triad under ft2 only (read from CLS, write to ft2 — do not modify CLS):</li></ol>
+<ul><li>ROMS → <code>$CAWO_OUTPUT/f20150131/</code> (copy or symlink from <code>postprocessed/roms_rst/f20150131/</code>)</li><li>Or point <code>ININAME</code> at the CLS <code>roms_rst</code> path if site policy allows read-only use without copy</li><li>WRF + SWAN → <code>$CAWO_HINDCAST_RUN/f20150131/</code> (copy/symlink from CLS run dir)</li></ul>
+<ol><li>As <code>cawohdcst_ft2</code>, source <code>$HOME/inacawo-iht/setup_env.bash</code>, preprocess forcing for <code>20150201</code> (and ROMS day+1 as required), then:</li></ol>
+<pre><code>./run_hindcast.bash --start 20150201 --end 20150201    # NEVER pass --day1
+./run_postprocess.bash --start 20150201 --end 20150201</code></pre>
+<ol><li>Register the run in the tracking catalog with <code>hpc_user: cawohdcst_ft2</code> and evidence refs; update day-presence inventory after outputs exist.</li></ol>
+<h4>8. Open blockers / next actions</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Priority</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Cleared</td><td>ROMS rst archive found: <code>$SCRATCH_HISTORICAL/data/postprocessed/roms_rst/</code></td></tr><tr><td>Next</td><td>Operator decision on postprocess / inventory for February 2015 outputs</td></tr><tr><td>Tracking</td><td>Keep day calendar / manifests updated; catalog <code>roms_rst</code> as a dataset when ready</td></tr><tr><td>Policy</td><td>Resolve OPEN_QUESTIONS Q1–Q3 / Q6 before treating acceptance % as authoritative</td></tr><tr><td>Done (reported)</td><td>ft2 warm start <code>20150101</code> through <code>20150107</code> compared with CLS; not identical. See <code>ft2_cls_20150101_identity.md</code></td></tr><tr><td>Done (reported)</td><td>ft2 warm start <code>20150201</code>–<code>20150228</code> from CLS <code>20150131</code>; see unified hindcast log</td></tr><tr><td>Done (reported)</td><td>ft2 warm start <code>20150301</code>–<code>20150630</code> from ft2 <code>20150228</code>; see unified hindcast log</td></tr></tbody></table></div>
+<h4>References</h4>
+<ul><li>Workflow: <code>$HOME/inacawo-iht/hindcast_run/README.md</code>, <code>in_templates/roms.in.template</code>, <code>namelist.input.template</code>, <code>swan.in.template</code></li><li>Inventory: <code>data/manifests/inventory_scan_20261123.json</code>, <code>data/manifests/day_presence_2015.json</code></li><li>Metrics / claim ladder: <code>docs/progress_metrics.md</code>, <code>OPEN_QUESTIONS.md</code></li><li>Dashboard: <code>dashboard/public/index.html</code> (Daily inventory coverage panel)</li></ul>
+</body>
+</html>

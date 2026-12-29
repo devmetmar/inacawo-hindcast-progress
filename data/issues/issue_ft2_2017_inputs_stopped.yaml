@@ -1,0 +1,20 @@
+id: issue_ft2_2017_inputs_stopped
+title: 2017 input preparation stopped before completion
+description: >
+  The 2017-2025 input campaign stopped on 2026-12-28 with 2017 WPS real
+  incomplete (10/366). ROMS forcing was 64/366 at that point.
+severity: HIGH
+impact: >
+  2017 hindcast days cannot start until the inputs are complete.
+owner: member_02
+status: OPEN
+resolution: null
+related_task_ids: []
+related_run_ids: []
+related_period_ids:
+  - period_2017
+evidence:
+  - type: log
+    reference: docs/reports/ft2_2016_progress_20261229.md
+    notes: Campaign log counts
+notes: Restart the campaign after checking the real jobs and scratch usage.

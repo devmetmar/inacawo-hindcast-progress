@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>FT2 2016 hindcast pipeline start</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
+  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
+  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:1.45rem;margin:0;line-height:1.25}
+h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:.86rem}
+.warn{color:var(--part);font-weight:600}
+.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
+  color:inherit;text-decoration:none}
+a.card:hover{background:var(--soft)}
+.card.half{grid-column:span 2}
+.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
+.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.card .muted{display:block}
+.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;background:var(--all)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.items.plain li{display:block}
+.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.tag.done{background:var(--done-bg);color:var(--done)}
+.tag.run{background:var(--run-bg);color:var(--run)}
+.tag.part{background:var(--part-bg);color:var(--part)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
+details.year,details.group{border-bottom:1px solid var(--line)}
+details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
+.row strong{white-space:nowrap}
+.row::-webkit-details-marker{display:none}
+.row::before{content:"\25B8";color:var(--muted)}
+details[open]>.row::before{content:"\25BE"}
+.row:hover{background:var(--soft)}
+.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
+.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
+.head{padding:0}
+.head::before{content:""}
+.head .months{grid-column:5}
+.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
+.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
+.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
+footer{margin-top:2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre code{overflow-wrap:normal}
+img{max-width:100%;height:auto;background:#fff}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dd{margin:0}
+@media(max-width:40rem){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.half.count{grid-column:span 1}
+  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+  .row>.strip,.row>.months{grid-column:2/-1}
+  .detail{padding-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
+  .product>span:empty:not([class]){display:none}
+  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to progress</a></p><h1>FT2 2016 hindcast pipeline start</h1><dl><dt>Date</dt><dd>2026-12-22</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators</dd><dt>Claim level</dt><dd>reported (directory inventory, tmux process start, triad file counts). Not a CLS value comparison.</dd><dt>Status</dt><dd>2016 production is <strong>not</strong> running yet. Downloads and staging are in tmux session <code>hindcast</code>. This is not catalog VERIFIED and not scientifically ACCEPTED.</dd></dl><h4>Warm start</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Prior day</td><td><code>f20151231</code></td></tr><tr><td>ROMS rst</td><td>present, 14 GiB (<code>&gt;= 10 GB</code> gate)</td></tr><tr><td>WRF rst</td><td>5952 files at 2016-01-01 12Z</td></tr><tr><td>SWAN rst</td><td>672 files <code>swan_rst.20160101.120000.dat*</code></td></tr><tr><td>Mode</td><td>continuing, no <code>--day1</code>, <code>NRREC=-1</code></td></tr></tbody></table></div>
+<p>January 2015 postprocess gaps do not block this chain.</p>
+<h4>Forcing at launch (20160101–20170101, 367 days)</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Product</th><th scope="col">Complete</th><th scope="col">Missing</th></tr></thead><tbody><tr><td>ERA5 surface</td><td>367</td><td>0</td></tr><tr><td>ERA5 pressure-level</td><td>1</td><td>366</td></tr><tr><td>ERA5 waves</td><td>1</td><td>366</td></tr><tr><td>GLORYS</td><td>1</td><td>366</td></tr><tr><td>WPS <code>real/</code></td><td>1</td><td>366</td></tr><tr><td>SWAN bcs</td><td>1</td><td>366</td></tr><tr><td>ROMS <code>ocnG</code></td><td>1</td><td>366</td></tr></tbody></table></div>
+<p>CLS has no ERA5 after <code>20160101</code>. The failed 2016–2025 download is not restarted.</p>
+<h4>tmux <code>hindcast</code> windows</h4>
+<ul><li><code>dl2016-glorys</code> → <code>logs/hindcast/run_2016_glorys_download.sh</code></li><li><code>dl2016-era5</code> → <code>logs/hindcast/run_2016_era5_download.sh</code> (<code>era5-pl,era5-waves</code>, skip sfc)</li><li><code>y2016-stage</code> waits for files, then WPS/SWAN/ROMS, prints <code>2016_FORCING_OK</code></li><li><code>y2016-submit</code> waits for that gate, then six <code>afterok</code> DEV1 jobs</li></ul>
+<p>Logs: <code>$HOME/inacawo-iht/logs/hindcast/y2016_*_latest.log</code></p>
+<h4>Planned batches (not submitted until forcing OK)</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Label</th><th scope="col">Days</th><th scope="col">Prior</th></tr></thead><tbody><tr><td><code>jan_feb_2016</code></td><td>20160101–20160229</td><td>20151231</td></tr><tr><td><code>mar_apr_2016</code></td><td>20160301–20160430</td><td>20160229</td></tr><tr><td><code>may_jun_2016</code></td><td>20160501–20160630</td><td>20160430</td></tr><tr><td><code>jul_aug_2016</code></td><td>20160701–20160831</td><td>20160630</td></tr><tr><td><code>sep_oct_2016</code></td><td>20160901–20161031</td><td>20160831</td></tr><tr><td><code>nov_dec_2016</code></td><td>20161101–20161231</td><td>20161031</td></tr></tbody></table></div>
+<h4>What this note does not show</h4>
+<ul><li>It does not show 2016 hindcast days are finished.</li><li>Directory gaps above are inventory only.</li><li>Scientific acceptance is unchanged.</li></ul>
+</body>
+</html>

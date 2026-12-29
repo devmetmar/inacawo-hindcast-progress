@@ -46,16 +46,11 @@ python scripts/log_activity.py \
 
 ## Interpreting the dashboard
 
-The landing page prioritizes **dataset catalog progress**, not generic project status. Use the section nav (or skip link) to jump between overview, daily inventory, matrices, inventory, TODOs, and secondary panels.
-
-- Catalog cards count only evidenced records (never treat a missing YAML as complete).
-- Scope confirmation and overall acceptance % remain tracking metrics (`compute_progress.py` / OPEN_QUESTIONS Q1); they are not shown as a dashboard banner.
-- **Daily inventory**: calendar day presence for every catalog year (1995–2025). Uses `day_presence_YYYY.json` when present, otherwise synthesized from the latest `inventory_scan_*.json` year counts (inventory only — not verified or accepted). Use the **Year** dropdown to switch years.
-- **UNKNOWN / NOT_RECORDED / NOT_VERIFIED**: no evidence yet — not success (shown muted in tables).
-- Historical and internal year × product matrices are **separate**; one product does not complete a year.
-- Click a matrix cell to **filter datasets** and sync the day calendar to that year/stream/product.
-- Expand dataset details (or follow `#ds-…` links) for timeline and TODOs; `#todo-…` links land on the task row.
-- Secondary workflow / HPC / workload panels are collapsed by default.
+- **Day counts**: days that have all four products. Historical years count CLS output, 2015 onward counts internal hindcast output.
+- Day counts come from `day_presence_YYYY.json` when present, otherwise from the latest `inventory_scan_*.json`. Output from running jobs appears only after a new listing.
+- **Year status**: Running, Blocked and Failed follow the period's `execution_status`. "Files present" and "Partial" follow the day counts. "Verified" and "Accepted" appear only when the period records them.
+- **Running now** and **To do and issues** follow task and issue `status`.
+- Dataset records, workflow stages, metrics and HPC snapshots are not on the page. Read them in `data/` or run `python scripts/compute_progress.py`.
 
 ## Registering a dataset
 

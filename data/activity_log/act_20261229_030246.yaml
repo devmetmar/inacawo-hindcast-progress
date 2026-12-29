@@ -1,0 +1,10 @@
+id: act_20261229_030246
+timestamp: '2026-12-29T03:02:46+00:00'
+actor: cawohdcst_ft2
+entity_type: period
+entity_id: period_2016
+action: status_change
+previous_state: READY
+new_state: RUNNING
+evidence_reference: data/activity_log/act_20261222_task_2016_running.yaml
+notes: Recorded on 2026-12-29 for the run that started on 2026-12-22 (entry was missing).

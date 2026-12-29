@@ -196,28 +196,14 @@ def test_dashboard_header_omits_scope_and_acceptance_banner() -> None:
     assert "Overall acceptance: <strong>" not in html
 
 
-def test_dashboard_empty_and_incomplete_records() -> None:
+def test_dashboard_empty_records() -> None:
     store = TrackingStore.load(ROOT)
-    # Empty datasets
-    empty = copy.deepcopy(store)
-    empty.datasets = []
-    catalog_empty = build_catalog_view(empty)
-    assert catalog_empty["summary"]["catalogued_datasets"] == 0
-    mod = _load_generate()
     progress = compute_progress(store)
-    html_empty = mod.render(empty, progress, catalog_empty)
-    assert "Catalogued" in html_empty
-    assert ">0<" in html_empty or "0</div>" in html_empty
-
-    # Incomplete ocean2d still renders
-    catalog = build_catalog_view(store)
-    html = mod.render(store, progress, catalog)
-    assert "dataset_cls_post_ocean2d" in html
-    assert "INCOMPLETE" in html
-    assert "UNKNOWN" in html
-    assert "CLS_HISTORICAL" in html
-    assert "INTERNAL_HINDCAST" in html
-    assert "issue_period_discrepancy" in html
+    empty = copy.deepcopy(store)
+    empty.periods, empty.tasks = [], []
+    html = _load_generate().render(empty, progress)
+    assert "Nothing is recorded as running." in html
+    assert 'class="year"' not in html
 
 
 def test_dashboard_generation_determinism_excluding_timestamp(
@@ -233,9 +219,6 @@ def test_dashboard_generation_determinism_excluding_timestamp(
     a = mod.render(store, progress, catalog)
     b = mod.render(store, progress, catalog)
     assert a == b
-    # Strip generated_at line and compare structure still stable
-    stripped = re.sub(r"Generated [^·]+·", "Generated TIMESTAMP ·", a)
-    assert "dataset_cls_post_ocean2d" in stripped
 
 
 def test_no_false_completion_from_sparse_outputs() -> None:
@@ -300,111 +283,56 @@ def test_day_coverage_2015_cls_january_and_sparse_internal() -> None:
     assert cov["streams"]["internal"]["all_required"]["present_count"] < 365
 
 
-def test_dashboard_includes_identity_report() -> None:
+def test_dashboard_links_identity_report() -> None:
     store = TrackingStore.load(ROOT)
     progress = compute_progress(store)
-    catalog = build_catalog_view(store)
     mod = _load_generate()
-    html = mod.render(store, progress, catalog)
-    assert 'id="reports"' in html
-    assert 'href="#reports"' in html
-    assert 'id="report-ft2-cls-20150101-identity"' in html
-    assert "not identical" in html
-    assert "7.127007" in html
-    assert "ft2_cls_20150101_timeseries.png" in html
-    assert "ft2_cls_20150101_spatial.png" in html
-    assert 'alt="Hourly domain mean' in html
-    report = html.split('id="reports"', 1)[1].split('id="matrices"', 1)[0]
-    assert "VERIFIED or scientific ACCEPTED" in report
-    assert ">ACCEPTED<" not in report
+    html = mod.render(store, progress)
+    assert 'href="reports/ft2-cls-20150101-identity.html"' in html
+
+    meta = next(
+        r for r in mod._report_records() if r["slug"] == "ft2-cls-20150101-identity"
+    )
+    report = mod.render_report(meta)
+    assert '<base href="../">' in report
+    assert "not identical" in report
+    assert "7.127007" in report
+    assert "ft2_cls_20150101_timeseries.png" in report
+    assert "ft2_cls_20150101_spatial.png" in report
+    assert 'alt="Hourly domain mean' in report
+    assert "/home/" not in report and "/scratch/" not in report
 
 
-def test_dashboard_includes_daily_progress_panel() -> None:
+def test_dashboard_year_rows() -> None:
     store = TrackingStore.load(ROOT)
     progress = compute_progress(store)
-    catalog = build_catalog_view(store)
-    assert catalog.get("day_coverage") is not None
-    mod = _load_generate()
-    html = mod.render(store, progress, catalog)
-    assert 'id="daily-progress"' in html
-    assert "Daily inventory" in html
-    assert 'id="day-coverage-data"' in html
-    assert 'id="day-product-summary"' in html
-    assert "day-present" in html  # CSS class for client-rendered cells
-    # display:grid must not defeat HTML hidden (would show CLS + internal calendars)
-    assert ".cal-stack[hidden]" in html
-    assert "display: none !important" in html
-    assert 'id="cal-internal"' in html and "hidden" in html.split('id="cal-internal"', 1)[1][:80]
-    assert 'id="cal-stream-label"' in html
-    # Daily product filter / summary use catalog products only
-    day_section = html.split('id="daily-progress"', 1)[1].split('id="reports"', 1)[0]
-    assert "ocean2d_with_tm01" not in day_section
-    for p in ("ocean2d", "ocean3d", "wrf2d", "wrf3d"):
-        assert f'option value="{p}"' in day_section or f">{p}</option>" in day_section
-    assert "Hindcast scope:" not in html
-    assert catalog["day_coverage"]["available_years"][0] == 1995
-    assert 2015 in catalog["day_coverage"]["available_years"]
-    assert 2025 in catalog["day_coverage"]["available_years"]
-    assert 'id="day-year"' in html
-    assert '<option value="1995"' in html
-    assert '<option value="2015"' in html
-    assert '<option value="2025"' in html
-    # Sparse sample must not imply verified year in matrix
-    row_2015 = next(r for r in catalog["remaining_matrix"] if r["year"] == 2015)
-    for st in row_2015["cells"].values():
-        assert st not in {"VERIFIED", "ACCEPTED"}
+    html = _load_generate().render(store, progress)
+
+    def row(year: int) -> str:
+        return html.split(f'id="year-{year}"', 1)[1].split('class="year"', 1)[0]
+
+    assert html.count('class="year"') == 31
+    assert "Files present" in row(1995) and "365/365" in row(1995)
+    assert "Running" in row(2015) and "342/365" in row(2015)
+    assert "8\u201312 Jan, 14\u201331 Jan" in row(2015)
+    assert "Not started" in row(2017)
+    for product in ("ocean2d", "ocean3d", "wrf2d", "wrf3d"):
+        assert product in row(2015)
+    # Files on disk must never read as verified or accepted.
+    assert ">Verified<" not in html and ">Accepted<" not in html
 
 
-def test_dashboard_ux_landmarks_and_stale_chrome() -> None:
+def test_dashboard_is_a_single_simple_page() -> None:
     store = TrackingStore.load(ROOT)
     progress = compute_progress(store)
-    catalog = build_catalog_view(store)
-    mod = _load_generate()
-    html = mod.render(store, progress, catalog)
-
-    assert 'class="skip-link"' in html
-    assert 'href="#main"' in html
-    assert 'aria-label="Catalog sections"' in html
-    assert 'id="overview"' in html
-    assert 'id="inventory"' in html
-    assert 'id="todos"' in html
-    assert 'aria-live="polite"' in html
-
-    # Full catalog year dropdown (not a static single-year label)
-    assert 'class="year-static"' not in html
-    assert 'id="day-year" disabled' not in html
-    assert "<select id=\"day-year\">" in html
-    assert "Additional years need day_presence" not in html
-
-    # Day cells are non-interactive spans (client-rendered; no day buttons in markup)
-    assert 'button type="button" class="day' not in html
-
-    # Todo anchors live on task rows; no hidden placeholder divs
-    assert 'id="todo-task_confirm_scope"' in html
-    assert '<div id="todo-' not in html
-
-    # Empty TODO groups omitted
-    assert "In progress (0)" not in html
-    assert "Blocked (0)" not in html
-    assert "Completed (0)" not in html
-    assert "Not started / Ready" in html
-
-    # Priority CRITICAL uses semantic bad/warn styling, not grey unk
-    assert 'class="pill bad">CRITICAL</span>' in html
-    assert "filter datasets" in html
-    assert "Skip to catalog" in html
-    assert "Hindcast Catalog" in html
-
-    # Owner filter hidden when only one distinct owner
-    assert "<label>Owner<select id=\"f-owner\">" not in html
-    assert 'id="f-owner"' in html
-
-    # Overview chips instead of raw JSON dumps
-    assert "chip-row" in html
-    overview = html.split("Catalog overview", 1)[1].split("Daily inventory", 1)[0]
-    assert "Origins" in overview
-    assert "chip-k" in overview
-    assert "Origins: {" not in overview
+    html = _load_generate().render(store, progress)
+    for section in ("running", "years", "open", "reports"):
+        assert f'id="{section}"' in html
+    assert 'id="task_2016_hindcast_pipeline"' in html
+    assert 'id="task_confirm_scope"' in html
+    assert 'class="tag bad">Critical</span>' in html
+    assert "<script" not in html
+    assert len(html.encode("utf-8")) < 80_000
 
 
 def test_multi_year_day_coverage_from_inventory() -> None:

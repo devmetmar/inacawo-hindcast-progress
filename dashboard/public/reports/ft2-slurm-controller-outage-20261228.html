@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>Slurm controller outage during 2017–2025 input campaign</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
+  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
+  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:1.45rem;margin:0;line-height:1.25}
+h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:.86rem}
+.warn{color:var(--part);font-weight:600}
+.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
+  color:inherit;text-decoration:none}
+a.card:hover{background:var(--soft)}
+.card.half{grid-column:span 2}
+.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
+.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.card .muted{display:block}
+.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;background:var(--all)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.items.plain li{display:block}
+.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
+  font-size:.75rem;font-weight:600;white-space:nowrap}
+.tag.done{background:var(--done-bg);color:var(--done)}
+.tag.run{background:var(--run-bg);color:var(--run)}
+.tag.part{background:var(--part-bg);color:var(--part)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
+details.year,details.group{border-bottom:1px solid var(--line)}
+details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
+.row strong{white-space:nowrap}
+.row::-webkit-details-marker{display:none}
+.row::before{content:"\25B8";color:var(--muted)}
+details[open]>.row::before{content:"\25BE"}
+.row:hover{background:var(--soft)}
+.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
+.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
+.head{padding:0}
+.head::before{content:""}
+.head .months{grid-column:5}
+.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
+.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
+.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
+footer{margin-top:2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre code{overflow-wrap:normal}
+img{max-width:100%;height:auto;background:#fff}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dd{margin:0}
+@media(max-width:40rem){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.half.count{grid-column:span 1}
+  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+  .row>.strip,.row>.months{grid-column:2/-1}
+  .detail{padding-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
+  .product>span:empty:not([class]){display:none}
+  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to progress</a></p><h1>Slurm controller outage during 2017–2025 input campaign</h1><dl><dt>Date</dt><dd>2026-12-28</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators</dd><dt>Claim level</dt><dd>reported. Grafana alert screenshot plus login-node Slurm checks. Not a cluster-admin root-cause record.</dd><dt>Status</dt><dd><code>slurmctld</code> primary at <code>slurmvip</code> was DOWN at 2026-12-28T08:14:59Z. The 2017–2025 input campaign is stopped. This is a cluster management-plane failure, not a hindcast science result.</dd></dl><h4>What failed</h4>
+<p>The Slurm controller became unreachable from <code>mdclogin1</code>. <code>scontrol ping</code> reported <code>Slurmctld(primary) at slurmvip is DOWN</code>. <code>squeue</code> / <code>sinfo</code> returned <code>Unable to contact slurm controller</code>. Host <code>10.32.200.8</code> did not answer ping; ports 6817 and 6819 were closed.</p>
+<p>The Grafana Alerts Dashboard (Last 6 hours) showed 39 warning alerts, 78 critical alerts, and 1 host down. The firing critical alert was <code>HAClusterResourceFailed</code> on <code>mdcmngt09100</code>, created 2026-12-28 15:08:58 local time (UTC+7).</p>
+<h4>Timeline</h4>
+<p>Grafana table times below match the UTC incident window. The sidebar created time is local UTC+7.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Time</th><th scope="col">Source</th><th scope="col">Event</th></tr></thead><tbody><tr><td>07:57:52Z</td><td>Grafana</td><td>Multiple <code>systemd</code> service crashes on <code>mdcmngt1:9100</code></td></tr><tr><td>07:56–07:57Z</td><td>Campaign logs</td><td>2017 real <code>667337</code> and ocnG <code>666373</code> still <code>RUNNING</code>; orchestrator exited after treating the jobs as finished</td></tr><tr><td>07:59:52Z</td><td>Grafana</td><td><code>drsrv@mdc.service</code> not active on <code>mdcmngt1:9100</code></td></tr><tr><td>08:00:21Z</td><td>Grafana</td><td><code>slurm_exporter</code> <code>almost-9341</code> down more than 1 minute</td></tr><tr><td>08:00:58Z</td><td>Grafana</td><td><code>HAClusterResourceFailcountHigherThreshold</code></td></tr><tr><td>08:03:52Z</td><td>Grafana</td><td><code>systemd</code> crash on <code>mdcmngt09100</code></td></tr><tr><td>08:08:58Z</td><td>Grafana</td><td><code>HAClusterResourceFailed</code>: resource failed on node <code>mdcmngt09100</code></td></tr><tr><td>08:10:58Z</td><td>Grafana</td><td>BMC sensor alert on <code>mdcl156-bmc</code></td></tr><tr><td>08:14:59Z</td><td>Login node</td><td><code>slurmvip</code> still DOWN; campaign process absent</td></tr></tbody></table></div>
+<p>Until about 07:57–07:59Z, 2017 jobs were still finishing: real through <code>20170109</code>, ocnG through <code>2017-03-13</code>. After the controller outage, reported counts stayed at real 10/366 and ROMS 72/366.</p>
+<h4>What this was not</h4>
+<p>This outage was not caused by the 2017–2025 hindcast input campaign. The failed component is the HA cluster resource on the management node, and <code>slurmctld</code> itself is down. The campaign only monitored the queue. Its waiter then mishandled the outage: a failed <code>squeue</code> looked like job completion, and <code>sacct</code> <code>RUNNING</code> was treated as failure.</p>
+<p>The BMC sensor alert on <code>mdcl156</code> is concurrent evidence of wider hardware/management noise. It is not shown here as the cause of the Slurm outage.</p>
+<h4>Impact on 2017–2025 inputs</h4>
+<ul><li>Campaign orchestrator stopped at 2026-12-28T07:57:13Z.</li><li>2017 downloads and SWAN were already complete.</li><li>2017 ungrib and metgrid had completed before real started.</li><li>2017 real and ocnG were incomplete when monitoring died.</li><li>2019–2025 downloads had not started.</li><li><code>/scratch</code> Use% was 92, below the 95 stop.</li></ul>
+<p>These are reported operational counts, not integrity VERIFIED or scientifically ACCEPTED.</p>
+<h4>Mitigation</h4>
+<ol><li>Do not relaunch the campaign while <code>scontrol ping</code> reports <code>slurmvip</code> DOWN.</li><li>Ask cluster admins to restore the HA resource on <code>mdcmngt09100</code> / <code>mdcmngt1</code> and confirm <code>slurmctld</code> plus <code>slurmdbd</code>.</li><li>After Slurm returns, inspect leftover 2017 real <code>667337</code> and ocnG <code>666373</code> before any new submit.</li><li>Resume with the hardened orchestrator: controller outages stay in wait, active ledger jobs are attached, complete days are skipped.</li><li>Keep the exclusive-campaign lock so only one 2017–2025 orchestrator runs.</li><li>Recheck <code>/scratch</code> Use% before resume; stop at 95.</li><li>Record recovery time and leftover job states in a later reported note. Do not mark products VERIFIED or ACCEPTED from job completion alone.</li></ol>
+<h4>Evidence</h4>
+<ul><li>Grafana Alerts Dashboard screenshot, Last 6 hours, captured 2026-12-28 afternoon UTC+7.</li><li>Login-node checks: <code>scontrol ping</code>, <code>squeue</code>, <code>sinfo</code>, ping/ports to <code>10.32.200.8</code>.</li><li>Campaign log <code>y2017_2025_campaign_latest.log</code> and 2017 real/ocnG job logs.</li></ul>
+</body>
+</html>

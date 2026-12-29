@@ -385,6 +385,34 @@ def _gaps(states: str, year: int) -> str:
     return ", ".join(ranges)
 
 
+def _with_historical(block: dict, historical: dict) -> tuple[dict, int]:
+    """Add days that the historical (CLS) output covers to a hindcast year.
+
+    Returns the merged block and the number of complete days it added.
+    """
+    own = block.get("products") or {}
+    other = historical.get("products") or {}
+    products = {}
+    for name, info in own.items():
+        states = info.get("states") or ""
+        extra = (other.get(name) or {}).get("states") or ""
+        merged = "".join(
+            "P" if i < len(extra) and extra[i] == "P" else c for i, c in enumerate(states)
+        )
+        products[name] = {**info, "states": merged, "present_count": merged.count("P")}
+    states = "".join(
+        "P" if set(day) == {"P"} else "A" if set(day) & {"P", "A"} else "M"
+        for day in zip(*(info["states"] for info in products.values()))
+    )
+    before = (block.get("all_required") or {}).get("present_count", 0)
+    every = {
+        **(block.get("all_required") or {}),
+        "states": states,
+        "present_count": states.count("P"),
+    }
+    return {"products": products, "all_required": every}, states.count("P") - before
+
+
 def _year_status(period: dict, present: int, expected: int) -> tuple[str, str]:
     """(label, css class). Verified/Accepted only when the period record says so."""
     science = period.get("scientific_status")
@@ -445,6 +473,10 @@ def _year_rows(periods: list[dict], coverage: dict) -> tuple[str, dict, set]:
             continue
         cov = (coverage.get("by_year") or {}).get(str(year)) or {}
         block = (cov.get("streams") or {}).get(stream) or {}
+        added = 0
+        if stream == "internal":
+            historical = (cov.get("streams") or {}).get("cls_brazil") or {}
+            block, added = _with_historical(block, historical)
         every = block.get("all_required") or {}
         states = every.get("states") or ""
         present = every.get("present_count", 0)
@@ -474,12 +506,15 @@ def _year_rows(periods: list[dict], coverage: dict) -> tuple[str, dict, set]:
         ]
         summary = f"Missing or incomplete: {gaps}" if gaps else "All days have all products."
         source = "historical (CLS)" if stream == "cls_brazil" else "internal hindcast"
+        shared = (
+            f" {added} days come from the historical (cawohdcst) output." if added else ""
+        )
         html_row = (
             f'<details class="year" id="year-{year}"><summary class="row">'
             f'<strong>{year}</strong><span><span class="tag {css}">{label}</span></span>'
             f"<span>{present}/{expected}</span>"
             f'{_strip(states, f"{year}: {present} of {expected} days with all products")}'
-            f'</summary><div class="detail"><div>{source.capitalize()}. {_esc(summary)}</div>'
+            f'</summary><div class="detail"><div>{source.capitalize()}. {_esc(summary)}{_esc(shared)}</div>'
             f'<div class="product"><span></span><span></span>{_months()}</div>'
             f'{"".join(products)}</div></details>'
         )
@@ -554,7 +589,7 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
     cards = ""
     for name, stream_name, key in (
         ("Historical", "historical_baseline", "cls_brazil"),
-        ("Internal hindcast", "remaining_internal", "internal"),
+        ("Hindcast", "remaining_internal", "internal"),
     ):
         present, expected = totals[key]
         share = 100 * present / expected if expected else 0

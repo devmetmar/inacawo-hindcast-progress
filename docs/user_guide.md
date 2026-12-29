@@ -46,7 +46,7 @@ python scripts/log_activity.py \
 
 ## Interpreting the dashboard
 
-- **Day counts**: days that have all four products. Historical years count CLS output, 2015 onward counts internal hindcast output.
+- **Day counts**: days that have all four products. Historical years count CLS output. From 2015 a day counts if the internal hindcast or the CLS (cawohdcst) output has it.
 - Day counts come from `day_presence_YYYY.json` when present, otherwise from the latest `inventory_scan_*.json`. Output from running jobs appears only after a new listing.
 - **Year status**: Running, Blocked and Failed follow the period's `execution_status`. "Files present" and "Partial" follow the day counts. "Verified" and "Accepted" appear only when the period records them.
 - **Running now** and **To do and issues** follow task and issue `status`.

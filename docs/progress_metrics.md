@@ -74,7 +74,7 @@ Rules:
 
 The dashboard shows one row per year, separate from the four remaining-stream metrics above.
 
-- Count: days on which all four products (`ocean2d`, `ocean3d`, `wrf2d`, `wrf3d`) have files. Historical years use the CLS stream, later years the internal stream.
+- Count: days on which all four products (`ocean2d`, `ocean3d`, `wrf2d`, `wrf3d`) have files. Historical years use the CLS stream. Later years use the internal stream plus days the CLS (cawohdcst) stream covers.
 - Source: `data/manifests/day_presence_YYYY.json`, otherwise synthesized from the latest `inventory_scan_*.json` (directory_names evidence). On-disk CLS `ocean2d_with_tm01` folders are folded into `ocean2d`.
 - **Does not** imply integrity `VERIFIED` or scientific `ACCEPTED`.
 - Sparse internal sample days must not be treated as year completion.

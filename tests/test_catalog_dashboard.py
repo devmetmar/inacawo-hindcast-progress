@@ -133,7 +133,7 @@ def test_timeline_ordering_known_before_unknown() -> None:
 def test_todo_counts_grouping_and_dataset_links() -> None:
     store = TrackingStore.load(ROOT)
     catalog = build_catalog_view(store)
-    assert catalog["summary"]["outstanding_todos"] == 5
+    assert catalog["summary"]["outstanding_todos"] == 4
     groups = catalog["todo_groups"]
     assert len(groups["not_started"]) >= 1  # READY + NOT_STARTED
     assert len(groups["completed_recently"]) == 0
@@ -313,8 +313,8 @@ def test_dashboard_year_rows() -> None:
 
     assert html.count('class="year"') == 31
     assert "Files present" in row(1995) and "365/365" in row(1995)
-    assert "Running" in row(2015) and "342/365" in row(2015)
-    assert "8\u201312 Jan, 14\u201331 Jan" in row(2015)
+    assert "Files present" in row(2015) and "365/365" in row(2015)
+    assert "historical (cawohdcst) output" in row(2015)
     assert "Not started" in row(2017)
     for product in ("ocean2d", "ocean3d", "wrf2d", "wrf3d"):
         assert product in row(2015)

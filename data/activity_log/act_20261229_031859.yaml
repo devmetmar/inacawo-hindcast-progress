@@ -1,0 +1,10 @@
+id: act_20261229_031859
+timestamp: '2026-12-29T03:18:59+00:00'
+actor: cawohdcst_ft2
+entity_type: period
+entity_id: period_2015
+action: status_change
+previous_state: RUNNING
+new_state: COMPLETED
+evidence_reference: null
+notes: Orchestrator jobs completed; January 2015 covered by cawohdcst output.

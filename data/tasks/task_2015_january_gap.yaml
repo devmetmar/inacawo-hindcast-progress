@@ -8,7 +8,7 @@ workflow_stage_id: stage_c_hindcast_execution
 priority: HIGH
 owner: member_02
 reviewer: null
-status: READY
+status: CANCELLED
 start_date: null
 due_date: null
 depends_on: []
@@ -30,6 +30,8 @@ related_period_ids:
 - period_2015
 related_product: null
 completed_date: null
-last_updated: '2026-12-22'
-notes: Does not imply integrity VERIFIED or scientific ACCEPTED. February–December
-  2015 directories are already present per the 2026-12-22 scan.
+last_updated: '2026-12-29'
+notes: >
+  Not needed: cawohdcst output covers all of January 2015 for the four products
+  (checked 2026-12-29; ocean2d in ocean2d_with_tm01). Does not imply integrity
+  VERIFIED or scientific ACCEPTED.

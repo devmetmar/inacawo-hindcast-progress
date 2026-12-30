@@ -73,7 +73,7 @@ def _current(task: dict, live: dict) -> tuple[str, dict]:
     return "", {}
 
 
-def _page(title: str, body: str, current: str, foot: str = "", base: str = "", reload: bool = False) -> str:
+def _page(title: str, body: str, current: str, foot: str = "", base: str = "", reload: bool = False, since: str = "") -> str:
     """The shared shell: menu, theme button and script. current is the active menu page."""
     base_tag = f'<base href="{base}">\n' if base else ""
     # With a base address, "#content" would lead to another page.
@@ -82,12 +82,18 @@ def _page(title: str, body: str, current: str, foot: str = "", base: str = "", r
         f'<a href="{href}"{" aria-current=page" if href == current else ""}>{label}</a>'
         for href, label in (("index.html", "Progress"), ("technical.html", "Status"))
     )
+    # since: when the data was collected. page.js shows the badge only while that is recent.
+    badge = (
+        f'<span class="live" data-since="{_esc(since)}" hidden'
+        ' title="Updates by itself; data is collected about every 15 minutes">REALTIME</span>'
+        if since else ""
+    )
     return (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">\n{base_tag}'
         f"<title>{_esc(title)}</title>\n<style>{_CSS}</style>\n{_THEME_SCRIPT}\n</head>\n"
         f'<body{" data-reload=1" if reload else ""}>\n{skip}<header class="top"><a class="brand" href="index.html">INACAWO Hindcast</a>'
-        f'<nav class="menu" aria-label="Pages">{menu}</nav>'
+        f'{badge}<nav class="menu" aria-label="Pages">{menu}</nav>'
         f'<button id="theme" type="button" hidden>{_THEME_ICONS}</button></header>\n'
         f'<main id="content">\n{body}\n</main>\n'
         f'{f"<footer class=muted>{foot}</footer>" if foot else ""}\n{_SCRIPT}\n</body>\n</html>\n'
@@ -843,12 +849,7 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
         measured = live["checked_at"][:10]
         metadata = {**metadata, "pace": {"days_per_day": live["days_last_24h"], "measured": measured}}
     updated = _stamp(live["checked_at"]) if live else _esc(_day(progress["generated_at"]))
-    # page.js shows the badge only while the collected data is recent.
-    badge = (
-        f' <span class="live" data-since="{_esc(live["checked_at"])}" hidden'
-        ' title="Updates by itself; data is collected about every 15 minutes">REALTIME</span>'
-        if live else ""
-    )
+    since = live["checked_at"] if live else ""
     present, expected = totals["internal"]
     hindcast = [y for y, info in years.items() if info["stream"] == "internal"]
     period = f"{min(hindcast)}\u2013{max(hindcast)}" if hindcast else ""
@@ -865,7 +866,7 @@ Simulated means the output files exist. It does not mean they are verified or ac
         ("running", "Running"), ("queue", "Queue"), ("logs", "Logs"), ("inputs", "Inputs"),
         ("years", "Output"), ("open", "Issues"), ("troubleshooting", "Troubleshooting"), ("reports", "Reports"),
     )
-    technical = f"""<h1>Pipeline status{badge}</h1>
+    technical = f"""<h1>Pipeline status</h1>
 {_pipeline_line(running, live)}
 <p class="muted">Updated {updated}. Counts, queue and logs are collected about every 15 minutes. The team updates task status, issues and reports by hand.</p>
 <nav class="jump" aria-label="Sections">{{jump}}</nav>
@@ -888,9 +889,9 @@ Files present does not mean verified or accepted.</p>"""
     jump = "".join(f'<a href="#{i}">{label}</a>' for i, label in sections if f'<section id="{i}"' in technical)
     technical = technical.replace("{jump}", jump, 1)
     return {
-        "index.html": _page("INACAWO hindcast progress", overview, "index.html", foot=overview_foot, reload=True),
+        "index.html": _page("INACAWO hindcast progress", overview, "index.html", foot=overview_foot, reload=True, since=since),
         "technical.html": _page(
-            "INACAWO hindcast pipeline status", technical, "technical.html", foot=technical_foot, reload=True
+            "INACAWO hindcast pipeline status", technical, "technical.html", foot=technical_foot, reload=True, since=since
         ),
     }
 

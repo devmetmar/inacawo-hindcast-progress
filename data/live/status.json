@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T22:35:14+00:00",
+ "checked_at": "2026-12-30T22:50:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -9,7 +9,7 @@
    "GLORYS": 366,
    "WPS real": 358,
    "SWAN boundary": 366,
-   "ROMS forcing": 239
+   "ROMS forcing": 241
   },
   "2017": {
    "days": 365,
@@ -116,11 +116,14 @@
   "HDCST-FT": {
    "running": 1
   },
-  "forcing_days": {
+  "post2d_days": {
+   "running": 1
+  },
+  "post3d_days": {
    "running": 1
   },
   "postR2d_days": {
-   "running": 1
+   "running": 2
   },
   "postR3d_days": {
    "running": 1
@@ -134,7 +137,7 @@
  },
  "current": {
   "2016": {
-   "day": "2016-07-05",
+   "day": "2016-07-06",
    "state": "model running"
   }
  },
@@ -142,21 +145,21 @@
  "days_last_24h": 40,
  "logs": {
   "Hindcast 2016": [
-   "12-30 22:11 POSTPROCESS kick 20160704..20160704 (--stage all --no-wait)",
-   "12-30 22:11 y2016_q3_20160704 day 20160704 submit+post-kick finished",
-   "12-30 22:11 post arrays live; skip kick 20160703",
-   "12-30 22:11 post arrays live; skip kick 20160704",
-   "12-30 22:11 day 20160705 try 1",
-   "12-30 22:11 q3 hindcast 20160705 prior=20160704",
-   "12-30 22:11 y2016_q3_20160705 CLS-aligned orchestrator start",
-   "12-30 22:11 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
-   "12-30 22:11 STAGE triad: verify prior f20160704",
-   "12-30 22:11 STAGE busy-check: no active HDCAST on 20160705..20160705",
-   "12-30 22:11 STAGE setup: run_hindcast 20160705..20160705 --stage setup",
-   "12-30 22:12 STAGE binary+nodelist: safe coawstM + nodelist for 20160705..20160705",
-   "12-30 22:12 STAGE backup-outputs: archive pre-existing raw & post for 20160705..20160705",
-   "12-30 22:12 STAGE submit+post pipeline: 20160705..20160705",
-   "12-30 22:12 HINDCAST day 20160705"
+   "12-30 22:43 POSTPROCESS kick 20160705..20160705 (--stage all --no-wait)",
+   "12-30 22:43 y2016_q3_20160705 day 20160705 submit+post-kick finished",
+   "12-30 22:43 post arrays live; skip kick 20160704",
+   "12-30 22:43 post arrays live; skip kick 20160705",
+   "12-30 22:43 day 20160706 try 1",
+   "12-30 22:43 q3 hindcast 20160706 prior=20160705",
+   "12-30 22:43 y2016_q3_20160706 CLS-aligned orchestrator start",
+   "12-30 22:43 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
+   "12-30 22:43 STAGE triad: verify prior f20160705",
+   "12-30 22:43 STAGE busy-check: no active HDCAST on 20160706..20160706",
+   "12-30 22:43 STAGE setup: run_hindcast 20160706..20160706 --stage setup",
+   "12-30 22:43 STAGE binary+nodelist: safe coawstM + nodelist for 20160706..20160706",
+   "12-30 22:44 STAGE backup-outputs: archive pre-existing raw & post for 20160706..20160706",
+   "12-30 22:44 STAGE submit+post pipeline: 20160706..20160706",
+   "12-30 22:44 HINDCAST day 20160706"
   ],
   "Forcing 2016": [
    "12-30 22:04 kick roms-gcawo 20160824 partition=HDCAST",
@@ -170,10 +173,10 @@
    "12-30 22:32 gcawo 20160826 already writing; skip kick",
    "12-30 22:33 gcawo 20160824 already writing; skip kick",
    "12-30 22:34 gcawo 20160822 already writing; skip kick",
-   "12-30 22:35 first WPS gap 20161224; fill full year (no HDCST wait)",
-   "12-30 22:35 year fill 20160101..20170101 (no HDCST wait)",
    "12-30 22:35 gcawo 20160827 already writing; skip kick",
-   "12-30 22:35 gcawo 20160828 already writing; skip kick"
+   "12-30 22:35 gcawo 20160828 already writing; skip kick",
+   "12-30 22:49 first WPS gap 20161224; fill full year (no HDCST wait)",
+   "12-30 22:49 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "12-29 08:25 2017 stage finished",
@@ -189,8 +192,8 @@
    "12-30 05:07 2018 swan finished rc=0",
    "12-30 09:41 2018 roms finished rc=0",
    "12-30 09:41 2018 stage finished",
-   "12-30 22:32 download rc=1",
-   "12-30 22:33 download 20190101-20191231 pad 20200101"
+   "12-30 22:47 download 20190101-20191231 pad 20200101",
+   "12-30 22:50 download rc=1"
   ]
  }
 }

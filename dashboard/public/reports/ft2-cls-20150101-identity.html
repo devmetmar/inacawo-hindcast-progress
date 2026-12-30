@@ -202,7 +202,7 @@ dd{margin:0}
 </main>
 
 <script>
-// Theme button, age of the data, and a reload that keeps open sections open.
+// Theme button, age of the data, and a reload on new data that keeps open sections open.
 // Inlined by generate.py. Without it the page is dark, shows UTC times and does not reload.
 (function () {
   var root = document.documentElement, button = document.getElementById("theme"), loaded = Date.now();
@@ -238,16 +238,31 @@ dd{margin:0}
   if (!saved) reveal();
   addEventListener("hashchange", reveal);
 
-  function reload() {
-    loaded = Date.now();
-    fetch(location.href, {cache: "no-store"}).then(function (r) {
-      if (!r.ok) return;
-      try {
-        sessionStorage.setItem("open", JSON.stringify({page: location.pathname,
-          open: all.filter(function (d) { return d.open; }).map(key)}));
-      } catch (e) {}
-      location.reload();
-    }).catch(function () {});
+  // Reload only when the published page holds newer data than the one on screen.
+  var checked = loaded, checking = false;
+  function newest(doc) {
+    return Array.from(doc.querySelectorAll("time[data-live]"), function (t) {
+      return t.getAttribute("datetime");
+    }).sort().pop() || "";
+  }
+  // Not while the tab is hidden or text is selected for copying.
+  function busy() { return document.hidden || !getSelection().isCollapsed; }
+  function check() {
+    if (!document.body.dataset.reload || checking || busy()) return;
+    checking = true;
+    checked = Date.now();
+    fetch(location.href, {cache: "no-store"})
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (html) {
+        if (busy() || newest(new DOMParser().parseFromString(html, "text/html")) <= newest(document)) return;
+        try {
+          sessionStorage.setItem("open", JSON.stringify({page: location.pathname,
+            open: all.filter(function (d) { return d.open; }).map(key)}));
+        } catch (e) {}
+        location.reload();
+      })
+      .catch(function () {})
+      .then(function () { checking = false; });
   }
   function tick() {
     document.querySelectorAll("time[data-live]").forEach(function (t) {
@@ -259,12 +274,14 @@ dd{margin:0}
       t.textContent = age + " (" + t.dataset.at + ")" + (stale ? " - auto-update may have stopped" : "");
       t.classList.toggle("warn", stale);
     });
-    // Not while the tab is hidden or text is selected for copying.
-    if (document.body.dataset.reload && !document.hidden && getSelection().isCollapsed
-        && Date.now() - loaded > 300000) reload();
+    if (Date.now() - checked >= 60000) check();
   }
   tick();
   setInterval(tick, 30000);
+  // Background tabs get slow timers, so look again as soon as the tab is back.
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { tick(); check(); }
+  });
 })();
 </script>
 </body>

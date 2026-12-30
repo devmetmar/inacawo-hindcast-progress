@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T11:10:04+00:00",
+ "checked_at": "2026-12-30T11:25:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -116,19 +116,10 @@
   "HDCST-FT": {
    "running": 1
   },
-  "post2d_days": {
-   "running": 2
-  },
-  "post3d_days": {
-   "running": 2
-  },
   "postR2d_days": {
    "running": 2
   },
   "postR3d_days": {
-   "running": 2
-  },
-  "run_real": {
    "running": 2
   },
   "y2016": {
@@ -165,7 +156,6 @@
    "12-30 11:02 HINDCAST day 20160617"
   ],
   "Forcing 2016": [
-   "12-30 10:03 kick metgrid 20161219 partition=HDCAST",
    "12-30 10:03 kick metgrid 20161220 partition=HDCAST",
    "12-30 10:04 kick metgrid 20161221 partition=HDCAST",
    "12-30 10:30 gcawo 20160708 already writing; skip kick",
@@ -178,8 +168,9 @@
    "12-30 11:05 kick real 20161212 partition=HDCAST",
    "12-30 11:05 kick real 20161213 partition=HDCAST",
    "12-30 11:09 first WPS gap 20161212; fill full year (no HDCST wait)",
-   "12-30 11:09 year fill 20160101..20170101 (no HDCST wait)",
-   "12-30 11:09 gcawo 20160707 already writing; skip kick"
+   "12-30 11:25 first WPS gap 20161214; fill full year (no HDCST wait)",
+   "12-30 11:25 year fill 20160101..20170101 (no HDCST wait)",
+   "12-30 11:25 gcawo 20160707 already writing; skip kick"
   ],
   "Input campaign 2017-2026": [
    "12-29 08:25 2017 stage finished",
@@ -195,8 +186,8 @@
    "12-30 05:07 2018 swan finished rc=0",
    "12-30 09:41 2018 roms finished rc=0",
    "12-30 09:41 2018 stage finished",
-   "12-30 11:06 download 20190101-20191231 pad 20200101",
-   "12-30 11:10 download rc=1"
+   "12-30 11:22 download rc=1",
+   "12-30 11:24 download 20190101-20191231 pad 20200101"
   ]
  }
 }

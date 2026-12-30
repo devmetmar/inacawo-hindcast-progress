@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T07:25:05+00:00",
+ "checked_at": "2026-12-30T07:40:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -29,12 +29,12 @@
    "GLORYS": 365,
    "WPS real": 365,
    "SWAN boundary": 365,
-   "ROMS forcing": 329
+   "ROMS forcing": 336
   },
   "2019": {
    "days": 365,
    "ERA5 surface": 365,
-   "ERA5 pressure": 305,
+   "ERA5 pressure": 312,
    "ERA5 waves": 365,
    "GLORYS": 365,
    "WPS real": 1,
@@ -117,11 +117,8 @@
    "running": 1
   },
   "forcing_days": {
-   "pending": 29,
+   "pending": 22,
    "running": 8
-  },
-  "post3d_days": {
-   "running": 1
   },
   "postR2d_days": {
    "running": 1
@@ -176,8 +173,8 @@
    "12-30 07:04 kick real 20161207 partition=HDCAST",
    "12-30 07:08 first WPS gap 20161205; fill full year (no HDCST wait)",
    "12-30 07:12 first WPS gap 20161207; fill full year (no HDCST wait)",
-   "12-30 07:24 first WPS gap 20161208; fill full year (no HDCST wait)",
-   "12-30 07:24 year fill 20160101..20170101 (no HDCST wait)"
+   "12-30 07:39 first WPS gap 20161208; fill full year (no HDCST wait)",
+   "12-30 07:39 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "12-29 07:59 campaign download 2018 skip (already complete)",

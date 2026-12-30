@@ -8,6 +8,9 @@
   --sea:#0e7a6f;--sand:#9a6b0c;--empty:#d3e0e2;--coral:#b83a14;
   --sea-tint:#bfe3dd;--sand-tint:#f0dfb8;--coral-tint:#f8d5ca}
 
+/* --head: height of the fixed menu. The padding keeps anchors and focus clear of it and of .jump. */
+:root{--head:3.8rem}
+html{scroll-padding-top:calc(var(--head) + 3.75rem)}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 body{margin:0 auto;max-width:64rem;padding:0 1.25rem 4rem;background:var(--bg);color:var(--ink);
   font:1rem/1.55 "Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;font-variant-numeric:tabular-nums}
@@ -27,20 +30,23 @@ p{max-width:68ch;margin:.6rem 0}
 .skip:focus{position:static;display:inline-block;padding:.7rem 0}
 
 /* Shell */
-.top{display:flex;align-items:center;gap:.25rem 1.5rem;padding:.75rem 0;margin-bottom:clamp(1.5rem,4vw,3rem)}
-.brand{font-weight:650;margin-right:auto}
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.25rem 1.5rem;padding:.5rem 0;
+  background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:clamp(1.5rem,4vw,3rem)}
+.brand{display:flex;align-items:center;min-height:2.75rem;margin-right:auto;font-weight:650;color:var(--ink);
+  text-decoration:none}
+.brand:hover{text-decoration:underline}
 .menu{display:flex;gap:1.5rem}
 .menu a{display:flex;align-items:center;min-height:2.75rem;color:var(--muted);text-decoration:none;
   border-block:3px solid transparent}
 .menu a:hover{color:var(--ink)}
 .menu a[aria-current]{color:var(--ink);font-weight:650;border-bottom-color:var(--sea)}
-#theme{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;color:var(--ink);background:none;
-  border:1px solid var(--muted);border-radius:4px}
+#theme{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.65rem;padding:0;
+  color:var(--ink);background:none;border:0;border-radius:4px}
 #theme[hidden],:root:not([data-theme=light]) .moon,:root[data-theme=light] .sun{display:none}
 #theme:hover{background:var(--soft)}
 #theme path{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
 #theme circle,#theme .moon path{fill:currentColor}
-section{margin-top:clamp(2.25rem,5vw,3.5rem);scroll-margin-top:3.5rem}
+section{margin-top:clamp(2.25rem,5vw,3.5rem)}
 footer{margin-top:clamp(2.5rem,6vw,4.5rem);padding-top:1rem;border-top:1px solid var(--line)}
 
 /* Progress: forecast and day map */
@@ -69,8 +75,8 @@ footer{margin-top:clamp(2.5rem,6vw,4.5rem);padding-top:1rem;border-top:1px solid
 .months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.75rem}
 .months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:3px}
 
-/* Technical */
-.jump{position:sticky;top:0;z-index:1;display:flex;gap:1.4rem;overflow-x:auto;margin-top:1.5rem;
+/* Status */
+.jump{position:sticky;top:var(--head);z-index:1;display:flex;gap:1.4rem;overflow-x:auto;margin-top:1.5rem;
   background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
 .jump a{display:flex;align-items:center;min-height:2.75rem;text-decoration:none}
 .jump a:hover{text-decoration:underline}
@@ -132,7 +138,9 @@ dd{margin:0}
   .product>span:empty:not([class]){display:none}}
 @media(max-width:36rem){
   body{padding-inline:1rem}
-  .top{flex-wrap:wrap}
+  /* The name scrolls away; only the menu row stays, to leave room for content. */
+  :root{--head:3.5rem}
+  .top{flex-wrap:wrap;top:-2.5rem;row-gap:0;padding-top:0}
   .brand{flex-basis:100%}
   #theme{margin-left:auto}
   .year-row,.scale{grid-template-columns:1fr auto;row-gap:.2rem}

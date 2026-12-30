@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the static dashboard: Progress, Technical, and one page per report."""
+"""Generate the static dashboard: Progress, Status, and one page per report."""
 
 from __future__ import annotations
 
@@ -80,13 +80,13 @@ def _page(title: str, body: str, current: str, foot: str = "", base: str = "", r
     skip = "" if base else '<a class="skip" href="#content">Skip to content</a>\n'
     menu = "".join(
         f'<a href="{href}"{" aria-current=page" if href == current else ""}>{label}</a>'
-        for href, label in (("index.html", "Progress"), ("technical.html", "Technical"))
+        for href, label in (("index.html", "Progress"), ("technical.html", "Status"))
     )
     return (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">\n{base_tag}'
         f"<title>{_esc(title)}</title>\n<style>{_CSS}</style>\n{_THEME_SCRIPT}\n</head>\n"
-        f'<body{" data-reload=1" if reload else ""}>\n{skip}<header class="top"><span class="brand">INACAWO Hindcast</span>'
+        f'<body{" data-reload=1" if reload else ""}>\n{skip}<header class="top"><a class="brand" href="index.html">INACAWO Hindcast</a>'
         f'<nav class="menu" aria-label="Pages">{menu}</nav>'
         f'<button id="theme" type="button" hidden>{_THEME_ICONS}</button></header>\n'
         f'<main id="content">\n{body}\n</main>\n'
@@ -826,7 +826,7 @@ def _report_links(reports: list[dict], newest: int = 5) -> str:
 
 
 def render(store: TrackingStore, progress: dict, catalog: dict | None = None) -> dict[str, str]:
-    """Page name to HTML: Progress for everyone, Technical for the team."""
+    """Page name to HTML: Progress for everyone, Status (technical.html) for the team."""
     catalog = catalog or build_catalog_view(store)
     rows, totals, scans, years = _year_rows(store.periods, catalog.get("day_coverage") or {})
     running = [t for t in store.tasks if t.get("status") == "RUNNING"]
@@ -852,7 +852,7 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
 <section id="map" aria-label="Days simulated per year">{_day_map(years, running, live, metadata.get("historical_delivery"))}</section>"""
     overview_foot = """<p>The hindcast simulates past atmosphere, wave and ocean conditions one day at a time.
 Simulated means the output files exist. It does not mean they are verified or accepted.</p>
-<p>Select a year to see its missing dates. Issues, logs, input data and reports are on the <a href="technical.html">Technical page</a>.</p>"""
+<p>Select a year to see its missing dates. Issues, logs, input data and reports are on the <a href="technical.html">Status page</a>.</p>"""
 
     sections = (
         ("running", "Running"), ("queue", "Queue"), ("logs", "Logs"), ("inputs", "Inputs"),

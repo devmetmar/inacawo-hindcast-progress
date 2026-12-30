@@ -331,8 +331,8 @@ def test_progress_page_is_for_everyone_and_technical_has_the_detail() -> None:
     pages = _load_generate().render(store, compute_progress(store))
     simple, technical = pages["index.html"], pages["technical.html"]
     assert '<section id="map"' in simple
-    assert "Open issues" not in simple and "ERA5" not in simple  # issues belong on Technical
-    # One row per hindcast year, each leading to its own detail on the Technical page.
+    assert "Open issues" not in simple and "ERA5" not in simple  # issues belong on Status
+    # One row per hindcast year, each leading to its own detail on the Status page.
     for year in range(2015, 2027):
         assert f'href="technical.html#year-{year}"' in simple
         assert f'id="year-{year}"' in technical
@@ -348,6 +348,7 @@ def test_progress_page_is_for_everyone_and_technical_has_the_detail() -> None:
         assert 'href="index.html"' in page and 'href="technical.html"' in page
         assert page.count("aria-current=page") == 1
         assert 'id="theme"' in page
+        assert '<a class="brand" href="index.html">' in page
         assert page.count("<h1") == 1 and page.count("<main") == 1
         assert len(page.encode("utf-8")) < 100_000
 

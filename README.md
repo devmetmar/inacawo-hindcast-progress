@@ -16,7 +16,7 @@ This repository tracks **progress, evidence, issues, and readiness**. It does **
 Two pages, regenerated with `python dashboard/generate.py`:
 
 - **Progress** (`dashboard/public/index.html`), for everyone: forecast finish against the target, a day map with one row per year and a mark on the day being simulated.
-- **Technical** (`dashboard/public/technical.html`), for the team: input data per year, job queue, running logs, output per product with missing dates, issues, troubleshooting, reports (one generated page each, under `dashboard/public/reports/`).
+- **Status** (`dashboard/public/technical.html`), for the team: input data per year, job queue, running logs, output per product with missing dates, issues, troubleshooting, reports (one generated page each, under `dashboard/public/reports/`).
 
 Design direction is in [DESIGN.md](DESIGN.md); styles are in `dashboard/style.css` and the page script in `dashboard/page.js`. The theme is dark by default; the button at the top right switches to light and the browser remembers it.
 

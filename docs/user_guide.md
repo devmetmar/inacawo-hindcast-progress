@@ -23,7 +23,7 @@ python scripts/compute_progress.py
 python dashboard/generate.py
 ```
 
-Open `dashboard/public/index.html` in a browser. The Progress page is for all readers; the Technical page has inputs, queue, logs, output per product and reports.
+Open `dashboard/public/index.html` in a browser. The Progress page is for all readers; the Status page has inputs, queue, logs, output per product and reports.
 
 ## Updating status safely
 
@@ -55,7 +55,7 @@ python scripts/log_activity.py \
 - **QC** of post-processed files: `scripts/qc/qc_postprocessed.py` (read-only). Run it as a Slurm array, not on the login node.
 - **Forecast**: the days left divided by the days finished in the last 24 hours, compared with `metadata.target` in `data/project.yaml`. `metadata.pace` there is used only when no live count exists.
 - **Running now** and **To do and issues** follow task and issue `status`; the model day comes from the orchestrator log.
-- Dataset records, workflow stages, metrics and saved HPC snapshots are not on the pages; the Technical page shows the live queue instead. Read them in `data/` or run `python scripts/compute_progress.py`.
+- Dataset records, workflow stages, metrics and saved HPC snapshots are not on the pages; the Status page shows the live queue instead. Read them in `data/` or run `python scripts/compute_progress.py`.
 
 ## Registering a dataset
 

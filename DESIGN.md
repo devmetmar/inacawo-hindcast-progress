@@ -9,14 +9,14 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
 
 The hindcast is a count of days: one model day after another, 2015 to 2026. The page shows exactly that. One row is one year, the row fills with sea colour as days are simulated, and one coral mark shows the day being simulated now.
 
-The day strip is the motif. It appears as the map on Progress, as the output rows on Technical, and as the fill behind the counts in the input table.
+The day strip is the motif. It appears as the map on Progress, as the output rows on Status, and as the fill behind the counts in the input table.
 
 ## Pages
 
 | Page | Reader | Question it answers |
 |---|---|---|
 | Progress | Managers, partners | When will it finish, and how far is it? |
-| Technical | Modelling team | Is the pipeline moving, and where is it stuck? |
+| Status | Modelling team | Is the pipeline moving, and where is it stuck? |
 
 ## Decisions and reasons
 
@@ -29,9 +29,10 @@ The day strip is the motif. It appears as the map on Progress, as the output row
 | Coral only for the current day, a late forecast, and faults | It is the one accent and means "look here" |
 | Running is shown in plain ink, not colour | It is the normal state |
 | System typeface with equal-width digits | Counts line up, and no font is loaded from another company |
-| Status words sit in small square-cornered labels, on Technical only | The team scans for them; managers get plain words |
-| Issues are on Technical only | Owner's choice: Progress stays on the forecast and the map |
+| Status words sit in small square-cornered labels, on Status only | The team scans for them; managers get plain words |
+| Issues are on Status only | Owner's choice: Progress stays on the forecast and the map |
 | A sun or moon symbol switches the theme | It shows the theme you get; the button has a spoken name and a tooltip |
+| The menu stays at the top while scrolling | Owner's choice. On phones only the menu row stays, so content keeps the screen |
 | No cards and no shadows | Rows and space group the content; nothing needs to float |
 | Dark by default, with a light switch | Owner's choice. The page is watched next to terminals; light suits printing and meetings |
 | No animation | The page is read at a glance and reloads every five minutes |

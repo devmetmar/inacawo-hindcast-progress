@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T13:05:08+00:00",
+ "checked_at": "2026-12-30T13:20:05+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -7,7 +7,7 @@
    "ERA5 pressure": 366,
    "ERA5 waves": 366,
    "GLORYS": 366,
-   "WPS real": 348,
+   "WPS real": 350,
    "SWAN boundary": 366,
    "ROMS forcing": 201
   },
@@ -116,6 +116,12 @@
   "HDCST-FT": {
    "running": 1
   },
+  "post2d_days": {
+   "running": 1
+  },
+  "post3d_days": {
+   "running": 1
+  },
   "postR2d_days": {
    "running": 1
   },
@@ -131,34 +137,31 @@
  },
  "current": {
   "2016": {
-   "day": "2016-06-19",
+   "day": "2016-06-20",
    "state": "model running"
   }
  },
  "scratch_use_percent": 68,
- "days_last_24h": 40,
+ "days_last_24h": 41,
  "logs": {
   "Hindcast 2016": [
-   "12-30 11:59 HINDCAST day 20160618",
-   "12-30 12:33 POSTPROCESS kick 20160618..20160618 (--stage all --no-wait)",
-   "12-30 12:33 y2016_q2_20160618 day 20160618 submit+post-kick finished",
-   "12-30 12:33 post arrays live; skip kick 20160618",
-   "12-30 12:33 day 20160619 try 1",
-   "12-30 12:33 q2 hindcast 20160619 prior=20160618",
-   "12-30 12:33 y2016_q2_20160619 CLS-aligned orchestrator start",
-   "12-30 12:33 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
-   "12-30 12:33 STAGE triad: verify prior f20160618",
-   "12-30 12:33 STAGE busy-check: no active HDCAST on 20160619..20160619",
-   "12-30 12:33 STAGE setup: run_hindcast 20160619..20160619 --stage setup",
-   "12-30 12:34 STAGE binary+nodelist: safe coawstM + nodelist for 20160619..20160619",
-   "12-30 12:34 STAGE backup-outputs: archive pre-existing raw & post for 20160619..20160619",
-   "12-30 12:34 STAGE submit+post pipeline: 20160619..20160619",
-   "12-30 12:34 HINDCAST day 20160619"
+   "12-30 13:12 POSTPROCESS kick 20160619..20160619 (--stage all --no-wait)",
+   "12-30 13:12 y2016_q2_20160619 day 20160619 submit+post-kick finished",
+   "12-30 13:12 post arrays live; skip kick 20160618",
+   "12-30 13:12 post arrays live; skip kick 20160619",
+   "12-30 13:12 day 20160620 try 1",
+   "12-30 13:12 q2 hindcast 20160620 prior=20160619",
+   "12-30 13:12 y2016_q2_20160620 CLS-aligned orchestrator start",
+   "12-30 13:12 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
+   "12-30 13:12 STAGE triad: verify prior f20160619",
+   "12-30 13:12 STAGE busy-check: no active HDCAST on 20160620..20160620",
+   "12-30 13:12 STAGE setup: run_hindcast 20160620..20160620 --stage setup",
+   "12-30 13:12 STAGE binary+nodelist: safe coawstM + nodelist for 20160620..20160620",
+   "12-30 13:12 STAGE backup-outputs: archive pre-existing raw & post for 20160620..20160620",
+   "12-30 13:12 STAGE submit+post pipeline: 20160620..20160620",
+   "12-30 13:12 HINDCAST day 20160620"
   ],
   "Forcing 2016": [
-   "12-30 12:03 kick metgrid 20161222 partition=HDCAST",
-   "12-30 12:03 kick metgrid 20161223 partition=HDCAST",
-   "12-30 12:03 kick metgrid 20161224 partition=HDCAST",
    "12-30 12:04 kick metgrid 20161225 partition=HDCAST",
    "12-30 12:29 gcawo 20160707 already writing; skip kick",
    "12-30 12:30 gcawo 20160713 already writing; skip kick",
@@ -169,8 +172,11 @@
    "12-30 12:31 gcawo 20160720 already writing; skip kick",
    "12-30 12:32 gcawo 20160715 already writing; skip kick",
    "12-30 12:32 gcawo 20160717 already writing; skip kick",
-   "12-30 13:05 first WPS gap 20161214; fill full year (no HDCST wait)",
-   "12-30 13:05 year fill 20160101..20170101 (no HDCST wait)"
+   "12-30 13:06 kick real 20161214 partition=HDCAST",
+   "12-30 13:06 kick real 20161215 partition=HDCAST",
+   "12-30 13:10 first WPS gap 20161214; fill full year (no HDCST wait)",
+   "12-30 13:19 first WPS gap 20161216; fill full year (no HDCST wait)",
+   "12-30 13:19 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "12-29 08:25 2017 stage finished",
@@ -186,8 +192,8 @@
    "12-30 05:07 2018 swan finished rc=0",
    "12-30 09:41 2018 roms finished rc=0",
    "12-30 09:41 2018 stage finished",
-   "12-30 13:03 download rc=1",
-   "12-30 13:04 download 20190101-20191231 pad 20200101"
+   "12-30 13:16 download rc=1",
+   "12-30 13:17 download 20190101-20191231 pad 20200101"
   ]
  }
 }

@@ -3,141 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../"><title>CLS baseline warm-start findings</title>
-<style>
-:root{color-scheme:dark;--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
-  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
-  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
-  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}
-:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
-  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
-  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
-  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+<base href="../">
+<title>CLS baseline warm-start findings</title>
+<style>/* Direction and reasons: DESIGN.md. Inlined into every page by generate.py. */
+:root{color-scheme:dark;
+  --bg:#0c1a21;--soft:#13262f;--line:#2a4049;--ink:#e9f0ef;--muted:#a3b7bc;--link:#7fd0c4;
+  --sea:#3db5a5;--sand:#d8ab57;--empty:#1d323c;--coral:#ff8f6b;
+  --sea-tint:#17473f;--sand-tint:#45391f;--coral-tint:#4d2a21}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#f3f8f8;--soft:#e6eff0;--line:#c3d3d6;--ink:#0f242c;--muted:#48606a;--link:#0a665d;
+  --sea:#0e7a6f;--sand:#9a6b0c;--empty:#d3e0e2;--coral:#b83a14;
+  --sea-tint:#bfe3dd;--sand-tint:#f0dfb8;--coral-tint:#f8d5ca}
+
+/* --head: height of the fixed menu. The padding keeps anchors and focus clear of it and of .jump. */
+:root{--head:3.8rem}
+html{scroll-padding-top:calc(var(--head) + 3.75rem)}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-body{margin:0 auto;max-width:60rem;padding:0 1rem 3rem;background:var(--bg);color:var(--ink);
-  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-h1{font-size:1.45rem;margin:0;line-height:1.25}
-h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
-a{color:var(--link)}
-:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.muted{color:var(--muted);font-size:.86rem}
-.warn{color:var(--part);font-weight:600}
-.top{display:flex;align-items:center;gap:.4rem 1.2rem;flex-wrap:wrap;padding:.7rem 0;margin-bottom:1.2rem;
-  border-bottom:1px solid var(--line)}
-.brand{font-weight:700;margin-right:auto}
-.menu{display:flex;gap:.3rem}
-.menu a{padding:.35rem .8rem;border-radius:.4rem;color:var(--muted);text-decoration:none;font-weight:600}
-.menu a:hover{background:var(--soft);color:var(--ink)}
-.menu a[aria-current]{background:var(--run-bg);color:var(--run)}
-#theme{font:inherit;font-size:.86rem;color:var(--ink);background:none;border:1px solid var(--line);
-  border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}
+body{margin:0 auto;max-width:64rem;padding:0 1.25rem 4rem;background:var(--bg);color:var(--ink);
+  font:1rem/1.55 "Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+a:active,button:active,summary:active{opacity:.7}
+a[href],button,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+h1{font-size:clamp(1.65rem,1.1rem + 2.4vw,2.6rem);font-weight:650;line-height:1.15;letter-spacing:-.015em;
+  margin:0;max-width:24ch;text-wrap:balance}
+h2{font-size:1.2rem;font-weight:650;line-height:1.3;margin:0 0 .75rem}
+h3{font-size:1rem;margin:1.5rem 0 .4rem}
+p{max-width:68ch;margin:.6rem 0}
+.muted{color:var(--muted);font-size:.9rem}
+.warn{color:var(--coral);font-weight:600}
+.skip{position:absolute;left:-99rem}
+.skip:focus{position:static;display:inline-block;padding:.7rem 0}
+
+/* Shell */
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.25rem 1.5rem;padding:.5rem 0;
+  background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:clamp(1.5rem,4vw,3rem)}
+.brand{display:flex;align-items:center;min-height:2.75rem;margin-right:auto;font-weight:650;color:var(--ink);
+  text-decoration:none}
+.brand:hover{text-decoration:underline}
+.menu{display:flex;gap:1.5rem}
+.menu a{display:flex;align-items:center;min-height:2.75rem;color:var(--muted);text-decoration:none;
+  border-block:3px solid transparent}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current]{color:var(--ink);font-weight:650;border-bottom-color:var(--sea)}
+#theme{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.65rem;padding:0;
+  color:var(--ink);background:none;border:0;border-radius:4px}
+#theme[hidden],:root:not([data-theme=light]) .moon,:root[data-theme=light] .sun{display:none}
 #theme:hover{background:var(--soft)}
-.jump{position:sticky;top:0;z-index:1;display:flex;gap:1.1rem;overflow-x:auto;background:var(--bg);
-  padding:.6rem 0;margin-top:.8rem;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.9rem}
-section{scroll-margin-top:2.6rem}
-section>h2{scroll-margin-top:2.6rem}
-.lead{font-size:1.1rem;margin:.9rem 0 .3rem;text-wrap:pretty}
-.big{font-size:2.6rem;font-weight:700;line-height:1.15;margin-top:1.2rem}
-.big small{font-size:1rem;font-weight:400;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.8rem 1.5rem;margin:1.2rem 0 0}
-.facts dt{color:var(--muted);font-size:.86rem}
-.facts dd{font-size:1.15rem;font-weight:600}
-.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
-.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
-.yr{display:grid;grid-template-columns:6rem 9rem 1fr 11rem;gap:.8rem;align-items:center;
-  padding:.5rem 0;border-bottom:1px solid var(--line)}
-.yr .meter{margin:0}
-.yr strong,.yr>.muted,.queue code{white-space:nowrap}
-.yr>:last-child{text-align:right}
-.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
-.meter i{display:block;height:100%;background:var(--all)}
-.meter.run i{background:var(--run)}
-.meter.big-bar{height:.9rem;border-radius:.45rem;margin:.6rem 0}
+#theme path{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+#theme circle,#theme .moon path{fill:currentColor}
+section{margin-top:clamp(2.25rem,5vw,3.5rem)}
+footer{margin-top:clamp(2.5rem,6vw,4.5rem);padding-top:1rem;border-top:1px solid var(--line)}
+
+/* Progress: forecast and day map */
+.lead{font-size:1.1rem;margin:1rem 0 0}
+.late{color:var(--coral)}
+#map{margin-top:clamp(1.75rem,4vw,2.75rem)}
+.years{list-style:none;margin:0;padding:0}
+.year-row,.scale{display:grid;grid-template-columns:3.2rem 1fr 9rem;column-gap:1rem;align-items:center}
+.year-row{padding:.3rem 0;min-height:2.1rem;color:inherit;text-decoration:none}
+.year-row b{font-weight:650}
+.year-row:hover{background:var(--soft)}
+.year-row:hover b{text-decoration:underline}
+.year-row .note{color:var(--muted);font-size:.9rem;text-align:right;white-space:nowrap}
+.year-row.now{padding-bottom:1.9rem}
+.year-row.now .note{color:var(--ink)}
+.track{position:relative}
+.mark{position:absolute;top:-.3rem;bottom:-.3rem;width:3px;margin-left:-1px;background:var(--coral)}
+.mark span{position:absolute;top:100%;left:0;color:var(--coral);font-size:.9rem;font-weight:600;white-space:nowrap}
+.mark.flip span{left:auto;right:0}
+.scale .months{grid-column:2}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:1rem 0 0;padding:0;list-style:none}
+.key{display:inline-block;width:.85rem;height:.85rem;margin-right:.45rem;vertical-align:-.08rem}
+
+/* Day strip, shared by both pages */
+.strip{display:block;height:1.35rem;background:var(--empty)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.75rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:3px}
+
+/* Status */
+.jump{position:sticky;top:var(--head);z-index:1;display:flex;gap:1.4rem;overflow-x:auto;margin-top:1.5rem;
+  background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+.jump a{display:flex;align-items:center;min-height:2.75rem;text-decoration:none}
+.jump a:hover{text-decoration:underline}
+.tag{display:inline-block;padding:.05rem .45rem;border-radius:3px;font-size:.8rem;font-weight:600;
+  white-space:nowrap;background:var(--soft);color:var(--ink)}
+.tag.done{background:var(--sea-tint)}
+.tag.run{background:var(--ink);color:var(--bg)}
+.tag.part{background:var(--sand-tint)}
+.tag.bad{background:var(--coral-tint)}
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{padding:.7rem 0;border-top:1px solid var(--line)}
+ul.items li:first-child{border-top:0;padding-top:0}
+ul.items .muted{max-width:72ch}
+ul.reports a{display:inline-block;padding:.15rem 0}
+summary{min-height:2.75rem;padding:.6rem 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+th{font-weight:600}
 table.inputs td,table.inputs th{text-align:right;white-space:nowrap}
 table.inputs th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
-.log b{color:var(--bad)}
-td.full{background:var(--done-bg);color:var(--done)}
-td.some{background:var(--part-bg);color:var(--part)}
-td.none{color:var(--muted)}
-pre.log{background:var(--soft);border-radius:.4rem;padding:.6rem;font-size:.75rem;overflow-x:auto;margin:.4rem 0 .8rem}
-ul.items{list-style:none;padding:0;margin:0}
-ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
-  padding:.5rem 0;border-bottom:1px solid var(--line)}
-ul.items.plain li{display:block}
-.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
-  font-size:.75rem;font-weight:600;white-space:nowrap}
-.tag.done{background:var(--done-bg);color:var(--done)}
-.tag.run{background:var(--run-bg);color:var(--run)}
-.tag.part{background:var(--part-bg);color:var(--part)}
-.tag.bad{background:var(--bad-bg);color:var(--bad)}
-summary{cursor:pointer}
-.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
-details.year,details.group{border-bottom:1px solid var(--line)}
-details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
-.row strong{white-space:nowrap}
+table.inputs td{background:linear-gradient(90deg,var(--sea-tint) var(--ready,0%),transparent var(--ready,0%))}
+table.inputs td.none{color:var(--muted)}
+table.queue td:nth-child(n+2),table.queue th:nth-child(n+2){text-align:right}
+table.queue code{margin-left:.5rem;color:var(--muted);white-space:nowrap}
+.log{overflow-x:auto;margin:0 0 1rem;padding:.8rem;background:var(--soft);font-size:.8rem;line-height:1.6}
+.log b{color:var(--coral)}
+.row{display:grid;grid-template-columns:1rem 6rem 7.5rem 4.8rem 1fr;gap:.75rem;align-items:center}
+details.year>summary,details.group>summary{list-style:none;min-height:2.75rem;padding:.4rem 0}
 .row::-webkit-details-marker{display:none}
-.row::before{content:"\25B8";color:var(--muted)}
-details[open]>.row::before{content:"\25BE"}
-.row:hover{background:var(--soft)}
-.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
-.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
-.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
-.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
-.head{padding:0}
+.row::before{content:"+";color:var(--muted);font-weight:650}
+details[open]>.row::before{content:"\2212"}
+.row strong{white-space:nowrap}
+summary.row:hover{background:var(--soft)}
+.members{margin:0 0 1rem 1rem}
 .head::before{content:""}
 .head .months{grid-column:5}
-.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
-.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
-.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
-.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
-footer{margin-top:2rem}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+.detail{padding:.2rem 0 1rem 1.75rem;font-size:.9rem}
+.product{display:grid;grid-template-columns:4.8rem 5rem 1fr;gap:.75rem;align-items:center;margin-top:.4rem}
+.product .strip{height:.9rem}
+.gaps{grid-column:3;color:var(--muted)}
+
+/* Reports */
+main>h2{margin-top:2.25rem}
 code{overflow-wrap:anywhere}
-pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre{overflow-x:auto;background:var(--soft);padding:.8rem}
 pre code{overflow-wrap:normal}
 img{max-width:100%;height:auto;background:#fff}
-dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .75rem}
 dd{margin:0}
-@media(max-width:40rem){
-  .facts{grid-template-columns:1fr 1fr;justify-content:stretch}
-  .brand{flex-basis:100%}
-  #theme{margin-left:auto}
-  .big small{display:block}
-  .yr{grid-template-columns:5.6rem 1fr auto;row-gap:.35rem}
-  .yr>.meter{grid-column:1/-1;grid-row:2}
-  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+
+@media(max-width:44rem){
+  .row{grid-template-columns:1rem 6rem 1fr auto;row-gap:.35rem}
   .row>.strip,.row>.months{grid-column:2/-1}
   .detail{padding-left:0}
-  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .members{margin-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.25rem}
   .product>.strip,.product>.months,.gaps{grid-column:1/-1}
-  .product>span:empty:not([class]){display:none}
-  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+  .product>span:empty:not([class]){display:none}}
+@media(max-width:36rem){
+  body{padding-inline:1rem}
+  /* The name scrolls away; only the menu row stays, to leave room for content. */
+  :root{--head:3.5rem}
+  .top{flex-wrap:wrap;top:-2.5rem;row-gap:0;padding-top:0}
+  .brand{flex-basis:100%}
+  #theme{margin-left:auto}
+  .year-row,.scale{grid-template-columns:1fr auto;row-gap:.2rem}
+  .year-row{padding:.35rem 0;min-height:2.75rem}
+  .year-row .track,.scale .months{grid-column:1/-1}
+  .year-row .track{grid-row:2}
+  .strip{height:1rem}
+  .months{font-size:.68rem}
+  ul.reports a,.legend{padding-block:.6rem}}
+@media(max-width:23rem){
+  .row{grid-template-columns:1rem 1fr auto}
+  .row>span:nth-of-type(2){grid-column:2/-1}}
+@media(forced-colors:active){.strip,.mark,.key,table.inputs td{forced-color-adjust:none}}
 </style>
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body>
-<div class="top"><span class="brand">INACAWO Hindcast</span><nav class="menu" aria-label="Pages"><a href="index.html">Progress</a><a href="technical.html" aria-current=page>Technical</a></nav><button id="theme" type="button" hidden>Light theme</button></div>
-<p><a href="technical.html#reports">All reports</a></p><h1>CLS baseline warm-start findings</h1><dl><dt>Date</dt><dd>2026-11-23</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators continuing the hindcast after the CLS historical baseline</dd><dt>Status</dt><dd>ROMS restarts located under CLS <code>postprocessed/roms_rst</code> (2026-11-23 re-search). On 2026-11-25 an ft2 warm start of <strong>20150101</strong> was run and compared with CLS. The day is <strong>not identical</strong>. Days <code>20150102</code> through <code>20150107</code> were then chained from that ft2 restart and are in the same report. See <code>ft2_cls_20150101_identity.md</code>. On 2026-11-26 ft2 submitted a warm-start chain <strong>20150201–20150228</strong> from the CLS <code>20150131</code> triad (not from the diverged January ft2 restarts). Unified log: <code>$WORK_BASE/logs/hindcast/feb2015_cls_chain_*.log</code>. Claim level reported only. No CLS February history exists for identity comparison. On 2026-11-27 ft2 submitted a warm-start continuation <strong>20150301–20150630</strong> from the ft2 <code>20150228</code> triad (CLS forcing copy; no Mercator). Unified log: <code>$WORK_BASE/logs/hindcast/mar_jun2015_chain_*.log</code>. Cap is 30 Jun 2015. Claim level reported only. &lt;!-- MAR_JUN2015_CHAIN_NOTE --&gt;</dd></dl><h4>1. Purpose</h4>
+<header class="top"><a class="brand" href="index.html">INACAWO Hindcast</a><nav class="menu" aria-label="Pages"><a href="index.html">Progress</a><a href="technical.html" aria-current=page>Status</a></nav><button id="theme" type="button" hidden><svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
+<main id="content">
+<p><a href="technical.html#reports">All reports</a></p><h1>CLS baseline warm-start findings</h1><dl><dt>Date</dt><dd>2026-11-23</dd><dt>Audience</dt><dd><code>cawohdcst_ft2</code> operators continuing the hindcast after the CLS historical baseline</dd><dt>Status</dt><dd>ROMS restarts located under CLS <code>postprocessed/roms_rst</code> (2026-11-23 re-search). On 2026-11-25 an ft2 warm start of <strong>20150101</strong> was run and compared with CLS. The day is <strong>not identical</strong>. Days <code>20150102</code> through <code>20150107</code> were then chained from that ft2 restart and are in the same report. See <code>ft2_cls_20150101_identity.md</code>. On 2026-11-26 ft2 submitted a warm-start chain <strong>20150201–20150228</strong> from the CLS <code>20150131</code> triad (not from the diverged January ft2 restarts). Unified log: <code>$WORK_BASE/logs/hindcast/feb2015_cls_chain_*.log</code>. Claim level reported only. No CLS February history exists for identity comparison. On 2026-11-27 ft2 submitted a warm-start continuation <strong>20150301–20150630</strong> from the ft2 <code>20150228</code> triad (CLS forcing copy; no Mercator). Unified log: <code>$WORK_BASE/logs/hindcast/mar_jun2015_chain_*.log</code>. Cap is 30 Jun 2015. Claim level reported only. &lt;!-- MAR_JUN2015_CHAIN_NOTE --&gt;</dd></dl><h2>1. Purpose</h2>
 <p>This report records investigation results for January 2015 on the CLS historical archive and defines how an <strong>ft2</strong> warm-start continuation should proceed <strong>after ~20 years of CLS</strong> production (approximately 1995–2014, with January 2015 inventory extending some post products).</p>
 <p>Hindcast <strong>submit</strong> remains operator-deferred. The dashboard day-coverage panel, CLS <code>roms_rst</code> catalog record, and this document capture inventory and the warm-start handoff procedure now that ROMS restarts are located.</p>
-<h4>2. CLS ~20-year baseline</h4>
+<h2>2. CLS ~20-year baseline</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Evidence-based statement</th></tr></thead><tbody><tr><td>Historical stream</td><td>Catalogued as <code>origin: cls_brazil</code> / <code>stream: historical_baseline</code> (~1995–2014)</td></tr><tr><td>Product coverage</td><td>Uneven (e.g. legacy <code>ocean2d</code> ends 2001-12-31; <code>ocean2d_with_tm01</code> / <code>ocean3d</code> / <code>wrf2d</code> / <code>wrf3d</code> extend through <strong>2015-01-31</strong>)</td></tr><tr><td>Acceptance</td><td><strong>Not</strong> treated as scientifically ACCEPTED here — see <code>OPEN_QUESTIONS.md</code> Q2 / Q3 / Q6</td></tr><tr><td>Scratch root</td><td><code>$SCRATCH_HISTORICAL</code> (read-only for ft2 continuation work)</td></tr></tbody></table></div>
 <p>January 2015 on CLS is <strong>inventory extension evidence</strong>, not ft2 internal delivery acceptance.</p>
-<h4>3. January 2015 inventory (CLS)</h4>
+<h2>3. January 2015 inventory (CLS)</h2>
 <p>Under <code>$SCRATCH_HISTORICAL</code> (read-only checks, 2026-11-23):</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">Result</th></tr></thead><tbody><tr><td><code>cawo_hindcast_run/f201501*</code></td><td><strong>31/31</strong> day directories</td></tr><tr><td><code>cawo_hindcast_outputs/f201501*</code></td><td><strong>31/31</strong></td></tr><tr><td><code>postprocessed/ocean2d_with_tm01/f201501*</code></td><td><strong>31/31</strong></td></tr><tr><td><code>postprocessed/ocean3d</code>, <code>wrf2d</code>, <code>wrf3d</code></td><td><strong>31/31</strong> each</td></tr><tr><td><code>postprocessed/ocean2d</code> (legacy tree)</td><td><strong>0</strong> Jan 2015 dirs (delivery is under <code>ocean2d_with_tm01</code>)</td></tr><tr><td><code>postprocessed/roms_rst/f201501*</code></td><td><strong>31/31</strong> (<code>cawo_g2.8.0_rst_*_12.nc</code>, ~14 GiB each)</td></tr><tr><td>Sample completion</td><td><code>f20150101</code>, <code>f20150115</code>, <code>f20150131</code> logs include <code>ROMS/TOMS: DONE</code> and WRF SUCCESS through next-day 12Z</td></tr></tbody></table></div>
 <p><strong>January 2025:</strong> no <code>f202501*</code> run/output dirs on CLS — the finished month under discussion is <strong>2015</strong>.</p>
 <p>Tracking note: the 2015 period record remains remaining-internal / not year-complete; directory presence ≠ VERIFIED ≠ ACCEPTED.</p>
-<h4>4. Warm-start triad (from successful history)</h4>
+<h2>4. Warm-start triad (from successful history)</h2>
 <p>Continuing (non–<code>--day1</code>) COAWST days in <code>inacawo-iht</code> require <strong>all three</strong> prior-day restarts:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Continuing template behaviour</th><th scope="col">Example from successful CLS day</th></tr></thead><tbody><tr><td><strong>ROMS</strong></td><td><code>NRREC == -1</code>, <code>ININAME</code> → prior <code>cawo_g2.8.0_rst_*_12.nc</code> under outputs</td><td><code>f20150131</code> read <code>.../f20150130/cawo_g2.8.0_rst_20150130_12.nc</code></td></tr><tr><td><strong>WRF</strong></td><td><code>restart = .true.</code>, <code>RST_INNAME</code> → <code>../f&lt;yesterday&gt;/wrfrst_d01_&lt;date&gt;</code></td><td>Log: <code>RESTART run: opening ../f20150130/wrfrst_...</code></td></tr><tr><td><strong>SWAN</strong></td><td><code>INITIAL HOTSTART MULTIPLE &#x27;../f&lt;yesterday&gt;/swan_rst.&lt;today&gt;.120000.dat&#x27;</code></td><td>Present in Jan 2015 run dirs</td></tr></tbody></table></div>
 <p>Same pattern on <code>f20150102</code> and <code>f20150115</code>.</p>
 <p><strong>Skipping ROMS is not a warm start.</strong> The only built-in path without that ROMS file is <code>--day1</code> (<code>NRREC == 0</code>, <code>ININAME</code> → <code>ocean_ini.nc</code>, WRF <code>restart = .false.</code>) — a <strong>cold</strong> ocean start, rejected for this continuation.</p>
 <p><code>copy_files_for_run.bash</code> does <strong>not</strong> stage restarts; they must already exist (or be copied into the ft2 tree).</p>
-<h4>5. Restart availability today (CLS-only)</h4>
-<h5>Where ROMS restarts actually live</h5>
+<h2>5. Restart availability today (CLS-only)</h2>
+<h3>Where ROMS restarts actually live</h3>
 <p>An earlier check that only looked under <code>cawo_hindcast_outputs/</code> reported <strong>zero</strong> ROMS rst files. That was <strong>incomplete</strong>.</p>
 <p>A broader search found the archived ROMS restarts here:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Path</th><th scope="col">Contents</th></tr></thead><tbody><tr><td><code>$SCRATCH_HISTORICAL/data/postprocessed/roms_rst/</code></td><td><strong>7336</strong> day dirs <code>fYYYYMMDD</code></td></tr><tr><td>Span</td><td><code>f19950101</code> … <code>f20150131</code></td></tr><tr><td>Naming</td><td><code>cawo_g2.8.0_rst_&lt;YYYYMMDD&gt;_12.nc</code> (~14 GiB each)</td></tr><tr><td>January 2015</td><td><strong>31/31</strong> days present</td></tr></tbody></table></div>
@@ -145,13 +193,13 @@ dd{margin:0}
 <p><code>$SCRATCH_HISTORICAL/postprocessed/roms_rst/f20150131/cawo_g2.8.0_rst_20150131_12.nc</code></p>
 <p>They are <strong>not</strong> retained next to history files under <code>cawo_hindcast_outputs/</code> (run-time <code>RSTNAME</code> path); they are <strong>postprocessed/archived</strong> under <code>roms_rst/</code>.</p>
 <p>Other spots checked: <code>cawo_hindcast_run</code> (no ROMS nc rst), <code>mercator</code> (0), ft2/ft early trees (only sparse 1995 samples on ft2 — not needed for 2015 handoff).</p>
-<h5>Triad for preferred start <code>20150201</code> (prior day <code>20150131</code>)</h5>
+<h3>Triad for preferred start <code>20150201</code> (prior day <code>20150131</code>)</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead><tbody><tr><td><strong>ROMS</strong></td><td><code>postprocessed/roms_rst/f20150131/cawo_g2.8.0_rst_20150131_12.nc</code></td><td><strong>PRESENT</strong> (14 G)</td></tr><tr><td><strong>WRF</strong></td><td><code>cawo_hindcast_run/f20150131/wrfrst_d01_2015-02-01_12:00:00_*</code></td><td><strong>PRESENT</strong> (5952 shards)</td></tr><tr><td><strong>SWAN</strong></td><td><code>cawo_hindcast_run/f20150131/swan_rst.20150201.120000.dat-*</code></td><td><strong>PRESENT</strong> (672 shards)</td></tr></tbody></table></div>
 <p><strong>CLS warm-startable day (evidence):</strong> <strong><code>20150201</code></strong> (and any other Jan 2015+1 day whose prior <code>roms_rst</code> + WRF/SWAN exist — all Jan 2015 priors appear populated).</p>
-<h4>6. ft2 execution boundary (when runs resume)</h4>
+<h2>6. ft2 execution boundary (when runs resume)</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">Role</th><th scope="col">Path / rule</th></tr></thead><tbody><tr><td>User</td><td><code>cawohdcst_ft2</code> only</td></tr><tr><td>Workflow / model / deps</td><td><code>$HOME/inacawo-iht</code>, <code>$HOME/inacawo-src</code>, <code>$HOME/inacawo-deps</code></td></tr><tr><td>Writable base</td><td><code>$CAWO_HINDCAST_BASE</code> (<code>cawo_hindcast_run</code>, <code>cawo_output</code>, <code>cawo_post</code>)</td></tr><tr><td>Shared static / offline</td><td>Read or symlink <strong>in</strong> per <code>inacawo-iht</code> preprocess design (<code>SHARED_DATA</code>, offline roots) — <strong>do not edit</strong> shared trees</td></tr><tr><td>CLS archive</td><td><strong>Read-only</strong>; never <code>sbatch</code> into CLS run dirs; never overwrite CLS post/raw</td></tr></tbody></table></div>
 <p>Tracking YAML may be updated under <code>$HOME/inacawo-hindcast-progress</code> without mutating scientific scratch.</p>
-<h4>7. How the hindcast should start after ~20 years of CLS</h4>
+<h2>7. How the hindcast should start after ~20 years of CLS</h2>
 <p>Intended handoff (once unblocked):</p>
 <ol><li>Treat CLS inventory through <strong>2015-01-31</strong> as the operational predecessor for remaining-internal work (subject to owner resolution of OPEN_QUESTIONS Q6 for catalog classification).</li><li><strong>ROMS rst is available</strong> at <code>postprocessed/roms_rst/f20150131/…</code> (not under <code>cawo_hindcast_outputs</code>). Preferred start <strong><code>S = 20150201</code></strong>.</li><li>Confirm WRF + SWAN for <code>f20150131</code> (confirmed present as of this report).</li><li><strong>Stage</strong> the triad under ft2 only (read from CLS, write to ft2 — do not modify CLS):</li></ol>
 <ul><li>ROMS → <code>$CAWO_OUTPUT/f20150131/</code> (copy or symlink from <code>postprocessed/roms_rst/f20150131/</code>)</li><li>Or point <code>ININAME</code> at the CLS <code>roms_rst</code> path if site policy allows read-only use without copy</li><li>WRF + SWAN → <code>$CAWO_HINDCAST_RUN/f20150131/</code> (copy/symlink from CLS run dir)</li></ul>
@@ -159,14 +207,22 @@ dd{margin:0}
 <pre><code>./run_hindcast.bash --start 20150201 --end 20150201    # NEVER pass --day1
 ./run_postprocess.bash --start 20150201 --end 20150201</code></pre>
 <ol><li>Register the run in the tracking catalog with <code>hpc_user: cawohdcst_ft2</code> and evidence refs; update day-presence inventory after outputs exist.</li></ol>
-<h4>8. Open blockers / next actions</h4>
+<h2>8. Open blockers / next actions</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">Priority</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Cleared</td><td>ROMS rst archive found: <code>$SCRATCH_HISTORICAL/data/postprocessed/roms_rst/</code></td></tr><tr><td>Next</td><td>Operator decision on postprocess / inventory for February 2015 outputs</td></tr><tr><td>Tracking</td><td>Keep day calendar / manifests updated; catalog <code>roms_rst</code> as a dataset when ready</td></tr><tr><td>Policy</td><td>Resolve OPEN_QUESTIONS Q1–Q3 / Q6 before treating acceptance % as authoritative</td></tr><tr><td>Done (reported)</td><td>ft2 warm start <code>20150101</code> through <code>20150107</code> compared with CLS; not identical. See <code>ft2_cls_20150101_identity.md</code></td></tr><tr><td>Done (reported)</td><td>ft2 warm start <code>20150201</code>–<code>20150228</code> from CLS <code>20150131</code>; see unified hindcast log</td></tr><tr><td>Done (reported)</td><td>ft2 warm start <code>20150301</code>–<code>20150630</code> from ft2 <code>20150228</code>; see unified hindcast log</td></tr></tbody></table></div>
-<h4>References</h4>
+<h2>References</h2>
 <ul><li>Workflow: <code>$HOME/inacawo-iht/hindcast_run/README.md</code>, <code>in_templates/roms.in.template</code>, <code>namelist.input.template</code>, <code>swan.in.template</code></li><li>Inventory: <code>data/manifests/inventory_scan_20261123.json</code>, <code>data/manifests/day_presence_2015.json</code></li><li>Metrics / claim ladder: <code>docs/progress_metrics.md</code>, <code>OPEN_QUESTIONS.md</code></li><li>Dashboard: <code>dashboard/public/index.html</code> (Daily inventory coverage panel)</li></ul>
+</main>
+
 <script>
+// Theme button, age of the data, and a reload that keeps open sections open.
+// Inlined by generate.py. Without it the page is dark, shows UTC times and does not reload.
 (function () {
   var root = document.documentElement, button = document.getElementById("theme"), loaded = Date.now();
-  function label() { button.textContent = root.dataset.theme === "light" ? "Dark theme" : "Light theme"; }
+  function label() {
+    var name = "Switch to " + (root.dataset.theme === "light" ? "dark" : "light") + " theme";
+    button.setAttribute("aria-label", name);
+    button.title = name;
+  }
   button.hidden = false;
   label();
   button.addEventListener("click", function () {

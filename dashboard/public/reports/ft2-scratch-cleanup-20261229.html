@@ -3,132 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../"><title>FT2 scratch cleanup</title>
-<style>
-:root{color-scheme:dark;--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
-  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
-  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
-  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}
-:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
-  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
-  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
-  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
+<base href="../">
+<title>FT2 scratch cleanup</title>
+<style>/* Direction and reasons: DESIGN.md. Inlined into every page by generate.py. */
+:root{color-scheme:dark;
+  --bg:#0c1a21;--soft:#13262f;--line:#2a4049;--ink:#e9f0ef;--muted:#a3b7bc;--link:#7fd0c4;
+  --sea:#3db5a5;--sand:#d8ab57;--empty:#1d323c;--coral:#ff8f6b;
+  --sea-tint:#17473f;--sand-tint:#45391f;--coral-tint:#4d2a21}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#f3f8f8;--soft:#e6eff0;--line:#c3d3d6;--ink:#0f242c;--muted:#48606a;--link:#0a665d;
+  --sea:#0e7a6f;--sand:#9a6b0c;--empty:#d3e0e2;--coral:#b83a14;
+  --sea-tint:#bfe3dd;--sand-tint:#f0dfb8;--coral-tint:#f8d5ca}
+
+/* --head: height of the fixed menu. The padding keeps anchors and focus clear of it and of .jump. */
+:root{--head:3.8rem}
+html{scroll-padding-top:calc(var(--head) + 3.75rem)}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-body{margin:0 auto;max-width:60rem;padding:0 1rem 3rem;background:var(--bg);color:var(--ink);
-  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-h1{font-size:1.45rem;margin:0;line-height:1.25}
-h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
-a{color:var(--link)}
-:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.muted{color:var(--muted);font-size:.86rem}
-.warn{color:var(--part);font-weight:600}
-.top{display:flex;align-items:center;gap:.4rem 1.2rem;flex-wrap:wrap;padding:.7rem 0;margin-bottom:1.2rem;
-  border-bottom:1px solid var(--line)}
-.brand{font-weight:700;margin-right:auto}
-.menu{display:flex;gap:.3rem}
-.menu a{padding:.35rem .8rem;border-radius:.4rem;color:var(--muted);text-decoration:none;font-weight:600}
-.menu a:hover{background:var(--soft);color:var(--ink)}
-.menu a[aria-current]{background:var(--run-bg);color:var(--run)}
-#theme{font:inherit;font-size:.86rem;color:var(--ink);background:none;border:1px solid var(--line);
-  border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}
+body{margin:0 auto;max-width:64rem;padding:0 1.25rem 4rem;background:var(--bg);color:var(--ink);
+  font:1rem/1.55 "Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+a:active,button:active,summary:active{opacity:.7}
+a[href],button,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+h1{font-size:clamp(1.65rem,1.1rem + 2.4vw,2.6rem);font-weight:650;line-height:1.15;letter-spacing:-.015em;
+  margin:0;max-width:24ch;text-wrap:balance}
+h2{font-size:1.2rem;font-weight:650;line-height:1.3;margin:0 0 .75rem}
+h3{font-size:1rem;margin:1.5rem 0 .4rem}
+p{max-width:68ch;margin:.6rem 0}
+.muted{color:var(--muted);font-size:.9rem}
+.warn{color:var(--coral);font-weight:600}
+.skip{position:absolute;left:-99rem}
+.skip:focus{position:static;display:inline-block;padding:.7rem 0}
+
+/* Shell */
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.25rem 1.5rem;padding:.5rem 0;
+  background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:clamp(1.5rem,4vw,3rem)}
+.brand{display:flex;align-items:center;min-height:2.75rem;margin-right:auto;font-weight:650;color:var(--ink);
+  text-decoration:none}
+.brand:hover{text-decoration:underline}
+.menu{display:flex;gap:1.5rem}
+.menu a{display:flex;align-items:center;min-height:2.75rem;color:var(--muted);text-decoration:none;
+  border-block:3px solid transparent}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current]{color:var(--ink);font-weight:650;border-bottom-color:var(--sea)}
+#theme{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.65rem;padding:0;
+  color:var(--ink);background:none;border:0;border-radius:4px}
+#theme[hidden],:root:not([data-theme=light]) .moon,:root[data-theme=light] .sun{display:none}
 #theme:hover{background:var(--soft)}
-.jump{position:sticky;top:0;z-index:1;display:flex;gap:1.1rem;overflow-x:auto;background:var(--bg);
-  padding:.6rem 0;margin-top:.8rem;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.9rem}
-section{scroll-margin-top:2.6rem}
-section>h2{scroll-margin-top:2.6rem}
-.lead{font-size:1.1rem;margin:.9rem 0 .3rem;text-wrap:pretty}
-.big{font-size:2.6rem;font-weight:700;line-height:1.15;margin-top:1.2rem}
-.big small{font-size:1rem;font-weight:400;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.8rem 1.5rem;margin:1.2rem 0 0}
-.facts dt{color:var(--muted);font-size:.86rem}
-.facts dd{font-size:1.15rem;font-weight:600}
-.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
-.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
-.yr{display:grid;grid-template-columns:6rem 9rem 1fr 11rem;gap:.8rem;align-items:center;
-  padding:.5rem 0;border-bottom:1px solid var(--line)}
-.yr .meter{margin:0}
-.yr strong,.yr>.muted,.queue code{white-space:nowrap}
-.yr>:last-child{text-align:right}
-.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
-.meter i{display:block;height:100%;background:var(--all)}
-.meter.run i{background:var(--run)}
-.meter.big-bar{height:.9rem;border-radius:.45rem;margin:.6rem 0}
+#theme path{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+#theme circle,#theme .moon path{fill:currentColor}
+section{margin-top:clamp(2.25rem,5vw,3.5rem)}
+footer{margin-top:clamp(2.5rem,6vw,4.5rem);padding-top:1rem;border-top:1px solid var(--line)}
+
+/* Progress: forecast and day map */
+.lead{font-size:1.1rem;margin:1rem 0 0}
+.late{color:var(--coral)}
+#map{margin-top:clamp(1.75rem,4vw,2.75rem)}
+.years{list-style:none;margin:0;padding:0}
+.year-row,.scale{display:grid;grid-template-columns:3.2rem 1fr 9rem;column-gap:1rem;align-items:center}
+.year-row{padding:.3rem 0;min-height:2.1rem;color:inherit;text-decoration:none}
+.year-row b{font-weight:650}
+.year-row:hover{background:var(--soft)}
+.year-row:hover b{text-decoration:underline}
+.year-row .note{color:var(--muted);font-size:.9rem;text-align:right;white-space:nowrap}
+.year-row.now{padding-bottom:1.9rem}
+.year-row.now .note{color:var(--ink)}
+.track{position:relative}
+.mark{position:absolute;top:-.3rem;bottom:-.3rem;width:3px;margin-left:-1px;background:var(--coral)}
+.mark span{position:absolute;top:100%;left:0;color:var(--coral);font-size:.9rem;font-weight:600;white-space:nowrap}
+.mark.flip span{left:auto;right:0}
+.scale .months{grid-column:2}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:1rem 0 0;padding:0;list-style:none}
+.key{display:inline-block;width:.85rem;height:.85rem;margin-right:.45rem;vertical-align:-.08rem}
+
+/* Day strip, shared by both pages */
+.strip{display:block;height:1.35rem;background:var(--empty)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.75rem}
+.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:3px}
+
+/* Status */
+.jump{position:sticky;top:var(--head);z-index:1;display:flex;gap:1.4rem;overflow-x:auto;margin-top:1.5rem;
+  background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+.jump a{display:flex;align-items:center;min-height:2.75rem;text-decoration:none}
+.jump a:hover{text-decoration:underline}
+.tag{display:inline-block;padding:.05rem .45rem;border-radius:3px;font-size:.8rem;font-weight:600;
+  white-space:nowrap;background:var(--soft);color:var(--ink)}
+.tag.done{background:var(--sea-tint)}
+.tag.run{background:var(--ink);color:var(--bg)}
+.tag.part{background:var(--sand-tint)}
+.tag.bad{background:var(--coral-tint)}
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{padding:.7rem 0;border-top:1px solid var(--line)}
+ul.items li:first-child{border-top:0;padding-top:0}
+ul.items .muted{max-width:72ch}
+ul.reports a{display:inline-block;padding:.15rem 0}
+summary{min-height:2.75rem;padding:.6rem 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+th{font-weight:600}
 table.inputs td,table.inputs th{text-align:right;white-space:nowrap}
 table.inputs th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
-.log b{color:var(--bad)}
-td.full{background:var(--done-bg);color:var(--done)}
-td.some{background:var(--part-bg);color:var(--part)}
-td.none{color:var(--muted)}
-pre.log{background:var(--soft);border-radius:.4rem;padding:.6rem;font-size:.75rem;overflow-x:auto;margin:.4rem 0 .8rem}
-ul.items{list-style:none;padding:0;margin:0}
-ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
-  padding:.5rem 0;border-bottom:1px solid var(--line)}
-ul.items.plain li{display:block}
-.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
-  font-size:.75rem;font-weight:600;white-space:nowrap}
-.tag.done{background:var(--done-bg);color:var(--done)}
-.tag.run{background:var(--run-bg);color:var(--run)}
-.tag.part{background:var(--part-bg);color:var(--part)}
-.tag.bad{background:var(--bad-bg);color:var(--bad)}
-summary{cursor:pointer}
-.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
-details.year,details.group{border-bottom:1px solid var(--line)}
-details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
-.row strong{white-space:nowrap}
+table.inputs td{background:linear-gradient(90deg,var(--sea-tint) var(--ready,0%),transparent var(--ready,0%))}
+table.inputs td.none{color:var(--muted)}
+table.queue td:nth-child(n+2),table.queue th:nth-child(n+2){text-align:right}
+table.queue code{margin-left:.5rem;color:var(--muted);white-space:nowrap}
+.log{overflow-x:auto;margin:0 0 1rem;padding:.8rem;background:var(--soft);font-size:.8rem;line-height:1.6}
+.log b{color:var(--coral)}
+.row{display:grid;grid-template-columns:1rem 6rem 7.5rem 4.8rem 1fr;gap:.75rem;align-items:center}
+details.year>summary,details.group>summary{list-style:none;min-height:2.75rem;padding:.4rem 0}
 .row::-webkit-details-marker{display:none}
-.row::before{content:"\25B8";color:var(--muted)}
-details[open]>.row::before{content:"\25BE"}
-.row:hover{background:var(--soft)}
-.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
-.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
-.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
-.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
-.head{padding:0}
+.row::before{content:"+";color:var(--muted);font-weight:650}
+details[open]>.row::before{content:"\2212"}
+.row strong{white-space:nowrap}
+summary.row:hover{background:var(--soft)}
+.members{margin:0 0 1rem 1rem}
 .head::before{content:""}
 .head .months{grid-column:5}
-.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
-.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
-.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
-.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
-footer{margin-top:2rem}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
+.detail{padding:.2rem 0 1rem 1.75rem;font-size:.9rem}
+.product{display:grid;grid-template-columns:4.8rem 5rem 1fr;gap:.75rem;align-items:center;margin-top:.4rem}
+.product .strip{height:.9rem}
+.gaps{grid-column:3;color:var(--muted)}
+
+/* Reports */
+main>h2{margin-top:2.25rem}
 code{overflow-wrap:anywhere}
-pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
+pre{overflow-x:auto;background:var(--soft);padding:.8rem}
 pre code{overflow-wrap:normal}
 img{max-width:100%;height:auto;background:#fff}
-dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .75rem}
 dd{margin:0}
-@media(max-width:40rem){
-  .facts{grid-template-columns:1fr 1fr;justify-content:stretch}
-  .brand{flex-basis:100%}
-  #theme{margin-left:auto}
-  .big small{display:block}
-  .yr{grid-template-columns:5.6rem 1fr auto;row-gap:.35rem}
-  .yr>.meter{grid-column:1/-1;grid-row:2}
-  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
+
+@media(max-width:44rem){
+  .row{grid-template-columns:1rem 6rem 1fr auto;row-gap:.35rem}
   .row>.strip,.row>.months{grid-column:2/-1}
   .detail{padding-left:0}
-  .product{grid-template-columns:1fr auto;row-gap:.2rem}
+  .members{margin-left:0}
+  .product{grid-template-columns:1fr auto;row-gap:.25rem}
   .product>.strip,.product>.months,.gaps{grid-column:1/-1}
-  .product>span:empty:not([class]){display:none}
-  ul.items li{grid-template-columns:1fr;gap:.2rem}}
+  .product>span:empty:not([class]){display:none}}
+@media(max-width:36rem){
+  body{padding-inline:1rem}
+  /* The name scrolls away; only the menu row stays, to leave room for content. */
+  :root{--head:3.5rem}
+  .top{flex-wrap:wrap;top:-2.5rem;row-gap:0;padding-top:0}
+  .brand{flex-basis:100%}
+  #theme{margin-left:auto}
+  .year-row,.scale{grid-template-columns:1fr auto;row-gap:.2rem}
+  .year-row{padding:.35rem 0;min-height:2.75rem}
+  .year-row .track,.scale .months{grid-column:1/-1}
+  .year-row .track{grid-row:2}
+  .strip{height:1rem}
+  .months{font-size:.68rem}
+  ul.reports a,.legend{padding-block:.6rem}}
+@media(max-width:23rem){
+  .row{grid-template-columns:1rem 1fr auto}
+  .row>span:nth-of-type(2){grid-column:2/-1}}
+@media(forced-colors:active){.strip,.mark,.key,table.inputs td{forced-color-adjust:none}}
 </style>
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body>
-<div class="top"><span class="brand">INACAWO Hindcast</span><nav class="menu" aria-label="Pages"><a href="index.html">Progress</a><a href="technical.html" aria-current=page>Technical</a></nav><button id="theme" type="button" hidden>Light theme</button></div>
-<p><a href="technical.html#reports">All reports</a></p><h1>FT2 scratch cleanup</h1><dl><dt>Date</dt><dd>2026-12-29</dd><dt>Audience</dt><dd>hindcast team and managers</dd><dt>Claim level</dt><dd>reported. Inventory, schema/open checks, dry-run sizes, prune log, quota, and filesystem checks from 2026-12-29T11:21Z to 13:01Z.</dd><dt>Status</dt><dd>Approved prune completed. Catalog status is unchanged. Not VERIFIED, not ACCEPTED.</dd></dl><h4>Summary</h4>
+<header class="top"><a class="brand" href="index.html">INACAWO Hindcast</a><nav class="menu" aria-label="Pages"><a href="index.html">Progress</a><a href="technical.html" aria-current=page>Status</a></nav><button id="theme" type="button" hidden><svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
+<main id="content">
+<p><a href="technical.html#reports">All reports</a></p><h1>FT2 scratch cleanup</h1><dl><dt>Date</dt><dd>2026-12-29</dd><dt>Audience</dt><dd>hindcast team and managers</dd><dt>Claim level</dt><dd>reported. Inventory, schema/open checks, dry-run sizes, prune log, quota, and filesystem checks from 2026-12-29T11:21Z to 13:01Z.</dd><dt>Status</dt><dd>Approved prune completed. Catalog status is unchanged. Not VERIFIED, not ACCEPTED.</dd></dl><h2>Summary</h2>
 <p>Scratch on account <code>cawohdcst_ft2</code> was pruned after the user approved the dry-run delete lists. The cleanup kept production postprocessed products and removed bulky raw history, completed-day run directories, selected WPS intermediates, <code>pre_cls_align</code> backups, and previously confirmed leftovers.</p>
 <p>Eligible window at execution: <strong>461 days</strong>, <code>20150201</code>–<code>20151230</code> (333 days) and <code>20160101</code>–<code>20160507</code> (128 days).</p>
 <p>Dry-run estimate: <strong>3,355,180</strong> files/entries and <strong>225.85 TiB</strong>. FT2 quota was <strong>274.8T / 4,598,553 files</strong> immediately before deletion at 12:38Z, <strong>141.1T / 1,249,021 files</strong> at 12:59Z, and <strong>124.7T / 1,249,030 files</strong> at 13:01Z. The later quota drop is reported Lustre accounting catch-up. <code>/scratch</code> moved from 93% / 138T free to 86% / 287T free.</p>
 <p>This note records an operational cleanup. It does not raise any dataset to integrity VERIFIED or scientific ACCEPTED.</p>
-<h4>Decision and approval</h4>
+<h2>Decision and approval</h2>
 <p>The user asked for an aggressive cleanup after each hindcast day was finished and postprocessed, following the files still kept on account <code>cawohdcst</code>. The agreed rule was:</p>
 <ul><li>delete bulky raw history and the run directory only after that day’s post products passed the agreed pattern</li><li>keep the ROMS restart file, production <code>cawo_post</code>, WPS <code>real/</code>, and forcing inputs</li><li>stop after dry-run, show the exact delete commands, and wait for explicit approval</li></ul>
 <p>Plan confirmation was not treated as delete permission. The dry-run lists and commands were shown first. The user then approved deletion.</p>
-<h4>Gate used before a day could lose history</h4>
+<h2>Gate used before a day could lose history</h2>
 <p>A day <code>YYYYMMDD</code> was eligible only if all of these were true at execution time:</p>
 <ol><li>Raw complete in <code>cawo_output/fYYYYMMDD/</code>:</li></ol>
 <ul><li>24 <code>cawo_g2.8.0_his_YYYYMMDD_12_00002.nc</code> … <code>_00025.nc</code></li><li>25 <code>wrfhtr_d01_*</code> from <code>YYYY-MM-DD_12:00:00</code> through the next day <code>12:00:00</code></li><li>25 <code>wrfplev_d01_*</code> on the same window</li><li><code>cawo_g2.8.0_rst_YYYYMMDD_12.nc</code> present</li></ul>
@@ -138,10 +186,10 @@ dd{margin:0}
 <ul><li>grid <code>ROW=1201</code>, <code>COL=2201</code></li><li><code>ocean2d</code> <code>NVARS=21</code>, includes <code>sea_surface_wave_mean_period</code>, excludes <code>wind_sea_wlen</code> and <code>prim_swell_wlen</code></li><li><code>ocean3d</code> 5 variables / 9 levels</li><li><code>wrf2d</code> 13 variables, <code>ACCUM_PCP_TOT</code> units <code>mm</code></li><li><code>wrf3d</code> 5 variables / 6 levels, filenames <code>inacawo_hindcast_wrf3d_*</code></li><li>file opens and the first data variable reads</li></ul>
 <ol><li>No live job was reading or writing that day</li><li>The day was not the current 2016 restart day</li></ol>
 <p><code>20150113</code> failed this gate: <code>ocean2d</code> is still 8 files, <code>wrf3d</code> files are still named <code>post3d_*</code>, and there is no ROMS restart.</p>
-<h4>Timeline</h4>
+<h2>Timeline</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">Time (UTC)</th><th scope="col">Event</th></tr></thead><tbody><tr><td>11:21Z</td><td>First eligible-list rebuild. Running day was then <code>f20160507</code>.</td></tr><tr><td>11:21Z–12:10Z</td><td>Schema/open of 459 days / 22,032 post files: 0 issues.</td></tr><tr><td>12:11Z</td><td>Chain had moved. <code>f20160508</code> was running; <code>f20160506</code> post was complete.</td></tr><tr><td>12:11Z–12:12Z</td><td>Follow-up schema/open of <code>f20160506</code> and <code>f20160507</code>: 96 files, 0 issues. Eligible list rebuilt to 460 days through <code>f20160506</code>.</td></tr><tr><td>12:12Z–12:17Z</td><td>Dry-run of paths and sizes. Abort list empty.</td></tr><tr><td>12:18Z</td><td><code>f20160507</code> post finished and was no longer the restart day. It was added after a fresh completeness check. Final eligible list: 461 days through <code>f20160507</code>.</td></tr><tr><td>12:19Z</td><td>Delete commands shown. No files deleted.</td></tr><tr><td>12:38Z</td><td>User approved deletion. Live recheck: <code>HDCST-FT</code> <code>f20160509</code>, post writing <code>f20160508</code>, 2018 <code>run_real</code> in progress.</td></tr><tr><td>12:38:50Z</td><td>Prune started. Pre-delete quota 274.8T / 4,598,553 files.</td></tr><tr><td>12:40:01Z–12:40:10Z</td><td>Phase 1: raw history delete.</td></tr><tr><td>12:40:11Z</td><td>Phase 1b: 461/461 restart files still present; sample history files gone.</td></tr><tr><td>12:40:11Z–12:57:40Z</td><td>Phase 2: eligible run directories deleted.</td></tr><tr><td>12:57:40Z–12:59:00Z</td><td>Phase 3: WPS intermediates, backups, leftovers deleted.</td></tr><tr><td>12:59:26Z</td><td>Post-prune verification: 0 issues.</td></tr><tr><td>13:01:48Z</td><td>Later quota reading 124.7T / 1,249,030 files. <code>HDCST-FT</code> then running <code>f20160510</code>.</td></tr></tbody></table></div>
 <p>The 2016 chain advanced during the work. The delete lists were rebuilt before dry-run and rechecked again immediately before deletion. Days that became live were left untouched.</p>
-<h4>What was deleted on each eligible day</h4>
+<h2>What was deleted on each eligible day</h2>
 <p>For each eligible <code>fYYYYMMDD</code>:</p>
 <p>Deleted from <code>cawo_output/fYYYYMMDD/</code>:</p>
 <ul><li>24 ROMS/SWAN history files</li><li>25 <code>wrfhtr_d01_*</code> files</li><li>25 <code>wrfplev_d01_*</code> files</li></ul>
@@ -152,18 +200,18 @@ dd{margin:0}
 <p>Kept:</p>
 <ul><li>production post directories <code>cawo_post/{ocean2d,ocean3d,wrf2d,wrf3d}/fYYYYMMDD</code></li></ul>
 <p>Sample after prune: <code>cawo_output/f20150630/</code> contains only <code>cawo_g2.8.0_rst_20150630_12.nc</code>, and <code>cawo_hindcast_run/f20150630</code> is gone.</p>
-<h4>Dry-run inventory</h4>
+<h2>Dry-run inventory</h2>
 <p>All sizes below are the dry-run <code>du</code>/<code>stat</code> inventory, not the later quota delta.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Set</th><th scope="col">Count</th><th scope="col">Size</th></tr></thead><tbody><tr><td>Raw history files</td><td>34,114 files</td><td>120.67 TiB</td></tr><tr><td>Eligible run dirs</td><td>461 dirs / 3,097,204 entries</td><td>47.15 TiB</td></tr><tr><td>WPS <code>metgrid</code> + <code>ungrib</code></td><td>1,112 dirs / 61,078 entries</td><td>19.71 TiB</td></tr><tr><td>Output <code>pre_cls_align</code> backups</td><td>132 dirs / 9,799 entries</td><td>35.91 TiB</td></tr><tr><td>Post <code>pre_cls_align</code> backups</td><td>113 dirs / 904 entries</td><td>0.23 TiB</td></tr><tr><td>Confirmed leftovers</td><td>15 paths / 152,081 entries</td><td>2.17 TiB</td></tr><tr><td><strong>Delete total</strong></td><td><strong>3,355,180</strong></td><td><strong>225.85 TiB</strong></td></tr><tr><td>ROMS restart files kept on eligible days</td><td>461 files</td><td>6.11 TiB</td></tr></tbody></table></div>
 <p>Dry-run abort checks:</p>
 <ul><li>every delete path stayed under <code>$SCRATCH_FT2</code></li><li>no restart file was in the history delete list</li><li>no production <code>cawo_post/fYYYYMMDD</code> directory was in the delete list</li><li>no keep restart file was missing</li><li>no listed delete path was missing</li></ul>
-<h4>WPS intermediates</h4>
+<h2>WPS intermediates</h2>
 <p>WPS prune removed only <code>metgrid/</code> and <code>ungrib/</code>, and only when <code>real/</code> contained regular files <code>wrfinput_d01</code>, <code>wrfbdy_d01</code>, and <code>wrflowinp_d01</code>. <code>real/</code> was kept.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Year</th><th scope="col">Days pruned</th><th scope="col">Paths</th></tr></thead><tbody><tr><td>2015</td><td>214 days that still had intermediates and <code>real_ok</code></td><td>428</td></tr><tr><td>2016</td><td><code>20160101</code>–<code>20161207</code>, 342 days with <code>real_ok</code></td><td>684</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>1,112</strong></td></tr></tbody></table></div>
 <p>Skipped:</p>
 <ul><li>2016 days <code>20161208</code>–<code>20161231</code> (24 days) because <code>real/</code> was incomplete. Example at 13:01Z: <code>era5_20161208</code> still had <code>metgrid</code>, <code>ungrib</code>, and <code>real</code>, and <code>wrfbdy_d01</code> was still missing.</li><li>all <code>era5_2017*</code>, <code>era5_2018*</code>, and <code>era5_2019*</code> because the later-year WPS campaign was running. At execution, <code>run_real</code> was writing 2018. At 13:01Z, <code>era5_20180103</code> still had <code>metgrid</code>, <code>ungrib</code>, and <code>real</code>.</li></ul>
 <p>The helper <code>logs/hindcast/year_input_lib.bash</code> refuses 2016 WPS prune, so the execution used the explicit path list.</p>
-<h4>Backups and leftovers</h4>
+<h2>Backups and leftovers</h2>
 <p>Output <code>pre_cls_align</code> backups removed: 132 directories.</p>
 <ul><li><code>f20150101</code>–<code>f20150107</code> <code>.pre_cls_align_20261210_034735</code></li><li><code>f20150301</code>–<code>f20150430</code> <code>.pre_cls_align_20261211_100345</code></li><li><code>f20150501</code>–<code>f20150630</code> <code>.pre_cls_align_20261212_231120</code></li><li><code>f20160103.pre_cls_align_20261225_034913</code></li><li><code>f20160402.pre_cls_align_20261228_073956</code></li><li><code>f20160402.pre_cls_align_20261228_073956.1</code></li></ul>
 <p>Post <code>pre_cls_align</code> backups removed: 113 directories.</p>
@@ -172,28 +220,36 @@ dd{margin:0}
 <p>Confirmed leftovers removed, with dry-run sizes:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Path</th><th scope="col">Dry-run size</th><th scope="col">Entries</th></tr></thead><tbody><tr><td>Old personal folders (3)</td><td>2.09 TiB</td><td>151,343</td></tr><tr><td><code>$SCRATCH_FT2/mercator</code></td><td>33 GiB</td><td>351</td></tr><tr><td><code>$SCRATCH_FT2/LO_data</code></td><td>35 GiB</td><td>375</td></tr><tr><td><code>$SCRATCH_FT2/out.txt</code></td><td>897 KiB</td><td>1</td></tr><tr><td><code>$SCRATCH_FT2/roms_diff.txt</code></td><td>1.3 KiB</td><td>1</td></tr><tr><td><code>$SCRATCH_FT2/swan_diff.txt</code></td><td>100 KiB</td><td>1</td></tr><tr><td><code>$SCRATCH_FT2/TEST1.txt</code></td><td>5.4 KiB</td><td>1</td></tr><tr><td><code>$SCRATCH_FT2/TEST2.txt</code></td><td>3.3 KiB</td><td>1</td></tr><tr><td><code>$SCRATCH_FT2/testdir_diff.txt</code></td><td>55 KiB</td><td>1</td></tr><tr><td><code>$SCRATCH_FT2/wrf_diff.txt</code></td><td>536 B</td><td>1</td></tr><tr><td><code>inacawo-iht/tm01_feb2015_backup_f20150201</code></td><td>6.6 GiB</td><td>2</td></tr><tr><td><code>inacawo-iht/tm01_test_backup_f20150630</code></td><td>6.6 GiB</td><td>2</td></tr><tr><td><code>inacawo-iht/src_tarballs/inacawo_coawst_src.tar.gz.pre_tm01_20261203</code></td><td>218 MiB</td><td>1</td></tr></tbody></table></div>
 <p>The production tarball <code>inacawo_coawst_src.tar.gz</code> was kept.</p>
-<h4>Days and trees kept, and why</h4>
+<h2>Days and trees kept, and why</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">Path / day</th><th scope="col">Why it was kept</th><th scope="col">State at 13:01Z</th></tr></thead><tbody><tr><td><code>f20141231</code></td><td>Sparse CLS warm-start source for <code>20150101</code></td><td>output has only ROMS rst; run dir present</td></tr><tr><td><code>f20150101</code>–<code>f20150107</code></td><td>January 2015 CLS-aligned reference week; prune window started at <code>20150201</code></td><td>full raw 75 files and run dir still present</td></tr><tr><td><code>f20150113</code></td><td>Post pattern failed; raw needed if post is rewritten</td><td>24 his + 25 wrfhtr + 25 wrfplev, no rst, no run dir</td></tr><tr><td><code>f20150131</code></td><td>Sparse CLS warm-start source for February 2015</td><td>output has only ROMS rst; run dir present</td></tr><tr><td><code>f20151231</code></td><td>2015 year-end day and 2016 warm-start source</td><td>full raw 75 files and run dir still present</td></tr><tr><td><code>f20160508</code></td><td>Restart / recently completed day at delete time</td><td>full raw and run dir still present</td></tr><tr><td><code>f20160509</code></td><td>Restart source for the next live day</td><td>full raw and run dir still present</td></tr><tr><td><code>f20160510</code></td><td>Running hindcast day at 13:01Z</td><td>run dir present; raw still being written</td></tr><tr><td>Production <code>cawo_post</code></td><td>Delivery products</td><td>eligible days still 24/8/8/8</td></tr><tr><td><code>cawo_input/{era5,era5_waves,mercator,swan_bcs,roms_forcing}</code></td><td>Forcing and downloads</td><td>present</td></tr><tr><td><code>$SCRATCH_FT2/data</code></td><td>Offline input</td><td>present</td></tr><tr><td><code>qc_quarantine</code></td><td>QC hold area</td><td>present</td></tr><tr><td>Unconfirmed leftovers <code>LO_output</code>, <code>LO_roms</code>, <code>tmp</code>, <code>src</code>, <code>varinfo_list.p</code>, <code>data</code>, <code>inacawo-deps-cache</code></td><td>Not approved for deletion</td><td>left in place</td></tr><tr><td><code>cawohdcst</code> and <code>cawohdcst_ft</code> scratch</td><td>Other accounts</td><td>not touched</td></tr></tbody></table></div>
 <p>January 1–7 currently have complete raw and post counts. They were kept by the January exclusion, not because the post gate failed.</p>
-<h4>Execution method</h4>
+<h2>Execution method</h2>
 <p>The prune ran in three phases after a path precheck:</p>
 <ol><li>Delete the 34,114 history files. Then confirm every eligible day still had its ROMS restart and that a sample history file was gone.</li><li>Delete the 461 eligible run directories.</li><li>Delete WPS intermediates, <code>pre_cls_align</code> backups, and confirmed leftovers.</li></ol>
 <p>Phase 1 took 9 seconds. Phase 2 took about 17.5 minutes. Phase 3 took 80 seconds. Total prune wall time was about 20 minutes, from 12:38:50Z to 12:59:00Z.</p>
-<h4>Verification after prune</h4>
+<h2>Verification after prune</h2>
 <p>Reported checks at 12:59:26Z, with a later sample at 13:01:48Z:</p>
 <ul><li>461/461 eligible days still have <code>cawo_g2.8.0_rst_YYYYMMDD_12.nc</code></li><li>eligible output dirs no longer contain <code>his</code>, <code>wrfhtr</code>, or <code>wrfplev</code></li><li>eligible run dirs are gone</li><li>production post counts remain 24/8/8/8 on the eligible days</li><li>no <code>pre_cls_align</code> directory remains under <code>cawo_output</code> or <code>cawo_post</code></li><li>listed WPS, backup, and leftover delete paths are gone</li><li>sample post files opened:</li><li><code>ocean2d</code> <code>f20150201</code> 13:00</li><li><code>ocean2d</code> <code>f20150630</code> 13:00</li><li>repaired <code>wrf3d</code> <code>f20160401</code> 2016-04-02 06:00</li><li><code>ocean2d</code> <code>f20160507</code> 13:00</li><li>keep-day <code>ocean2d</code> <code>f20150101</code> 13:00</li><li>restart triad for the then-running day was present on <code>f20160509</code>: ROMS rst, 5952 <code>wrfrst</code>, 672 <code>swan_rst</code></li><li>keep samples still matched the intended state: <code>f20150101</code> still had 75 raw files and its run dir; <code>f20150201</code> had only the restart file</li><li><code>y2016</code>, <code>y2016pre</code>, <code>HDCST-FT</code>, forcing, post, and 2018 <code>run_real</code> were still in the queue after the prune</li></ul>
 <p>At 13:01Z a separate <code>qc_post</code> array was also running. That job was not part of this cleanup.</p>
-<h4>Quota and filesystem</h4>
+<h2>Quota and filesystem</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">Check</th><th scope="col">FT2 quota</th><th scope="col">FT2 files</th><th scope="col"><code>/scratch</code></th></tr></thead><tbody><tr><td>Immediately before prune, 12:38:50Z</td><td>274.8T</td><td>4,598,553</td><td>93%, 138T free</td></tr><tr><td>Just after prune, 12:59Z</td><td>141.1T</td><td>1,249,021</td><td>87%, 270T free</td></tr><tr><td>Later reading, 13:01:48Z</td><td>124.7T</td><td>1,249,030</td><td>86%, 287T free</td></tr></tbody></table></div>
 <p>The dry-run size of 225.85 TiB is the inventory of deleted paths. The quota change is smaller in the first post-prune reading and larger a few minutes later, which is consistent with delayed Lustre accounting. File count fell by about 3.35 million, matching the dry-run file/entry count.</p>
-<h4>Consequences and limits</h4>
+<h2>Consequences and limits</h2>
 <ul><li>The 461 pruned days can no longer be re-postprocessed from FT2 raw history. Production <code>cawo_post</code> and the ROMS restart files remain.</li><li>Completed-day WRF and SWAN restart shards for those 461 days were removed with the run directories. The live 2016 chain still has the current restart triad.</li><li>Rollback to pre-<code>cls_align</code> raw or post copies is no longer available from the deleted backup folders.</li><li>Days after <code>20160507</code> still keep full raw output until they later pass the same gate.</li><li>Schema/open and file counts do not prove scientific quality. The earlier full-file QC note remains a separate reported check, and files written after that QC window were not re-read in full here.</li><li>Catalog YAML, <code>integrity_status</code>, and scientific acceptance were not changed.</li><li>This cleanup does not stop later 2016 raw growth. New days continue to write full history until a later prune.</li></ul>
-<h4>Related notes</h4>
+<h2>Related notes</h2>
 <ul><li><code>docs/postprocessed_product_specification.md</code></li><li><a href="reports/ft2-postprocessed-qc-20261229.html"><code>docs/reports/ft2_postprocessed_qc_20261229.md</code></a></li><li><a href="reports/ft2-2015-year-inventory-20261222.html"><code>docs/reports/ft2_2015_year_inventory_20261222.md</code></a></li></ul>
+</main>
+
 <script>
+// Theme button, age of the data, and a reload that keeps open sections open.
+// Inlined by generate.py. Without it the page is dark, shows UTC times and does not reload.
 (function () {
   var root = document.documentElement, button = document.getElementById("theme"), loaded = Date.now();
-  function label() { button.textContent = root.dataset.theme === "light" ? "Dark theme" : "Light theme"; }
+  function label() {
+    var name = "Switch to " + (root.dataset.theme === "light" ? "dark" : "light") + " theme";
+    button.setAttribute("aria-label", name);
+    button.title = name;
+  }
   button.hidden = false;
   label();
   button.addEventListener("click", function () {

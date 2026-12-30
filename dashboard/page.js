@@ -70,6 +70,9 @@
       t.textContent = age + " (" + t.dataset.at + ")" + (stale ? " - auto-update may have stopped" : "");
       t.classList.toggle("warn", stale);
     });
+    document.querySelectorAll("[data-since]").forEach(function (b) {
+      b.hidden = Date.now() - new Date(b.dataset.since) > 90 * 60000;
+    });
     if (Date.now() - checked >= 60000) check();
   }
   tick();

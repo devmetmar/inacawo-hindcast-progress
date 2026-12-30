@@ -843,6 +843,12 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
         measured = live["checked_at"][:10]
         metadata = {**metadata, "pace": {"days_per_day": live["days_last_24h"], "measured": measured}}
     updated = _stamp(live["checked_at"]) if live else _esc(_day(progress["generated_at"]))
+    # page.js shows the badge only while the collected data is recent.
+    badge = (
+        f' <span class="live" data-since="{_esc(live["checked_at"])}" hidden'
+        ' title="Updates by itself; data is collected about every 15 minutes">REALTIME</span>'
+        if live else ""
+    )
     present, expected = totals["internal"]
     hindcast = [y for y, info in years.items() if info["stream"] == "internal"]
     period = f"{min(hindcast)}\u2013{max(hindcast)}" if hindcast else ""
@@ -859,7 +865,7 @@ Simulated means the output files exist. It does not mean they are verified or ac
         ("running", "Running"), ("queue", "Queue"), ("logs", "Logs"), ("inputs", "Inputs"),
         ("years", "Output"), ("open", "Issues"), ("troubleshooting", "Troubleshooting"), ("reports", "Reports"),
     )
-    technical = f"""<h1>Pipeline status</h1>
+    technical = f"""<h1>Pipeline status{badge}</h1>
 {_pipeline_line(running, live)}
 <p class="muted">Updated {updated}. Counts, queue and logs are collected about every 15 minutes. The team updates task status, issues and reports by hand.</p>
 <nav class="jump" aria-label="Sections">{{jump}}</nav>

@@ -35,7 +35,7 @@ The day strip is the motif. It appears as the map on Progress, as the output row
 | The menu stays at the top while scrolling | Owner's choice. On phones only the menu row stays, so content keeps the screen |
 | No cards and no shadows | Rows and space group the content; nothing needs to float |
 | Dark by default, with a light switch | Owner's choice. The page is watched next to terminals; light suits printing and meetings |
-| No animation | The page is read at a glance and reloads by itself when new data is published |
+| One animation: the pulsing REALTIME dot beside "Pipeline status" | Owner's choice. It shows only while the data is under 90 minutes old, and stays still for reduced motion |
 
 ## Colour
 

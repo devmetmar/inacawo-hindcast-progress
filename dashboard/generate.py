@@ -54,6 +54,7 @@ table.inputs tbody th{text-align:left}
 td.full{background:var(--done-bg);color:var(--done)}
 td.some{background:var(--part-bg);color:var(--part)}
 td.none{color:var(--muted)}
+pre.log{background:var(--soft);border-radius:.4rem;padding:.6rem;font-size:.75rem;overflow-x:auto;margin:.4rem 0 .8rem}
 ul.items{list-style:none;padding:0;margin:0}
 ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
   padding:.5rem 0;border-bottom:1px solid var(--line)}
@@ -617,6 +618,22 @@ def _live_section(live: dict) -> str:
     )
 
 
+def _log_section(live: dict) -> str:
+    logs = live.get("logs") or {}
+    if not logs:
+        return ""
+    blocks = "".join(
+        f"<details{' open' if i == 0 else ''}><summary>{_esc(label)}</summary>"
+        f'<pre class="log">{_esc(chr(10).join(lines))}</pre></details>'
+        for i, (label, lines) in enumerate(logs.items())
+    )
+    return (
+        '<section id="logs"><h2>Running logs</h2>'
+        '<p class="muted">Latest progress lines, newest at the bottom. Times are UTC. '
+        f"Paths and machine names are hidden.</p>{blocks}</section>"
+    )
+
+
 def _running_items(tasks: list[dict], today: str) -> str:
     items = []
     for task in tasks:
@@ -751,6 +768,7 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
 <section id="running"><h2>Running now</h2><ul class="items">{_running_items(running, str(progress["generated_at"]))}</ul>
 <p class="muted">Day counts are refreshed automatically; task status is updated by hand.</p></section>
 {_live_section(live)}
+{_log_section(live)}
 <section id="years"><h2>Progress by year</h2>
 <p class="muted">Days that have all four products (ocean2d, ocean3d, wrf2d, wrf3d). Select a year for details.
 <span class="key" style="background:var(--all)"></span>all

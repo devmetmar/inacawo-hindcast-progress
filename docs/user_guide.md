@@ -50,7 +50,7 @@ python scripts/log_activity.py \
 - Day counts come from `day_presence_YYYY.json` when present, otherwise from the latest `inventory_scan_*.json`. Output from running jobs appears only after a new listing.
 - **Year status**: Running, Blocked and Failed follow the period's `execution_status`. "Files present" and "Partial" follow the day counts. "Verified" and "Accepted" appear only when the period records them.
 - **Troubleshooting record** comes from `data/troubleshooting.yaml`. Add an entry (date, area, problem, fix, status) for each new problem.
-- **Automatic updates** come from `scripts/live/publish.sh`, run by cron from a dedicated clone. It counts input and output days (`scripts/live/collect.py`), rebuilds the page and pushes with its own deploy key. Log: `$WORK_BASE/logs/live_dashboard.log`. Remove the cron line to stop it.
+- **Automatic updates** come from `scripts/live/publish.sh`, run by cron from a dedicated clone. It counts input and output days (`scripts/live/collect.py`), rebuilds the page and pushes with its own deploy key. It also publishes the last progress lines of three pipeline logs, with paths and machine names hidden. Log: `$WORK_BASE/logs/live_dashboard.log`. Remove the cron line to stop it.
 - **QC** of post-processed files: `scripts/qc/qc_postprocessed.py` (read-only). Run it as a Slurm array, not on the login node.
 - The schedule box compares `metadata.pace` with `metadata.target` in `data/project.yaml`. Update `pace` when you re-measure it; it is not calculated automatically.
 - **Running now** and **To do and issues** follow task and issue `status`.

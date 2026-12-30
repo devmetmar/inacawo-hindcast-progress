@@ -336,7 +336,7 @@ def test_dashboard_is_a_single_simple_page() -> None:
     assert 'id="task_confirm_scope"' not in html  # completed
     assert 'id="troubleshooting"' in html
     assert "<script" not in html
-    assert len(html.encode("utf-8")) < 80_000
+    assert len(html.encode("utf-8")) < 100_000
 
 
 def test_multi_year_day_coverage_from_inventory() -> None:

@@ -8,6 +8,7 @@ Prints "changed" when the published numbers differ, "unchanged" otherwise.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -22,6 +23,24 @@ POST = os.environ.get("CAWO_POST", "")
 YEARS = range(2016, 2027)
 PRODUCTS = {"ocean2d": 24, "ocean3d": 8, "wrf2d": 8, "wrf3d": 8}
 HEARTBEAT_S = 3600
+LOG_DIR = os.environ.get("IHT_LOG_DIR", os.path.expanduser("~/inacawo-iht/logs/hindcast"))
+LOGS = {
+    "Hindcast 2016": "y2016_orch_latest.log",
+    "Forcing 2016": "y2016_pre_ahead_latest.log",
+    "Input campaign 2017-2026": "y2017_2025_campaign_latest.log",
+}
+LOG_LINES = 15
+# The page is public: only timestamped progress lines are taken, then cleaned.
+LOG_LINE = re.compile(r"^(?:(ERROR|WARN(?:ING)?): )?\[\d{4}-(\d\d-\d\d)T(\d\d:\d\d):\d\dZ\] (.*)$")
+NOISE = re.compile(r"cap \d+; skip|orchestrator live")
+SECRET = re.compile(r"(?i)password|passwd|token|secret|api[_-]?key|authorization")
+HIDE = [
+    (re.compile(r"(?:\$\{?\w+\}?|~|(?<![\w.]))/[\w.$:{}@+-]+(?:/[\w.$:{}@+-]*)*"), "<path>"),
+    (re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b"), "<ip>"),
+    (re.compile(r"\bmdc\w*(?:\[[\d,-]+\])?"), "<node>"),
+    (re.compile(r"\bcawohdcst\w*"), "<user>"),
+    (re.compile(r"\S+@\S+"), "<address>"),
+]
 
 
 def size(path: str) -> int:
@@ -82,6 +101,37 @@ def complete_output() -> tuple[dict, int]:
                     if name == "ocean2d" and time.time() - os.path.getmtime(folder) < 86400:
                         recent += 1
     return found, recent
+
+
+def clean_line(line: str) -> str | None:
+    """A progress line made safe to publish, or None to leave it out."""
+    match = LOG_LINE.match(line.strip())
+    if not match or NOISE.search(line) or SECRET.search(line):
+        return None
+    level, day, clock, text = match.groups()
+    for pattern, stand_in in HIDE:
+        text = pattern.sub(stand_in, text)
+    return f"{day} {clock} {level + ' ' if level else ''}{text[:160]}"
+
+
+def recent_logs() -> dict:
+    logs = {}
+    for label, name in LOGS.items():
+        try:
+            with open(f"{LOG_DIR}/{name}", "rb") as handle:
+                handle.seek(max(0, os.path.getsize(handle.name) - 20_000_000))
+                text = handle.read().decode("utf-8", "replace")
+        except OSError:
+            continue
+        # Keep only the latest copy of a repeated message.
+        latest: dict = {}
+        for c in filter(None, map(clean_line, text.splitlines())):
+            latest.pop(c[12:], None)
+            latest[c[12:]] = c
+        lines = list(latest.values())
+        if lines:
+            logs[label] = lines[-LOG_LINES:]
+    return logs
 
 
 def queue() -> dict:
@@ -151,6 +201,7 @@ def main() -> int:
         "queue": queue(),
         "scratch_use_percent": round(100 * disk.used / (disk.used + disk.free)),
         "days_last_24h": recent,
+        "logs": recent_logs(),
     }
     path = ROOT / "data" / "live" / "status.json"
     old = read(path)

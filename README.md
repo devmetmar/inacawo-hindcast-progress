@@ -13,13 +13,12 @@ This repository tracks **progress, evidence, issues, and readiness**. It does **
 
 ## Dashboard
 
-`dashboard/public/index.html` is a one-page progress view with no JavaScript (regenerate with `python dashboard/generate.py`):
+Two pages, regenerated with `python dashboard/generate.py`:
 
-1. Days with output files: historical CLS and internal hindcast
-2. Running tasks
-3. One row per year (1995–2025) with a day strip; open a row for per-product counts and missing dates
-4. Open tasks and issues
-5. Links to reports (one generated page each, under `dashboard/public/reports/`)
+- **Progress** (`dashboard/public/index.html`), for everyone: percent simulated, estimated finish against the target, the day being simulated, one line per year, open issues.
+- **Technical** (`dashboard/public/technical.html`), for the team: input data per year, job queue, running logs, output per product with missing dates, issues, troubleshooting, reports (one generated page each, under `dashboard/public/reports/`).
+
+The theme is dark by default; the button at the top right switches to light and the browser remembers it.
 
 "Files present" comes from directory listings. It does not mean verified or accepted.
 

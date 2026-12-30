@@ -184,7 +184,7 @@ def test_f04_dashboard_html_has_no_absolute_home_or_scratch(store: TrackingStore
     mod = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(mod)
-    html = mod.render(store, progress)
+    html = "".join(mod.render(store, progress).values())
     assert "/home/" not in html
     assert "/scratch/" not in html
     assert "Hindcast scope:" not in html

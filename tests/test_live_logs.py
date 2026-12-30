@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "live"))
+import collect  # noqa: E402
 from collect import clean_line  # noqa: E402
 
 
@@ -19,3 +20,13 @@ def test_log_line_drops_untimed_noisy_and_secret_lines() -> None:
     assert clean_line("Submitted batch job 1") is None
     assert clean_line("[2026-12-29T13:32:57Z] gcawo kick cap 3; skip 20160521") is None
     assert clean_line("[2026-12-29T13:32:57Z] token=abc") is None
+
+
+def test_current_day_is_the_last_one_started(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(collect, "LOG_DIR", str(tmp_path))
+    (tmp_path / collect.LOGS["Hindcast 2016"]).write_text(
+        "[2026-12-29T01:00:00Z] HINDCAST day 20160603\n[2026-12-29T02:00:00Z] HINDCAST day 20160604\n"
+    )
+    jobs = {"HDCST-FT": {"running": 1}}
+    assert collect.current_day(jobs) == {"2016": {"day": "2016-06-04", "state": "model running"}}
+    assert collect.current_day({})["2016"]["state"] == "not running"

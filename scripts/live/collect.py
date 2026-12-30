@@ -134,6 +134,26 @@ def recent_logs() -> dict:
     return logs
 
 
+def current_day(jobs: dict) -> dict:
+    """The 2016 model day last started by the orchestrator, and whether it still runs."""
+    try:
+        with open(f"{LOG_DIR}/{LOGS['Hindcast 2016']}", encoding="utf-8", errors="replace") as handle:
+            days = re.findall(r"\] HINDCAST day (\d{8})\b", handle.read())
+    except OSError:
+        return {}
+    if not days:
+        return {}
+    active = [name for name, states in jobs.items() if states.get("running")]
+    if any(name.startswith("HDCST") for name in active):
+        state = "model running"
+    elif "y2016" in active:
+        state = "between model runs"
+    else:
+        state = "not running"
+    day = days[-1]
+    return {"2016": {"day": f"{day[:4]}-{day[4:6]}-{day[6:]}", "state": state}}
+
+
 def queue() -> dict:
     try:
         out = subprocess.run(
@@ -196,9 +216,11 @@ def main() -> int:
         for year in YEARS
     }
     disk = shutil.disk_usage(INPUT)
+    jobs = queue()
     status = {
         "inputs": inputs,
-        "queue": queue(),
+        "queue": jobs,
+        "current": current_day(jobs),
         "scratch_use_percent": round(100 * disk.used / (disk.used + disk.free)),
         "days_last_24h": recent,
         "logs": recent_logs(),

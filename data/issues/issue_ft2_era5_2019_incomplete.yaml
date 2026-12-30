@@ -5,8 +5,8 @@ description: >
   At 2026-12-29T13:08Z, 57 of 365 days had all four files.
 severity: MEDIUM
 impact: >
-  2019 cannot start until its forcing is complete. Current counts are in the
-  Input data table.
+  2019 cannot start until its input data is complete. Current counts are in the
+  Input data table on the Technical page.
 owner: member_02
 status: IN_PROGRESS
 opened_date: '2026-12-19'

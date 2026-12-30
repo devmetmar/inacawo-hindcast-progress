@@ -23,7 +23,7 @@ python scripts/compute_progress.py
 python dashboard/generate.py
 ```
 
-Open `dashboard/public/index.html` in a browser.
+Open `dashboard/public/index.html` in a browser. The Progress page is for all readers; the Technical page has inputs, queue, logs, output per product and reports.
 
 ## Updating status safely
 
@@ -46,6 +46,7 @@ python scripts/log_activity.py \
 
 ## Interpreting the dashboard
 
+- **Year status on the Progress page**: "Simulated" means all output files exist. "Ready to run" means every input day is ready. "Preparing input" means at least 5% of input days are ready.
 - **Day counts**: days that have all four products. Historical years count CLS output. From 2015 a day counts if the internal hindcast or the CLS (cawohdcst) output has it.
 - Day counts come from `day_presence_YYYY.json` when present, otherwise from the latest `inventory_scan_*.json`. Output from running jobs appears only after a new listing.
 - **Year status**: Running, Blocked and Failed follow the period's `execution_status`. "Files present" and "Partial" follow the day counts. "Verified" and "Accepted" appear only when the period records them.

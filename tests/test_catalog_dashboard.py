@@ -191,7 +191,7 @@ def test_dashboard_header_omits_scope_and_acceptance_banner() -> None:
     assert progress["scope_confirmed"]
     mod = _load_generate()
     catalog = build_catalog_view(store)
-    html = mod.render(store, progress, catalog)
+    html = "".join(mod.render(store, progress, catalog).values())
     assert "Hindcast scope:" not in html
     assert "Overall acceptance:" not in html
     assert "overall % suppressed" not in html
@@ -204,7 +204,7 @@ def test_dashboard_empty_records() -> None:
     progress = compute_progress(store)
     empty = copy.deepcopy(store)
     empty.periods, empty.tasks = [], []
-    html = _load_generate().render(empty, progress)
+    html = "".join(_load_generate().render(empty, progress).values())
     assert "Nothing is recorded as running." in html
     assert 'class="year"' not in html
 
@@ -290,7 +290,7 @@ def test_dashboard_links_identity_report() -> None:
     store = TrackingStore.load(ROOT)
     progress = compute_progress(store)
     mod = _load_generate()
-    html = mod.render(store, progress)
+    html = mod.render(store, progress)["technical.html"]
     assert 'href="reports/ft2-cls-20150101-identity.html"' in html
 
     meta = next(
@@ -309,7 +309,7 @@ def test_dashboard_links_identity_report() -> None:
 def test_dashboard_year_rows() -> None:
     store = TrackingStore.load(ROOT)
     progress = compute_progress(store)
-    html = _load_generate().render(store, progress)
+    html = _load_generate().render(store, progress)["technical.html"]
 
     def row(year: int) -> str:
         return html.split(f'id="year-{year}"', 1)[1].split('class="year"', 1)[0]
@@ -326,17 +326,34 @@ def test_dashboard_year_rows() -> None:
         assert ">Verified<" not in row(year) and ">Accepted<" not in row(year)
 
 
-def test_dashboard_is_a_single_simple_page() -> None:
+def test_progress_page_is_for_everyone_and_technical_has_the_detail() -> None:
     store = TrackingStore.load(ROOT)
-    progress = compute_progress(store)
-    html = _load_generate().render(store, progress)
-    for section in ("running", "years", "open", "reports"):
-        assert f'id="{section}"' in html
-    assert 'id="task_2016_hindcast_pipeline"' in html
-    assert 'id="task_confirm_scope"' not in html  # completed
-    assert 'id="troubleshooting"' in html
-    assert "<script" not in html
-    assert len(html.encode("utf-8")) < 100_000
+    pages = _load_generate().render(store, compute_progress(store))
+    simple, technical = pages["index.html"], pages["technical.html"]
+    for section in ("summary", "now", "progress", "attention"):
+        assert f'<section id="{section}"' in simple
+    for word in ("Slurm", "ocean2d", "<pre", "GLORYS"):
+        assert word not in simple
+    for section in ("running", "years", "open", "troubleshooting", "reports"):
+        assert f'<section id="{section}"' in technical
+        assert f'href="#{section}"' in technical
+    assert 'id="task_2016_hindcast_pipeline"' in technical
+    assert 'id="task_confirm_scope"' not in technical  # completed
+    for page in pages.values():
+        assert 'href="index.html"' in page and 'href="technical.html"' in page
+        assert page.count("aria-current=page") == 1
+        assert 'id="theme"' in page
+        assert len(page.encode("utf-8")) < 100_000
+
+
+def test_schedule_and_input_share() -> None:
+    mod = _load_generate()
+    metadata = {"target": {"finish_by": "2027-03-31"}, "pace": {"days_per_day": 42, "measured": "2026-12-30"}}
+    plan = mod._schedule(metadata, 3864)
+    assert (str(plan["eta"]), plan["late"], plan["need"]) == ("2027-04-01", 1, 43)
+    assert "1 day later than the target" in mod._summary(519, 4383, plan)
+    assert mod._input_share({"days": 365, "a": 365, "b": 364}) == 99
+    assert mod._input_share({"days": 365, "a": 365, "b": 365}) == 100
 
 
 def test_multi_year_day_coverage_from_inventory() -> None:

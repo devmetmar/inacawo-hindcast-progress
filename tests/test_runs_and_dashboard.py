@@ -81,7 +81,7 @@ def test_dashboard_omits_scope_banner_and_shows_years() -> None:
     store = TrackingStore.load(ROOT)
     progress = compute_progress(store)
     mod = _load_generate()
-    html = mod.render(store, progress)
+    html = "".join(mod.render(store, progress).values())
     assert "Hindcast scope:" not in html
     assert "Overall acceptance:" not in html
     assert "overall % suppressed" not in html

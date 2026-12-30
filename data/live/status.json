@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T06:55:04+00:00",
+ "checked_at": "2026-12-30T07:10:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -7,7 +7,7 @@
    "ERA5 pressure": 366,
    "ERA5 waves": 366,
    "GLORYS": 366,
-   "WPS real": 342,
+   "WPS real": 344,
    "SWAN boundary": 366,
    "ROMS forcing": 178
   },
@@ -29,12 +29,12 @@
    "GLORYS": 365,
    "WPS real": 365,
    "SWAN boundary": 365,
-   "ROMS forcing": 321
+   "ROMS forcing": 329
   },
   "2019": {
    "days": 365,
    "ERA5 surface": 365,
-   "ERA5 pressure": 295,
+   "ERA5 pressure": 300,
    "ERA5 waves": 365,
    "GLORYS": 365,
    "WPS real": 1,
@@ -117,13 +117,16 @@
    "running": 1
   },
   "forcing_days": {
-   "pending": 37,
+   "pending": 29,
    "running": 8
   },
   "postR2d_days": {
    "running": 1
   },
   "postR3d_days": {
+   "running": 1
+  },
+  "run_real": {
    "running": 1
   },
   "y2016": {
@@ -160,9 +163,6 @@
    "12-30 06:37 HINDCAST day 20160610"
   ],
   "Forcing 2016": [
-   "12-30 06:01 kick roms-gcawo 20160626 partition=HDCAST",
-   "12-30 06:01 kick metgrid 20161205 partition=HDCAST",
-   "12-30 06:01 kick metgrid 20161207 partition=HDCAST",
    "12-30 06:01 kick metgrid 20161208 partition=HDCAST",
    "12-30 06:01 kick metgrid 20161213 partition=HDCAST",
    "12-30 06:29 gcawo 20160621 already writing; skip kick",
@@ -173,8 +173,11 @@
    "12-30 06:29 gcawo 20160620 already writing; skip kick",
    "12-30 06:29 gcawo 20160622 already writing; skip kick",
    "12-30 06:29 gcawo 20160624 already writing; skip kick",
-   "12-30 06:54 first WPS gap 20161205; fill full year (no HDCST wait)",
-   "12-30 06:54 year fill 20160101..20170101 (no HDCST wait)"
+   "12-30 07:04 kick real 20161205 partition=HDCAST",
+   "12-30 07:04 kick real 20161207 partition=HDCAST",
+   "12-30 07:08 first WPS gap 20161205; fill full year (no HDCST wait)",
+   "12-30 07:10 first WPS gap 20161207; fill full year (no HDCST wait)",
+   "12-30 07:10 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "12-29 07:59 campaign download 2018 skip (already complete)",

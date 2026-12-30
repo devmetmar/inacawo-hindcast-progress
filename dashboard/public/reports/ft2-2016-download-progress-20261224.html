@@ -36,6 +36,14 @@ p{max-width:68ch;margin:.6rem 0}
 .skip{position:absolute;left:-99rem}
 .skip:focus{position:static;display:inline-block;padding:.7rem 0}
 
+.live{display:inline-flex;align-items:center;gap:.6rem;margin-left:.75rem;vertical-align:middle;
+  color:var(--coral);font-size:1.25rem;font-weight:700;letter-spacing:.08em}
+.live[hidden]{display:none}
+.live::before{content:"";width:.85rem;height:.85rem;border-radius:50%;background:currentColor;
+  animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 currentColor}70%,to{box-shadow:0 0 0 .75rem transparent}}
+@media(prefers-reduced-motion:reduce){.live::before{animation:none}}
+
 /* Shell */
 .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.25rem 1.5rem;padding:.5rem 0;
   background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:clamp(1.5rem,4vw,3rem)}
@@ -252,6 +260,9 @@ dd{margin:0}
       var stale = m > 90;
       t.textContent = age + " (" + t.dataset.at + ")" + (stale ? " - auto-update may have stopped" : "");
       t.classList.toggle("warn", stale);
+    });
+    document.querySelectorAll("[data-since]").forEach(function (b) {
+      b.hidden = Date.now() - new Date(b.dataset.since) > 90 * 60000;
     });
     if (Date.now() - checked >= 60000) check();
   }

@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T10:25:08+00:00",
+ "checked_at": "2026-12-30T10:40:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -9,7 +9,7 @@
    "GLORYS": 366,
    "WPS real": 346,
    "SWAN boundary": 366,
-   "ROMS forcing": 186
+   "ROMS forcing": 193
   },
   "2017": {
    "days": 365,
@@ -116,15 +116,6 @@
   "HDCST-FT": {
    "running": 1
   },
-  "forcing_days": {
-   "running": 8
-  },
-  "post2d_days": {
-   "running": 1
-  },
-  "post3d_days": {
-   "running": 1
-  },
   "postR2d_days": {
    "running": 1
   },
@@ -145,7 +136,7 @@
   }
  },
  "scratch_use_percent": 68,
- "days_last_24h": 42,
+ "days_last_24h": 41,
  "logs": {
   "Hindcast 2016": [
    "12-30 09:37 HINDCAST day 20160615",
@@ -165,21 +156,21 @@
    "12-30 10:18 HINDCAST day 20160616"
   ],
   "Forcing 2016": [
-   "12-30 09:09 first WPS gap 20161209; fill full year (no HDCST wait)",
-   "12-30 10:02 kick roms-gcawo 20160705 partition=HDCAST",
-   "12-30 10:02 kick roms-gcawo 20160706 partition=HDCAST",
-   "12-30 10:02 kick roms-gcawo 20160707 partition=HDCAST",
-   "12-30 10:02 kick roms-gcawo 20160708 partition=HDCAST",
-   "12-30 10:02 kick roms-gcawo 20160709 partition=HDCAST",
-   "12-30 10:02 kick roms-gcawo 20160710 partition=HDCAST",
-   "12-30 10:03 kick roms-gcawo 20160711 partition=HDCAST",
    "12-30 10:03 kick roms-gcawo 20160712 partition=HDCAST",
    "12-30 10:03 kick metgrid 20161218 partition=HDCAST",
    "12-30 10:03 kick metgrid 20161219 partition=HDCAST",
    "12-30 10:03 kick metgrid 20161220 partition=HDCAST",
    "12-30 10:04 kick metgrid 20161221 partition=HDCAST",
-   "12-30 10:24 first WPS gap 20161212; fill full year (no HDCST wait)",
-   "12-30 10:24 year fill 20160101..20170101 (no HDCST wait)"
+   "12-30 10:30 gcawo 20160708 already writing; skip kick",
+   "12-30 10:30 gcawo 20160709 already writing; skip kick",
+   "12-30 10:30 gcawo 20160710 already writing; skip kick",
+   "12-30 10:31 gcawo 20160705 already writing; skip kick",
+   "12-30 10:31 gcawo 20160706 already writing; skip kick",
+   "12-30 10:31 gcawo 20160711 already writing; skip kick",
+   "12-30 10:31 gcawo 20160712 already writing; skip kick",
+   "12-30 10:39 first WPS gap 20161212; fill full year (no HDCST wait)",
+   "12-30 10:39 year fill 20160101..20170101 (no HDCST wait)",
+   "12-30 10:39 gcawo 20160707 already writing; skip kick"
   ],
   "Input campaign 2017-2026": [
    "12-29 08:25 2017 stage finished",
@@ -188,7 +179,6 @@
    "12-29 08:25 2018 stage start",
    "12-29 08:25 campaign download 2019",
    "12-29 08:25 2019 download start",
-   "12-29 08:25 download 20190101-20191231 pad 20200101",
    "12-29 08:26 2018 wps start 20180101-20181231 pad 20190101",
    "12-29 08:26 2018 swan start 20180101-20181231 pad 20190101",
    "12-29 08:26 2018 roms start 20180101-20181231 pad 20190101",
@@ -196,7 +186,8 @@
    "12-30 05:07 2018 swan finished rc=0",
    "12-30 09:41 2018 roms finished rc=0",
    "12-30 09:41 2018 stage finished",
-   "12-30 10:24 download rc=1"
+   "12-30 10:35 download 20190101-20191231 pad 20200101",
+   "12-30 10:39 download rc=1"
   ]
  }
 }

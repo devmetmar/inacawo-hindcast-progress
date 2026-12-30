@@ -783,9 +783,10 @@ def _open_items(tasks: list[dict], issues: list[dict]) -> str:
         (t.get("priority"), "Task", t, t.get("status")) for t in tasks
     ] + [(i.get("severity"), "Issue", i, i.get("status")) for i in issues]
     entries.sort(key=lambda entry: _RANK.get(entry[0], 9))
+    urgent = {r: f'<span class="tag bad">{_words(r)}</span>' for r in ("CRITICAL", "HIGH")}
     return "".join(
         f'<li id="{_esc(item["id"])}"><strong>{_esc(item["title"])}</strong> '
-        f'{f"<span class='tag bad'>{_words(rank)}</span>" if rank in ("CRITICAL", "HIGH") else ""}'
+        f'{urgent.get(rank, "")}'
         f'<div class="muted">{_esc(_words(rank))} {kind.lower()}, {_esc(_words(status).lower())}</div>'
         f"{_context(item)}</li>"
         for rank, kind, item, status in entries

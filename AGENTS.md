@@ -17,4 +17,5 @@ The publisher (`scripts/live/publish.sh`, cron) rebuilds and pushes the output, 
 - Never commit credentials, NetCDF output, full logs, or absolute home or scratch paths.
 - "Files present" or "Simulated" never means verified or accepted.
 - Run `python scripts/validate_data.py` and `pytest -q` before committing.
+- CI runs Python 3.11, the server's environment is newer. Check syntax with `/usr/bin/python3.11 -m py_compile` on changed Python files.
 - Run `git pull --rebase` first: the publisher pushes about every 15 minutes.

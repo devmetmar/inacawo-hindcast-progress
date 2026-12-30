@@ -6,7 +6,7 @@ description: >
 severity: MEDIUM
 impact: >
   2019 cannot start until its input data is complete. Current counts are in the
-  Input data table on the Technical page.
+  Input data table.
 owner: member_02
 status: IN_PROGRESS
 opened_date: '2026-12-19'

@@ -330,8 +330,13 @@ def test_progress_page_is_for_everyone_and_technical_has_the_detail() -> None:
     store = TrackingStore.load(ROOT)
     pages = _load_generate().render(store, compute_progress(store))
     simple, technical = pages["index.html"], pages["technical.html"]
-    for section in ("summary", "now", "progress", "attention"):
-        assert f'<section id="{section}"' in simple
+    assert '<section id="map"' in simple
+    assert "Open issues" not in simple and "ERA5" not in simple  # issues belong on Technical
+    # One row per hindcast year, each leading to its own detail on the Technical page.
+    for year in range(2015, 2027):
+        assert f'href="technical.html#year-{year}"' in simple
+        assert f'id="year-{year}"' in technical
+    assert "\u2014" not in simple
     for word in ("Slurm", "ocean2d", "<pre", "GLORYS"):
         assert word not in simple
     for section in ("running", "years", "open", "troubleshooting", "reports"):
@@ -343,7 +348,25 @@ def test_progress_page_is_for_everyone_and_technical_has_the_detail() -> None:
         assert 'href="index.html"' in page and 'href="technical.html"' in page
         assert page.count("aria-current=page") == 1
         assert 'id="theme"' in page
+        assert page.count("<h1") == 1 and page.count("<main") == 1
         assert len(page.encode("utf-8")) < 100_000
+
+
+def test_day_mark_sits_on_the_running_day() -> None:
+    mod = _load_generate()
+    mark = mod._day_mark(2016, 366, {"day": "2016-06-04", "state": "model running"})
+    assert "left:42.49%" in mark and "simulating 4 Jun" in mark  # day 156 of 366
+    assert "stopped at 31 Dec" in mod._day_mark(2016, 366, {"day": "2016-12-31", "state": "not running"})
+
+
+def test_pages_without_live_data_say_so(monkeypatch) -> None:
+    mod = _load_generate()
+    monkeypatch.setattr(mod, "_live_status", dict)
+    store = TrackingStore.load(ROOT)
+    pages = mod.render(store, compute_progress(store))
+    assert "No automatic counts yet." in pages["technical.html"]
+    assert 'href="#queue"' not in pages["technical.html"]
+    assert "not started" in pages["index.html"]
 
 
 def test_schedule_and_input_share() -> None:
@@ -351,7 +374,8 @@ def test_schedule_and_input_share() -> None:
     metadata = {"target": {"finish_by": "2027-03-31"}, "pace": {"days_per_day": 42, "measured": "2026-12-30"}}
     plan = mod._schedule(metadata, 3864)
     assert (str(plan["eta"]), plan["late"], plan["need"]) == ("2027-04-01", 1, 43)
-    assert "1 day later than the target" in mod._summary(519, 4383, plan)
+    assert "1 day after the target" in mod._forecast(519, 4383, plan)
+    assert mod._forecast(4383, 4383, {}) == "<h1>All 4,383 days are simulated</h1>"
     assert mod._input_share({"days": 365, "a": 365, "b": 364}) == 99
     assert mod._input_share({"days": 365, "a": 365, "b": 365}) == 100
 

@@ -7,7 +7,7 @@
 3. Add/update evidence fields.
 4. Append activity log for significant transitions.
 5. `python scripts/validate_data.py`
-6. `python dashboard/generate.py`
+6. `python dashboard/generate.py` to preview. Do not commit `dashboard/public/`; the publisher rebuilds it.
 7. PR + review.
 
 ## Run registration

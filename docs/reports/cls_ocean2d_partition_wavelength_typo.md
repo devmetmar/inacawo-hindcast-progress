@@ -62,6 +62,5 @@ want those wavelengths backfilled.
 ## References
 
 - `docs/reports/cls_vs_ft2_output_comparison.md`
-- `docs/reports/francisco_reply_wave_mean_period_draft.md`
 - ft2: `inacawo-iht/postprocess/post_roms2d/post_roms2d_xesmf.py`
 - CLS: `$SCRATCH_HISTORICAL/data/home_cawohdcst/postprocess/post_roms2d_xesmf.py`

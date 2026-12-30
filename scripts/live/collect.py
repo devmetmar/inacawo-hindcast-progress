@@ -146,7 +146,7 @@ def current_day(jobs: dict) -> dict:
     active = [name for name, states in jobs.items() if states.get("running")]
     if any(name.startswith("HDCST") for name in active):
         state = "model running"
-    elif "y2016" in active:
+    elif any(name.split("-")[0] == "y2016" for name in active):
         state = "between model runs"
     else:
         state = "not running"

@@ -16,9 +16,6 @@ evidence:
 - type: inventory
   reference: docs/reports/ft2_2016_progress_20261229.md
   notes: 113 days with full file counts
-- type: inventory
-  reference: docs/reports/ft2_2016_chunk_progress_20261224.md
-  notes: 2026-12-24 preprocess snapshot; later Q1 forcing completed
 - type: log
   reference: $WORK_BASE/logs/hindcast/q1_2016_latest.log
   notes: 2026-12-25T06:20Z q1_2016 660205; HDCST 20160106; rst 5/91

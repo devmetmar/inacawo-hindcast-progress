@@ -152,4 +152,4 @@ See [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 4. Remaining period end year is **unconfirmed**; architecture must remain configurable.  
 5. SLURM read-only monitoring is feasible; tracking must not depend on a permanent HPC connection.
 
-Next documents: [ARCHITECTURE_PROPOSAL.md](ARCHITECTURE_PROPOSAL.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
+Next document: [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).

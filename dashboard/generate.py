@@ -18,117 +18,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from lib.catalog import build_catalog_view  # noqa: E402
 from lib.tracking import TrackingStore, compute_progress, load_yaml  # noqa: E402
 
-_CSS = """
-:root{color-scheme:dark;--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
-  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
-  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
-  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}
-:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
-  --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
-  --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
-  --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
-*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-body{margin:0 auto;max-width:60rem;padding:0 1rem 3rem;background:var(--bg);color:var(--ink);
-  font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-h1{font-size:1.45rem;margin:0;line-height:1.25}
-h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
-a{color:var(--link)}
-:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.muted{color:var(--muted);font-size:.86rem}
-.warn{color:var(--part);font-weight:600}
-.top{display:flex;align-items:center;gap:.4rem 1.2rem;flex-wrap:wrap;padding:.7rem 0;margin-bottom:1.2rem;
-  border-bottom:1px solid var(--line)}
-.brand{font-weight:700;margin-right:auto}
-.menu{display:flex;gap:.3rem}
-.menu a{padding:.35rem .8rem;border-radius:.4rem;color:var(--muted);text-decoration:none;font-weight:600}
-.menu a:hover{background:var(--soft);color:var(--ink)}
-.menu a[aria-current]{background:var(--run-bg);color:var(--run)}
-#theme{font:inherit;font-size:.86rem;color:var(--ink);background:none;border:1px solid var(--line);
-  border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}
-#theme:hover{background:var(--soft)}
-.jump{position:sticky;top:0;z-index:1;display:flex;gap:1.1rem;overflow-x:auto;background:var(--bg);
-  padding:.6rem 0;margin-top:.8rem;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.9rem}
-section{scroll-margin-top:2.6rem}
-section>h2{scroll-margin-top:2.6rem}
-.lead{font-size:1.1rem;margin:.9rem 0 .3rem;text-wrap:pretty}
-.big{font-size:2.6rem;font-weight:700;line-height:1.15;margin-top:1.2rem}
-.big small{font-size:1rem;font-weight:400;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.8rem 1.5rem;margin:1.2rem 0 0}
-.facts dt{color:var(--muted);font-size:.86rem}
-.facts dd{font-size:1.15rem;font-weight:600}
-.stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
-.stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
-.yr{display:grid;grid-template-columns:6rem 9rem 1fr 11rem;gap:.8rem;align-items:center;
-  padding:.5rem 0;border-bottom:1px solid var(--line)}
-.yr .meter{margin:0}
-.yr strong,.yr>.muted,.queue code{white-space:nowrap}
-.yr>:last-child{text-align:right}
-.meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
-.meter i{display:block;height:100%;background:var(--all)}
-.meter.run i{background:var(--run)}
-.meter.big-bar{height:.9rem;border-radius:.45rem;margin:.6rem 0}
-table.inputs td,table.inputs th{text-align:right;white-space:nowrap}
-table.inputs th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
-.log b{color:var(--bad)}
-td.full{background:var(--done-bg);color:var(--done)}
-td.some{background:var(--part-bg);color:var(--part)}
-td.none{color:var(--muted)}
-pre.log{background:var(--soft);border-radius:.4rem;padding:.6rem;font-size:.75rem;overflow-x:auto;margin:.4rem 0 .8rem}
-ul.items{list-style:none;padding:0;margin:0}
-ul.items li{display:grid;grid-template-columns:6rem 1fr;gap:.6rem;align-items:baseline;
-  padding:.5rem 0;border-bottom:1px solid var(--line)}
-ul.items.plain li{display:block}
-.tag{justify-self:start;display:inline-block;padding:0 .45rem;border-radius:1rem;background:var(--tag-bg);
-  font-size:.75rem;font-weight:600;white-space:nowrap}
-.tag.done{background:var(--done-bg);color:var(--done)}
-.tag.run{background:var(--run-bg);color:var(--run)}
-.tag.part{background:var(--part-bg);color:var(--part)}
-.tag.bad{background:var(--bad-bg);color:var(--bad)}
-summary{cursor:pointer}
-.row{display:grid;grid-template-columns:.8rem 6rem 7rem 4.5rem 1fr;gap:.6rem;align-items:center}
-details.year,details.group{border-bottom:1px solid var(--line)}
-details.year>summary,details.group>summary{list-style:none;padding:.5rem 0}
-.row strong{white-space:nowrap}
-.row::-webkit-details-marker{display:none}
-.row::before{content:"\\25B8";color:var(--muted)}
-details[open]>.row::before{content:"\\25BE"}
-.row:hover{background:var(--soft)}
-.group>.members{border-left:2px solid var(--line);padding-left:.6rem;margin-bottom:.5rem}
-.strip{display:block;height:.8rem;border-radius:.2rem;background:var(--none)}
-.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-size:.7rem}
-.months span{min-width:0;overflow:hidden;border-left:1px solid var(--line);padding-left:2px}
-.head{padding:0}
-.head::before{content:""}
-.head .months{grid-column:5}
-.detail{padding:.2rem 0 .8rem 1.4rem;font-size:.86rem}
-.product{display:grid;grid-template-columns:4.5rem 5rem 1fr;gap:.6rem;align-items:center;margin-top:.35rem}
-.gaps{grid-column:3;color:var(--muted);font-size:.8rem}
-.key{display:inline-block;width:.8rem;height:.8rem;border-radius:.15rem;margin:0 .25rem 0 .7rem;vertical-align:-.1rem}
-footer{margin-top:2rem}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th,td{text-align:left;vertical-align:top;padding:.3rem;border-bottom:1px solid var(--line)}
-code{overflow-wrap:anywhere}
-pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:.5rem}
-pre code{overflow-wrap:normal}
-img{max-width:100%;height:auto;background:#fff}
-dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
-dd{margin:0}
-@media(max-width:40rem){
-  .facts{grid-template-columns:1fr 1fr;justify-content:stretch}
-  .brand{flex-basis:100%}
-  #theme{margin-left:auto}
-  .big small{display:block}
-  .yr{grid-template-columns:5.6rem 1fr auto;row-gap:.35rem}
-  .yr>.meter{grid-column:1/-1;grid-row:2}
-  .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
-  .row>.strip,.row>.months{grid-column:2/-1}
-  .detail{padding-left:0}
-  .product{grid-template-columns:1fr auto;row-gap:.2rem}
-  .product>.strip,.product>.months,.gaps{grid-column:1/-1}
-  .product>span:empty:not([class]){display:none}
-  ul.items li{grid-template-columns:1fr;gap:.2rem}}
-"""
+# The stylesheet and script are inlined, so a page is one file and paints without a second request.
+_CSS = (ROOT / "dashboard" / "style.css").read_text(encoding="utf-8")
+_SCRIPT = f'<script>\n{(ROOT / "dashboard" / "page.js").read_text(encoding="utf-8")}</script>'
 
 _STREAM = {"historical_baseline": "cls_brazil", "remaining_internal": "internal"}
 _RANK = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
@@ -157,68 +49,15 @@ _THEME_SCRIPT = (
     '<script>try{if(localStorage.getItem("theme")==="light")'
     'document.documentElement.dataset.theme="light"}catch(e){}</script>'
 )
-# Theme button, "12 min ago" beside timestamps, and a reload that keeps open sections open.
-# Without JavaScript the page is dark, shows UTC times, and does not reload.
-_SCRIPT = """<script>
-(function () {
-  var root = document.documentElement, button = document.getElementById("theme"), loaded = Date.now();
-  function label() { button.textContent = root.dataset.theme === "light" ? "Dark theme" : "Light theme"; }
-  button.hidden = false;
-  label();
-  button.addEventListener("click", function () {
-    var next = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    label();
-  });
 
-  function key(d) { return d.id || d.querySelector("summary").textContent; }
-  var all = Array.from(document.querySelectorAll("details"));
-  try {
-    var saved = JSON.parse(sessionStorage.getItem("open"));
-    sessionStorage.removeItem("open");
-    if (saved && saved.page === location.pathname)
-      all.forEach(function (d) { d.open = saved.open.indexOf(key(d)) >= 0; });
-  } catch (e) {}
 
-  function reveal() {
-    var el = location.hash && document.getElementById(location.hash.slice(1));
-    if (!el) return;
-    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
-    el.scrollIntoView();
-  }
-  if (!saved) reveal();
-  addEventListener("hashchange", reveal);
-
-  function reload() {
-    loaded = Date.now();
-    fetch(location.href, {cache: "no-store"}).then(function (r) {
-      if (!r.ok) return;
-      try {
-        sessionStorage.setItem("open", JSON.stringify({page: location.pathname,
-          open: all.filter(function (d) { return d.open; }).map(key)}));
-      } catch (e) {}
-      location.reload();
-    }).catch(function () {});
-  }
-  function tick() {
-    document.querySelectorAll("time[data-live]").forEach(function (t) {
-      if (!t.dataset.at) t.dataset.at = t.textContent;
-      var m = Math.max(0, Math.round((Date.now() - new Date(t.dateTime)) / 60000));
-      var age = m < 1 ? "just now" : m < 60 ? m + " min ago"
-        : m < 2880 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago";
-      var stale = m > 90;
-      t.textContent = age + " (" + t.dataset.at + ")" + (stale ? " - auto-update may have stopped" : "");
-      t.classList.toggle("warn", stale);
-    });
-    // Not while the tab is hidden or text is selected for copying.
-    if (document.body.dataset.reload && !document.hidden && getSelection().isCollapsed
-        && Date.now() - loaded > 300000) reload();
-  }
-  tick();
-  setInterval(tick, 30000);
-})();
-</script>"""
+# The button shows the theme it switches to: sun in dark, moon in light. page.js sets its name.
+_THEME_ICONS = (
+    '<svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="5"/>'
+    '<path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'
+    '<svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
+    '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
+)
 
 
 def _stamp(iso: str) -> str:
@@ -234,9 +73,11 @@ def _current(task: dict, live: dict) -> tuple[str, dict]:
     return "", {}
 
 
-def _page(title: str, body: str, current: str, base: str = "", reload: bool = False) -> str:
+def _page(title: str, body: str, current: str, foot: str = "", base: str = "", reload: bool = False) -> str:
     """The shared shell: menu, theme button and script. current is the active menu page."""
-    base_tag = f'<base href="{base}">' if base else ""
+    base_tag = f'<base href="{base}">\n' if base else ""
+    # With a base address, "#content" would lead to another page.
+    skip = "" if base else '<a class="skip" href="#content">Skip to content</a>\n'
     menu = "".join(
         f'<a href="{href}"{" aria-current=page" if href == current else ""}>{label}</a>'
         for href, label in (("index.html", "Progress"), ("technical.html", "Technical"))
@@ -245,11 +86,22 @@ def _page(title: str, body: str, current: str, base: str = "", reload: bool = Fa
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">\n{base_tag}'
         f"<title>{_esc(title)}</title>\n<style>{_CSS}</style>\n{_THEME_SCRIPT}\n</head>\n"
-        f'<body{" data-reload=1" if reload else ""}>\n<div class="top"><span class="brand">INACAWO Hindcast</span>'
+        f'<body{" data-reload=1" if reload else ""}>\n{skip}<header class="top"><span class="brand">INACAWO Hindcast</span>'
         f'<nav class="menu" aria-label="Pages">{menu}</nav>'
-        f'<button id="theme" type="button" hidden>Light theme</button></div>\n'
-        f"{body}\n{_SCRIPT}\n</body>\n</html>\n"
+        f'<button id="theme" type="button" hidden>{_THEME_ICONS}</button></header>\n'
+        f'<main id="content">\n{body}\n</main>\n'
+        f'{f"<footer class=muted>{foot}</footer>" if foot else ""}\n{_SCRIPT}\n</body>\n</html>\n'
     )
+
+
+def _png_size(src: str) -> str:
+    """Width and height attributes, so text does not jump while a figure loads."""
+    path = ROOT / "dashboard" / "public" / src.split("?")[0]
+    head = path.read_bytes()[:24] if path.is_file() else b""
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return ""
+    width, height = (int.from_bytes(head[i : i + 4], "big") for i in (16, 20))
+    return f' width="{width}" height="{height}"'
 
 
 def _link(match: re.Match) -> str:
@@ -366,8 +218,7 @@ def _markdown_to_html(text: str) -> str:
             flush_lists()
             alt, src = image.group(1), image.group(2)
             parts.append(
-                f'<img src="{_esc(src)}" alt="{_esc(alt)}" '
-                'style="max-width:100%;height:auto"/>'
+                f'<img src="{_esc(src)}" alt="{_esc(alt)}"{_png_size(src)}>'
             )
             index += 1
             continue
@@ -406,13 +257,13 @@ def _markdown_to_html(text: str) -> str:
         if stripped.startswith("## "):
             flush_paragraph()
             flush_lists()
-            parts.append(f"<h4>{_inline_md(stripped[3:])}</h4>")
+            parts.append(f"<h2>{_inline_md(stripped[3:])}</h2>")
             index += 1
             continue
         if stripped.startswith("### "):
             flush_paragraph()
             flush_lists()
-            parts.append(f"<h5>{_inline_md(stripped[4:])}</h5>")
+            parts.append(f"<h3>{_inline_md(stripped[4:])}</h3>")
             index += 1
             continue
         if stripped.startswith("- "):
@@ -475,15 +326,18 @@ def render_report(meta: dict[str, str]) -> str:
 
 
 def _strip(states: str, label: str) -> str:
-    """One thin bar for a year of day states, drawn with a CSS gradient."""
-    colors = {"P": "var(--all)", "A": "var(--some)"}
+    """A year of day states as one bar, drawn with a CSS gradient. No label: hidden from screen readers."""
+    colors = {"P": "var(--sea)", "A": "var(--sand)"}
     total, start, stops = len(states) or 1, 0, []
-    for color, run in groupby(states, key=lambda c: colors.get(c, "var(--none)")):
+    for color, run in groupby(states, key=lambda c: colors.get(c, "var(--empty)")):
         end = start + len(list(run))
         stops.append(f"{color} {100 * start / total:.2f}% {100 * end / total:.2f}%")
         start = end
-    style = f' style="background:linear-gradient(90deg,{",".join(stops)})"' if stops else ""
-    return f'<span class="strip" role="img" aria-label="{_esc(label)}" title="{_esc(label)}"{style}></span>'
+    style = f' style="background:linear-gradient(90deg,{",".join(stops)})"' if len(stops) > 1 else (
+        f' style="background:{stops[0].split(" ")[0]}"' if stops else ""
+    )
+    name = f'role="img" aria-label="{_esc(label)}"' if label else 'aria-hidden="true"'
+    return f'<span class="strip" {name}{style}></span>'
 
 
 def _gaps(states: str, year: int) -> str:
@@ -612,7 +466,7 @@ def _year_rows(periods: list[dict], coverage: dict) -> tuple[str, dict, set, dic
             scans.add(str(cov["scan_date"]))
         label, css = _year_status(period, present, expected)
         years[year] = {
-            "stream": stream, "present": present, "expected": expected, "label": label, "css": css,
+            "stream": stream, "present": present, "expected": expected, "label": label, "states": states,
         }
         products = []
         for name, info in (block.get("products") or {}).items():
@@ -678,58 +532,33 @@ def _schedule(metadata: dict, remaining: int) -> dict:
     }
 
 
-def _summary(present: int, expected: int, plan: dict) -> str:
-    """Headline for readers who want one answer: how far, and is it on time."""
+def _forecast(present: int, expected: int, plan: dict) -> str:
+    """The page title as an answer: when it finishes, then how far it is."""
+    if expected and present >= expected:
+        return f"<h1>All {expected:,} days are simulated</h1>"
     share = 100 * present / expected if expected else 0
-    lead = facts = ""
-    if plan:
-        late, unit = plan["late"], "day" if abs(plan["late"]) == 1 else "days"
-        if late > 0:
-            tag, text = "bad", f"{late} {unit} later than the target"
-        elif late < 0:
-            tag, text = "done", f"{-late} {unit} earlier than the target"
-        else:
-            tag, text = "done", "on the target date"
-        label = "Behind target" if late > 0 else "On track"
-        lead = (
-            f'<p class="lead"><span class="tag {tag}">{label}</span> At the current pace the hindcast '
-            f'finishes on <strong>{_day(plan["eta"])}</strong>, {text}.</p>'
-        )
-        need = f'{plan["need"]} a day' if plan["need"] else "Target date has passed"
-        facts = (
-            '<dl class="facts">'
-            f'<div><dt>Target finish</dt><dd>{_day(plan["finish_by"])}</dd></div>'
-            f'<div><dt>Estimated finish</dt><dd>{_day(plan["eta"])}</dd></div>'
-            f'<div><dt>Simulated in the last 24 h</dt><dd>{plan["rate"]} days</dd></div>'
-            f"<div><dt>Needed to meet the target</dt><dd>{need}</dd></div></dl>"
-            '<p class="muted">The estimate assumes the current pace holds and input data is ready in time.</p>'
-        )
-    return (
-        f'{lead}<div class="big">{share:.1f}% <small>{present:,} of {expected:,} days simulated</small></div>'
-        f'<span class="meter big-bar" aria-hidden="true"><i style="width:{share:.1f}%"></i></span>{facts}'
+    counted = f"{present:,} of {expected:,} days are simulated ({share:.1f}%)."
+    if not plan:
+        return f'<h1>Hindcast progress</h1><p class="lead">{counted}</p>'
+    late = plan["late"]
+    unit = "day" if abs(late) == 1 else "days"
+    if late > 0:
+        against = f'<span class="late">{late} {unit} after the target</span>'
+    elif late < 0:
+        against = f"{-late} {unit} before the target"
+    else:
+        against = "on the target date"
+    finish_by = _day(plan["finish_by"])
+    need = (
+        f"finishing by {finish_by} takes {plan['need']}."
+        if plan["need"]
+        else f"the target date, {finish_by}, has passed."
     )
-
-
-def _now(running: list[dict], years: dict, live: dict) -> str:
-    """The day being simulated, in plain words."""
-    items = []
-    for task in running:
-        year, record = _current(task, live)
-        info = years.get(int(year)) if year else None
-        if not info:
-            items.append(f'<p>{_esc(task["title"])}</p>')
-            continue
-        present, expected = info["present"], info["expected"]
-        if record["state"] == "not running":
-            head = f'<span class="tag bad">Stopped</span> Last day started: {_day(record["day"])}'
-        else:
-            head = f'Simulating <strong>{_day(record["day"])}</strong>'
-        items.append(
-            f'<p class="lead">{head}</p>'
-            f'<span class="meter run" aria-hidden="true"><i style="width:{100 * present / expected:.1f}%"></i></span>'
-            f'<p class="muted">{present} of {expected} days of {year} are done.</p>'
-        )
-    return "".join(items) or '<p class="muted">Nothing is recorded as running.</p>'
+    return (
+        f'<h1>The hindcast should finish on {_day(plan["eta"])}, {against}</h1>'
+        f'<p class="lead">{counted} The run adds {plan["rate"]} days every 24 hours; {need}</p>'
+        '<p class="muted">The forecast assumes this pace holds and input data arrives in time.</p>'
+    )
 
 
 def _input_share(counts: dict) -> int:
@@ -738,57 +567,63 @@ def _input_share(counts: dict) -> int:
     return 100 * sum(ready) // (counts["days"] * len(ready)) if ready else 0
 
 
-def _plain_years(years: dict, live: dict, delivery: str | None) -> str:
-    """One line per hindcast year; the historical years share one line."""
-    def line(name: str, label: str, css: str, present: int, expected: int, note: str) -> str:
-        return (
-            f'<div class="yr"><strong>{name}</strong><span><span class="tag {css}">{label}</span></span>'
-            f'<span class="meter{" run" if css == "run" else ""}" aria-hidden="true">'
-            f'<i style="width:{100 * present / expected:.1f}%"></i></span>'
-            f'<span class="muted">{note}</span></div>'
-        )
+def _year_note(info: dict, counts: dict | None) -> str:
+    """A hindcast year in a few plain words."""
+    label = info["label"]
+    if label == "Files present":
+        return f'all {info["expected"]} days'
+    if label == "Not started":
+        share = _input_share(counts) if counts else 0
+        if share == 100:
+            return "ready to run"
+        # A few days of padding from the year before do not count as a start.
+        return f"input {share}% ready" if share >= 5 else "not started"
+    days = f'{info["present"]} of {info["expected"]} days'
+    return days if label in {"Running", "Partial"} else f"{label.lower()}, {days}"
 
-    out = ""
-    old = {y: i for y, i in years.items() if i["stream"] == "cls_brazil"}
-    if old:
-        present, expected = (sum(i[k] for i in old.values()) for k in ("present", "expected"))
-        labels = {(i["label"], i["css"]) for i in old.values()}
-        label, css = labels.pop() if len(labels) == 1 else ("Mixed", "part")
-        out += line(f"{min(old)}\u2013{max(old)}", label, css, present, expected, f"{present:,} of {expected:,} days")
-    waiting: list[int] = []
 
-    def flush() -> str:
-        """Consecutive years without any work, as one line."""
-        if not waiting:
-            return ""
-        name = str(waiting[0]) if len(waiting) == 1 else f"{waiting[0]}\u2013{waiting[-1]}"
-        days = sum(years[y]["expected"] for y in waiting)
-        waiting.clear()
-        return line(name, "Not started", "", 0, days, f"{days:,} days")
+def _day_mark(year: int, expected: int, record: dict) -> str:
+    """The coral mark on the day now being simulated."""
+    day = date.fromisoformat(record["day"])
+    left = 100 * ((day - date(year, 1, 1)).days + 0.5) / expected
+    verb = "stopped at" if record["state"] == "not running" else "simulating"
+    flip = " flip" if left > 60 else ""
+    return f'<span class="mark{flip}" style="left:{left:.2f}%"><span>{verb} {day.day} {day:%b}</span></span>'
 
+
+def _day_map(years: dict, running: list[dict], live: dict, delivery: str | None) -> str:
+    """One row per hindcast year, one step along the row per day."""
+    now = dict(_current(task, live) for task in running)
+    rows, old = "", []
     for year, info in years.items():
-        if year in old:
+        if info["stream"] == "cls_brazil":
+            old.append((year, info))
             continue
-        label, css, note = info["label"], info["css"], f'{info["present"]} of {info["expected"]} days'
-        counts = (live.get("inputs") or {}).get(str(year))
-        if label == "Files present":
-            label = "Simulated"
-        elif label == "Not started" and counts:
-            share = _input_share(counts)
-            note = f"Input {share}% ready"
-            # A few days of padding from the year before do not count as a start.
-            if share == 100:
-                label, css = "Ready to run", "done"
-            elif share >= 5:
-                label, css = "Preparing input", "part"
-            else:
-                waiting.append(year)
-                continue
-        out += flush()
-        out += line(str(year), label, css, info["present"], info["expected"], note)
-    out += flush()
-    note = re.sub(r"\d{4}-\d\d-\d\d", lambda m: _day(m.group()), delivery or "")
-    return out + (f'<p class="muted">1995\u20132014 data: {_esc(note)}</p>' if note else "")
+        record = now.get(str(year))
+        mark = _day_mark(year, info["expected"], record) if record else ""
+        note = _year_note(info, (live.get("inputs") or {}).get(str(year)))
+        rows += (
+            f'<li><a class="year-row{" now" if record else ""}" href="technical.html#year-{year}"><b>{year}</b>'
+            f'<span class="track">{_strip(info["states"], "")}{mark}</span><span class="note">{_esc(note)}</span></a></li>'
+        )
+    legend = "".join(
+        f'<li><span class="key" style="background:var(--{color})"></span>{text}</li>'
+        for color, text in (("sea", "simulated"), ("sand", "partly simulated"), ("empty", "still to do"))
+    )
+    history = ""
+    if old:
+        present, expected = (sum(info[key] for _, info in old) for key in ("present", "expected"))
+        labels = {info["label"].lower() for _, info in old}
+        status = f", {labels.pop()}" if len(labels) == 1 else ""
+        note = re.sub(r"\d{4}-\d\d-\d\d", lambda m: _day(m.group()), delivery or "")
+        history = (
+            f"<p>The earlier period, {old[0][0]}\u2013{old[-1][0]}, has {present:,} of {expected:,} days{status}. "
+            f"{_esc(note)}</p>"
+        )
+    return (
+        f'<div class="scale">{_months()}</div><ul class="years">{rows}</ul>'
+        f'<ul class="legend muted">{legend}</ul>{history}'
+    )
 
 
 def _live_status() -> dict:
@@ -797,27 +632,44 @@ def _live_status() -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
-def _live_section(live: dict) -> str:
+def _pipeline_line(running: list[dict], live: dict) -> str:
+    """What is moving right now, in one line."""
     if not live:
         return ""
+    parts = []
+    for task in running:
+        _, record = _current(task, live)
+        if record.get("state") == "not running":
+            parts.append(f'<span class="late">Stopped at {_day(record["day"])}.</span>')
+        elif record:
+            parts.append(f'Model day {_day(record["day"])}, {_esc(record["state"])}.')
+    active, waiting = (sum(s.get(k, 0) for s in live["queue"].values()) for k in ("running", "pending"))
+    parts.append(f"{active} jobs running, {waiting} pending. Scratch {live['scratch_use_percent']}% full.")
+    return f'<p class="lead">{" ".join(parts)}</p>'
+
+
+def _live_section(live: dict) -> str:
+    if not live:
+        return (
+            '<section id="inputs"><h2>Input data</h2><p>No automatic counts yet. '
+            "They appear after <code>scripts/live/collect.py</code> has run.</p></section>"
+        )
     names = [n for n in next(iter(live["inputs"].values())) if n != "days"]
     head = "".join(f'<th scope="col">{_esc(n)}</th>' for n in names)
     rows = ""
     for year, counts in live["inputs"].items():
         cells = "".join(
-            f'<td class="{"full" if counts[n] >= counts["days"] else "some" if counts[n] else "none"}">'
-            f"{counts[n]}</td>"
+            f'<td style="--ready:{100 * min(counts[n], counts["days"]) / counts["days"]:.1f}%">{counts[n]}</td>'
+            if counts[n]
+            else '<td class="none">0</td>'
             for n in names
         )
         rows += f'<tr><th scope="row">{year} <small>/{counts["days"]}</small></th>{cells}</tr>'
-    stamp = live["checked_at"]
     return (
-        f'<section id="inputs"><h2>Input data</h2>'
-        f'<p class="muted">Days ready per year. Collected automatically, last change '
-        f"{_day(stamp)} {stamp[11:16]} UTC. Scratch {live['scratch_use_percent']}% full.</p>"
+        '<section id="inputs"><h2>Input data</h2>'
+        '<p class="muted">Days ready per year. The fill shows the share of the year.</p>'
         f'<div class="table-wrap"><table class="inputs"><thead><tr><th scope="col">Year</th>{head}</tr></thead>'
-        f"<tbody>{rows}</tbody></table></div>"
-        "</section>"
+        f"<tbody>{rows}</tbody></table></div></section>"
     )
 
 
@@ -837,6 +689,11 @@ _JOBS = {
 }
 
 
+def _job_step(name: str) -> str:
+    """Orchestrators are resubmitted with a suffix, for example y2016pre-year."""
+    return _JOBS.get(name) or _JOBS.get(name.split("-")[0]) or "Other"
+
+
 def _other_states(states: dict) -> str:
     """Rare states such as completing, for example " (1 completing)"."""
     other = ", ".join(f"{n} {s}" for s, n in states.items() if s not in ("running", "pending"))
@@ -847,13 +704,13 @@ def _queue_section(live: dict) -> str:
     if not live:
         return ""
     rows = "".join(
-        f'<tr><td>{_esc(_JOBS.get(name, "Other"))}{_esc(_other_states(states))}</td><td><code>{_esc(name)}</code></td>'
+        f'<tr><td>{_esc(_job_step(name))}{_esc(_other_states(states))} <code>{_esc(name)}</code></td>'
         f'<td>{states.get("running", 0)}</td><td>{states.get("pending", 0)}</td></tr>'
         for name, states in live["queue"].items()
-    ) or '<tr><td colspan="4">No jobs in the queue.</td></tr>'
+    ) or '<tr><td colspan="3">No jobs listed. The queue is empty or could not be read.</td></tr>'
     return (
         '<section id="queue"><h2>Job queue</h2><div class="table-wrap"><table class="queue"><thead><tr>'
-        '<th scope="col">Step</th><th scope="col">Slurm name</th><th scope="col">Running</th>'
+        '<th scope="col">Step and Slurm name</th><th scope="col">Running</th>'
         f'<th scope="col">Pending</th></tr></thead><tbody>{rows}</tbody></table></div></section>'
     )
 
@@ -864,13 +721,13 @@ def _log_line(line: str) -> str:
 
 def _log_section(live: dict) -> str:
     logs = live.get("logs") or {}
-    if not logs:
+    if not live:
         return ""
     blocks = "".join(
         f"<details{' open' if i == 0 else ''}><summary>{_esc(label)}</summary>"
         f'<pre class="log">{chr(10).join(_log_line(line) for line in lines)}</pre></details>'
         for i, (label, lines) in enumerate(logs.items())
-    )
+    ) or "<p>No progress lines found in the log files.</p>"
     return (
         '<section id="logs"><h2>Running logs</h2>'
         '<p class="muted">Latest progress lines, newest at the bottom. Times are UTC. '
@@ -885,7 +742,7 @@ def _running_items(tasks: list[dict], today: str, live: dict) -> str:
             str(task[key]).strip() for key in ("description", "notes") if task.get(key)
         )
         more = (
-            f'<details class="muted"><summary>Technical details</summary>{_esc(detail)}</details>'
+            f'<details class="muted"><summary>Task notes</summary>{_esc(detail)}</details>'
             if detail
             else ""
         )
@@ -900,14 +757,13 @@ def _running_items(tasks: list[dict], today: str, live: dict) -> str:
         tag = f'<span class="tag {"bad" if stopped else "run"}">{"Stopped" if stopped else "Running"}</span>'
         if record:
             status = (
-                f'<div><strong>Model day {_esc(_day(record["day"]))}</strong>, {_esc(record["state"])}</div>'
+                f'<div>Model day {_esc(_day(record["day"]))}, {_esc(record["state"])}</div>'
                 f'<div class="muted">Last updated {_stamp(live["checked_at"])}</div>'
             )
         else:
             status = f'<div class="muted">Last updated {_esc(_day(updated))}{stale}</div>'
         items.append(
-            f'<li id="{_esc(task["id"])}">{tag}<div>'
-            f'{_esc(task["title"])}{status}{more}</div></li>'
+            f'<li id="{_esc(task["id"])}"><strong>{_esc(task["title"])}</strong> {tag}{status}{more}</li>'
         )
     return "".join(items) or '<li class="muted">Nothing is recorded as running.</li>'
 
@@ -928,12 +784,12 @@ def _open_items(tasks: list[dict], issues: list[dict]) -> str:
     ] + [(i.get("severity"), "Issue", i, i.get("status")) for i in issues]
     entries.sort(key=lambda entry: _RANK.get(entry[0], 9))
     return "".join(
-        f'<li id="{_esc(item["id"])}">'
-        f'<span class="tag {"bad" if rank == "CRITICAL" else "part" if rank == "HIGH" else ""}">'
-        f"{_esc(_words(rank))}</span><div>{_esc(item['title'])} "
-        f'<span class="muted">{kind}, {_esc(_words(status).lower())}</span>{_context(item)}</div></li>'
+        f'<li id="{_esc(item["id"])}"><strong>{_esc(item["title"])}</strong> '
+        f'{f"<span class='tag bad'>{_words(rank)}</span>" if rank in ("CRITICAL", "HIGH") else ""}'
+        f'<div class="muted">{_esc(_words(rank))} {kind.lower()}, {_esc(_words(status).lower())}</div>'
+        f"{_context(item)}</li>"
         for rank, kind, item, status in entries
-    ) or '<li class="muted">Nothing open.</li>'
+    ) or "<li>No open issues.</li>"
 
 
 def _troubleshooting() -> str:
@@ -941,9 +797,9 @@ def _troubleshooting() -> str:
     entries = (load_yaml(path) or {}).get("entries", []) if path.is_file() else []
     entries = sorted(entries, key=lambda e: str(e["date"]), reverse=True)
     items = "".join(
-        f'<li><span class="tag {"bad" if e["status"] == "Open" else "part" if e["status"] == "Workaround" else "done"}">'
-        f'{_esc(e["status"])}</span><div>{_esc(e["problem"])} <span class="muted">{_esc(e["area"])}, '
-        f'{_esc(_day(e["date"]))}</span><div class="muted">{_esc(e["fix"])}</div></div></li>'
+        f'<li><strong>{_esc(e["problem"])}</strong> <span class="tag {"bad" if e["status"] == "Open" else "part" if e["status"] == "Workaround" else "done"}">'
+        f'{_esc(e["status"])}</span><div class="muted">{_esc(e["area"])}, {_esc(_day(e["date"]))}. '
+        f'{_esc(e["fix"])}</div></li>'
         for e in entries
     )
     still_open = sum(1 for e in entries if e["status"] == "Open")
@@ -962,11 +818,11 @@ def _report_links(reports: list[dict], newest: int = 5) -> str:
     ]
     older = (
         f"<details><summary>{len(items) - newest} older reports</summary>"
-        f'<ul class="items plain">{"".join(items[newest:])}</ul></details>'
+        f'<ul class="items reports">{"".join(items[newest:])}</ul></details>'
         if len(items) > newest
         else ""
     )
-    return f'<ul class="items plain">{"".join(items[:newest])}</ul>{older}'
+    return f'<ul class="items reports">{"".join(items[:newest])}</ul>{older}'
 
 
 def render(store: TrackingStore, progress: dict, catalog: dict | None = None) -> dict[str, str]:
@@ -991,56 +847,44 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
     period = f"{min(hindcast)}\u2013{max(hindcast)}" if hindcast else ""
     scope = "" if progress.get("scope_confirmed") else " The hindcast period is provisional and not yet confirmed."
 
-    overview = f"""<header>
-<h1>Hindcast progress {period}</h1>
-<div class="muted">Updated {updated}.{scope}</div>
-</header>
-<main>
-<section id="summary">{_summary(present, expected, _schedule(metadata, expected - present))}</section>
-<section id="now"><h2>Running now</h2>{_now(running, years, live)}</section>
-<section id="progress"><h2>Progress by year</h2>{_plain_years(years, live, metadata.get("historical_delivery"))}</section>
-<section id="attention"><h2>Open issues</h2><ul class="items">{open_items}</ul></section>
-</main>
-<footer class="muted">
-<p>The hindcast simulates past atmosphere, wave and ocean conditions one day at a time.
-"Simulated" means the output files exist. It does not mean they are verified or accepted.</p>
-<p>Logs, input data and reports are on the <a href="technical.html">Technical page</a>.</p>
-</footer>"""
+    overview = f"""{_forecast(present, expected, _schedule(metadata, expected - present))}
+<p class="muted">Updated {updated}.{scope}</p>
+<section id="map" aria-label="Days simulated per year">{_day_map(years, running, live, metadata.get("historical_delivery"))}</section>"""
+    overview_foot = """<p>The hindcast simulates past atmosphere, wave and ocean conditions one day at a time.
+Simulated means the output files exist. It does not mean they are verified or accepted.</p>
+<p>Select a year to see its missing dates. Issues, logs, input data and reports are on the <a href="technical.html">Technical page</a>.</p>"""
 
     sections = (
-        ("running", "Running"), ("inputs", "Inputs"), ("queue", "Queue"), ("logs", "Logs"),
+        ("running", "Running"), ("queue", "Queue"), ("logs", "Logs"), ("inputs", "Inputs"),
         ("years", "Output"), ("open", "Issues"), ("troubleshooting", "Troubleshooting"), ("reports", "Reports"),
     )
-    technical = f"""<header>
-<h1>Technical details</h1>
-<div class="muted">Updated {updated}. Collected about every 15 minutes; task status, issues and reports are updated by hand.</div>
-</header>
+    technical = f"""<h1>Pipeline status</h1>
+{_pipeline_line(running, live)}
+<p class="muted">Updated {updated}. Counts, queue and logs are collected about every 15 minutes. The team updates task status, issues and reports by hand.</p>
 <nav class="jump" aria-label="Sections">{{jump}}</nav>
-<main>
 <section id="running"><h2>Running now</h2><ul class="items">{_running_items(running, str(progress["generated_at"]), live)}</ul></section>
-{_live_section(live)}
 {_queue_section(live)}
 {_log_section(live)}
+{_live_section(live)}
 <section id="years"><h2>Output by year</h2>
-<p class="muted">Days that have all four products (ocean2d, ocean3d, wrf2d, wrf3d). Select a year for details.
-<span class="key" style="background:var(--all)"></span>all
-<span class="key" style="background:var(--some)"></span>some
-<span class="key" style="background:var(--none)"></span>none</p>
+<p class="muted">Days that have all four products (ocean2d, ocean3d, wrf2d, wrf3d). Select a year for counts per product and missing dates.</p>
+<ul class="legend muted"><li><span class="key" style="background:var(--sea)"></span>all four</li>
+<li><span class="key" style="background:var(--sand)"></span>some</li>
+<li><span class="key" style="background:var(--empty)"></span>none</li></ul>
 <div class="row head">{_months()}</div>
 {rows}</section>
 <section id="open"><h2>To do and issues</h2><ul class="items">{open_items}</ul></section>
 {_troubleshooting()}
-<section id="reports"><h2>Reports</h2>{_report_links(_report_records())}</section>
-</main>
-<footer class="muted">
-<p>Day counts come from directory listings dated {_esc(", ".join(_day(s) for s in sorted(scans)) or "unknown")}.
-"Files present" does not mean verified or accepted.</p>
-</footer>"""
+<section id="reports"><h2>Reports</h2>{_report_links(_report_records())}</section>"""
+    technical_foot = f"""<p>Day counts come from directory listings dated {_esc(", ".join(_day(s) for s in sorted(scans)) or "unknown")}.
+Files present does not mean verified or accepted.</p>"""
     jump = "".join(f'<a href="#{i}">{label}</a>' for i, label in sections if f'<section id="{i}"' in technical)
     technical = technical.replace("{jump}", jump, 1)
     return {
-        "index.html": _page("INACAWO Hindcast Progress", overview, "index.html", reload=True),
-        "technical.html": _page("INACAWO Hindcast Technical", technical, "technical.html", reload=True),
+        "index.html": _page("INACAWO hindcast progress", overview, "index.html", foot=overview_foot, reload=True),
+        "technical.html": _page(
+            "INACAWO hindcast pipeline status", technical, "technical.html", foot=technical_foot, reload=True
+        ),
     }
 
 

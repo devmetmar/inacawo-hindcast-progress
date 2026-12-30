@@ -1,0 +1,20 @@
+# Agent guide
+
+Public repository: a static dashboard for the INACAWO hindcast, published on GitHub Pages.
+
+## Dashboard work (UI, copy, layout)
+
+1. Read [DESIGN.md](DESIGN.md) for direction: identity, palette, type, layout.
+2. Load the `antislop` skill and use it as the filter, in During mode. Add `antislop-ui`, `antislop-human`, `antislop-layoutmobile` or `antislop-copywriting` for the part you touch. Source: https://github.com/miqdadbadjuber/anti-slop (4.1.10). Without the skills installed, read `antislop.md` there.
+3. Run its Delivery Gate before handing over.
+
+Pages are built by `dashboard/generate.py`. Edit that file, never the output in `dashboard/public/`.
+The publisher (`scripts/live/publish.sh`, cron) rebuilds and pushes the output, so do not commit it by hand.
+
+## Rules for every change
+
+- Never launch, cancel or alter HPC jobs from this repository.
+- Never commit credentials, NetCDF output, full logs, or absolute home or scratch paths.
+- "Files present" or "Simulated" never means verified or accepted.
+- Run `python scripts/validate_data.py` and `pytest -q` before committing.
+- Run `git pull --rebase` first: the publisher pushes about every 15 minutes.

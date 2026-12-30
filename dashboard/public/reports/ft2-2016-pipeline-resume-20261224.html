@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="../"><title>FT2 2016 pipeline resume</title>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
+:root{color-scheme:dark;--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
+  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
+  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
+  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#142033;--muted:#5c6775;--line:#d9e0e8;
   --soft:#f4f7fb;--link:#0b6e99;--all:#1f8a62;--some:#c98500;--none:#e3e8ee;
   --done-bg:#dff3e8;--done:#0f6b4c;--run-bg:#dff0f8;--run:#0b6488;--part-bg:#fff0c2;--part:#754c00;
   --bad-bg:#fde4e8;--bad:#8a1c2e;--tag-bg:#eef2f6}
-@media(prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e6ebf2;--muted:#9aa6b5;--line:#2b333f;
-  --soft:#1a2029;--link:#6cc4ea;--all:#2fae7d;--some:#d99a1c;--none:#2a323d;
-  --done-bg:#143a2b;--done:#7fdcb2;--run-bg:#12344a;--run:#8fd2f2;--part-bg:#40300a;--part:#f4cd6a;
-  --bad-bg:#48202a;--bad:#ffaab6;--tag-bg:#252d38}}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:56rem;padding:1.25rem 1rem 3rem;background:var(--bg);color:var(--ink);
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+body{margin:0 auto;max-width:60rem;padding:0 1rem 3rem;background:var(--bg);color:var(--ink);
   font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h1{font-size:1.45rem;margin:0;line-height:1.25}
 h2{font-size:1.05rem;margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
@@ -22,21 +22,40 @@ a{color:var(--link)}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .muted{color:var(--muted);font-size:.86rem}
 .warn{color:var(--part);font-weight:600}
-.cards{display:grid;gap:.6rem;grid-template-columns:repeat(4,1fr);margin-top:1rem}
-.card{display:block;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .85rem;
-  color:inherit;text-decoration:none}
-a.card:hover{background:var(--soft)}
-.card.half{grid-column:span 2}
+.top{display:flex;align-items:center;gap:.4rem 1.2rem;flex-wrap:wrap;padding:.7rem 0;margin-bottom:1.2rem;
+  border-bottom:1px solid var(--line)}
+.brand{font-weight:700;margin-right:auto}
+.menu{display:flex;gap:.3rem}
+.menu a{padding:.35rem .8rem;border-radius:.4rem;color:var(--muted);text-decoration:none;font-weight:600}
+.menu a:hover{background:var(--soft);color:var(--ink)}
+.menu a[aria-current]{background:var(--run-bg);color:var(--run)}
+#theme{font:inherit;font-size:.86rem;color:var(--ink);background:none;border:1px solid var(--line);
+  border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}
+#theme:hover{background:var(--soft)}
+.jump{position:sticky;top:0;z-index:1;display:flex;gap:1.1rem;overflow-x:auto;background:var(--bg);
+  padding:.6rem 0;margin-top:.8rem;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.9rem}
+section{scroll-margin-top:2.6rem}
+section>h2{scroll-margin-top:2.6rem}
+.lead{font-size:1.1rem;margin:.9rem 0 .3rem;text-wrap:pretty}
+.big{font-size:2.6rem;font-weight:700;line-height:1.15;margin-top:1.2rem}
+.big small{font-size:1rem;font-weight:400;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.8rem 1.5rem;margin:1.2rem 0 0}
+.facts dt{color:var(--muted);font-size:.86rem}
+.facts dd{font-size:1.15rem;font-weight:600}
 .stat{display:block;font-size:1.6rem;font-weight:700;line-height:1.3}
 .stat small{font-size:.9rem;font-weight:400;color:var(--muted)}
-.card .muted{display:block}
+.yr{display:grid;grid-template-columns:6rem 9rem 1fr 11rem;gap:.8rem;align-items:center;
+  padding:.5rem 0;border-bottom:1px solid var(--line)}
+.yr .meter{margin:0}
+.yr strong,.yr>.muted,.queue code{white-space:nowrap}
+.yr>:last-child{text-align:right}
 .meter{display:block;height:.5rem;border-radius:.25rem;background:var(--none);overflow:hidden;margin:.3rem 0}
 .meter i{display:block;height:100%;background:var(--all)}
 .meter.run i{background:var(--run)}
-.schedule{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--line);border-radius:.5rem;
-  padding:.7rem .85rem;margin-top:.6rem}
+.meter.big-bar{height:.9rem;border-radius:.45rem;margin:.6rem 0}
 table.inputs td,table.inputs th{text-align:right;white-space:nowrap}
-table.inputs tbody th{text-align:left}
+table.inputs th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+.log b{color:var(--bad)}
 td.full{background:var(--done-bg);color:var(--done)}
 td.some{background:var(--part-bg);color:var(--part)}
 td.none{color:var(--muted)}
@@ -82,9 +101,12 @@ img{max-width:100%;height:auto;background:#fff}
 dl{display:grid;grid-template-columns:7rem 1fr;gap:.2rem .6rem}
 dd{margin:0}
 @media(max-width:40rem){
-  .cards{grid-template-columns:1fr 1fr}
-  .schedule{flex-direction:column;gap:.4rem}
-  .card.half.count{grid-column:span 1}
+  .facts{grid-template-columns:1fr 1fr;justify-content:stretch}
+  .brand{flex-basis:100%}
+  #theme{margin-left:auto}
+  .big small{display:block}
+  .yr{grid-template-columns:5.6rem 1fr auto;row-gap:.35rem}
+  .yr>.meter{grid-column:1/-1;grid-row:2}
   .row{grid-template-columns:.8rem 6rem 1fr auto;row-gap:.3rem}
   .row>.strip,.row>.months{grid-column:2/-1}
   .detail{padding-left:0}
@@ -93,13 +115,75 @@ dd{margin:0}
   .product>span:empty:not([class]){display:none}
   ul.items li{grid-template-columns:1fr;gap:.2rem}}
 </style>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body>
-<p><a href="index.html">Back to progress</a></p><h1>FT2 2016 pipeline resume</h1><dl><dt>Date</dt><dd>2026-12-24</dd><dt>Claim level</dt><dd>reported (directory inventory, tmux processes, Slurm WPS array). Not VERIFIED, not ACCEPTED.</dd></dl><h4>Forcing</h4>
+<div class="top"><span class="brand">INACAWO Hindcast</span><nav class="menu" aria-label="Pages"><a href="index.html">Progress</a><a href="technical.html" aria-current=page>Technical</a></nav><button id="theme" type="button" hidden>Light theme</button></div>
+<p><a href="technical.html#reports">All reports</a></p><h1>FT2 2016 pipeline resume</h1><dl><dt>Date</dt><dd>2026-12-24</dd><dt>Claim level</dt><dd>reported (directory inventory, tmux processes, Slurm WPS array). Not VERIFIED, not ACCEPTED.</dd></dl><h4>Forcing</h4>
 <p>ERA5 pressure-level gap <code>20160811</code> filled: both GRIB parts present (<code>ERA5_2016_DOWNLOAD_OK</code>). Surface, waves, and GLORYS remain complete for 20160101–20170101.</p>
 <h4>Staging / submit</h4>
 <ul><li>Year-aware scratch gate at start: avail 248 TiB, remaining_days 366, need 187 TiB (410 GiB/day + 40 residual). Passed. 2015 output kept.</li><li>Warm-start triad <code>f20151231</code> rechecked: wrfrst 5952, swan 672, ROMS rst 14.6 GiB.</li><li><code>STAGE_TRIAD_OK</code> and <code>STAGE_DOWNLOADS_OK</code> at 2026-12-24T04:17Z.</li><li>WPS ungrib array submitted (job 657892, DEV1, 20160102–20170101). SWAN/ROMS and <code>2016_FORCING_OK</code> not yet reached.</li><li>Submit waiter running in tmux <code>y2016-submit</code>; six hindcast batches not sbatched until <code>2016_FORCING_OK</code>.</li><li>Period 2016 stays READY until those six jobs exist. Task RUNNING.</li></ul>
 <h4>Not done</h4>
 <ul><li>No 2016 <code>fYYYYMMDD</code> hindcast or postprocess products.</li><li>ft2 January 2015 gap unchanged (CLS already holds that month).</li></ul>
+<script>
+(function () {
+  var root = document.documentElement, button = document.getElementById("theme"), loaded = Date.now();
+  function label() { button.textContent = root.dataset.theme === "light" ? "Dark theme" : "Light theme"; }
+  button.hidden = false;
+  label();
+  button.addEventListener("click", function () {
+    var next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    label();
+  });
+
+  function key(d) { return d.id || d.querySelector("summary").textContent; }
+  var all = Array.from(document.querySelectorAll("details"));
+  try {
+    var saved = JSON.parse(sessionStorage.getItem("open"));
+    sessionStorage.removeItem("open");
+    if (saved && saved.page === location.pathname)
+      all.forEach(function (d) { d.open = saved.open.indexOf(key(d)) >= 0; });
+  } catch (e) {}
+
+  function reveal() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    el.scrollIntoView();
+  }
+  if (!saved) reveal();
+  addEventListener("hashchange", reveal);
+
+  function reload() {
+    loaded = Date.now();
+    fetch(location.href, {cache: "no-store"}).then(function (r) {
+      if (!r.ok) return;
+      try {
+        sessionStorage.setItem("open", JSON.stringify({page: location.pathname,
+          open: all.filter(function (d) { return d.open; }).map(key)}));
+      } catch (e) {}
+      location.reload();
+    }).catch(function () {});
+  }
+  function tick() {
+    document.querySelectorAll("time[data-live]").forEach(function (t) {
+      if (!t.dataset.at) t.dataset.at = t.textContent;
+      var m = Math.max(0, Math.round((Date.now() - new Date(t.dateTime)) / 60000));
+      var age = m < 1 ? "just now" : m < 60 ? m + " min ago"
+        : m < 2880 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago";
+      var stale = m > 90;
+      t.textContent = age + " (" + t.dataset.at + ")" + (stale ? " - auto-update may have stopped" : "");
+      t.classList.toggle("warn", stale);
+    });
+    // Not while the tab is hidden or text is selected for copying.
+    if (document.body.dataset.reload && !document.hidden && getSelection().isCollapsed
+        && Date.now() - loaded > 300000) reload();
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+</script>
 </body>
 </html>

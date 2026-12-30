@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T19:35:05+00:00",
+ "checked_at": "2026-12-30T19:50:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -116,12 +116,6 @@
   "HDCST-FT": {
    "running": 1
   },
-  "post2d_days": {
-   "running": 1
-  },
-  "post3d_days": {
-   "running": 1
-  },
   "postR2d_days": {
    "running": 1
   },
@@ -175,8 +169,8 @@
    "12-30 19:07 kick real 20161220 partition=HDCAST",
    "12-30 19:07 kick real 20161221 partition=HDCAST",
    "12-30 19:12 first WPS gap 20161220; fill full year (no HDCST wait)",
-   "12-30 19:35 first WPS gap 20161222; fill full year (no HDCST wait)",
-   "12-30 19:35 year fill 20160101..20170101 (no HDCST wait)"
+   "12-30 19:49 first WPS gap 20161222; fill full year (no HDCST wait)",
+   "12-30 19:49 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "12-29 08:25 2017 stage finished",
@@ -192,8 +186,8 @@
    "12-30 05:07 2018 swan finished rc=0",
    "12-30 09:41 2018 roms finished rc=0",
    "12-30 09:41 2018 stage finished",
-   "12-30 19:31 download rc=1",
-   "12-30 19:32 download 20190101-20191231 pad 20200101"
+   "12-30 19:48 download rc=1",
+   "12-30 19:49 download 20190101-20191231 pad 20200101"
   ]
  }
 }

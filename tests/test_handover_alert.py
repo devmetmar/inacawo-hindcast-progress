@@ -1,4 +1,13 @@
-from dashboard.generate import _handover_alert
+import importlib.util
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+spec = importlib.util.spec_from_file_location("dash_generate_alert", ROOT / "dashboard" / "generate.py")
+generate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(generate)
+_handover_alert = generate._handover_alert
 
 
 def _live(left: int, queue: dict) -> dict:

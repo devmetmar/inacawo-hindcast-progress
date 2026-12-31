@@ -20,7 +20,7 @@ Two pages, regenerated with `python dashboard/generate.py`:
 
 Open pages check for newer data every minute and reload by themselves.
 
-Design direction is in [DESIGN.md](DESIGN.md); styles are in `dashboard/style.css` and the page script in `dashboard/page.js`. Fonts (Neuton, IBM Plex Mono, both SIL OFL) are served from `dashboard/public/assets/`. The theme is dark by default; the button at the top right switches to light and the browser remembers it.
+Design direction is in [DESIGN.md](DESIGN.md); styles are in `dashboard/style.css` and the page script in `dashboard/page.js`. Fonts (Neuton, IBM Plex Mono, both SIL OFL) are served from `dashboard/public/assets/`. The theme is light by default; the button at the top right switches to dark and the browser remembers it.
 
 "Files present" comes from directory listings. It does not mean verified or accepted.
 

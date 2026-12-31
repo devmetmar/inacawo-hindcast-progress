@@ -46,8 +46,8 @@ def _day(value: object) -> str:
 
 # Runs before the first paint, so a saved light theme does not flash dark.
 _THEME_SCRIPT = (
-    '<script>try{if(localStorage.getItem("theme")==="light")'
-    'document.documentElement.dataset.theme="light"}catch(e){}</script>'
+    '<script>try{if(localStorage.getItem("theme")==="dark")'
+    'document.documentElement.dataset.theme="dark"}catch(e){}</script>'
 )
 
 
@@ -93,7 +93,7 @@ def _page(title: str, body: str, current: str, foot: str = "", base: str = "", r
         if since else ""
     )
     return (
-        '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n<meta charset="utf-8">\n'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">\n{base_tag}'
         f"<title>{_esc(title)}</title>\n<style>{_CSS}</style>\n{_THEME_SCRIPT}\n</head>\n"
         f'<body{" data-reload=1" if reload else ""}>\n{skip}<header class="top"><a class="brand" href="index.html">{_LOGO}INACAWO Hindcast</a>'

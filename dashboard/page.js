@@ -1,5 +1,5 @@
 // Theme button, age of the data, and a reload on new data that keeps open sections open.
-// Inlined by generate.py. Without it the page is dark, shows UTC times and does not reload.
+// Inlined by generate.py. Without it the page is light, shows UTC times and does not reload.
 (function () {
   var root = document.documentElement, button = document.getElementById("theme"), loaded = Date.now();
   function label() {

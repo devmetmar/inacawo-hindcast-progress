@@ -747,6 +747,26 @@ def _status_tiles(live: dict, running: list[dict]) -> str:
     return _tiles(items)
 
 
+# Slurm job name of an orchestrator for 2017 onwards: y2017, y2017_2026 and so on.
+# The input fillers (y2016pre and the like) do not count.
+_SUCCESSOR = re.compile(r"y20(1[7-9]|2\d)(?!.*pre)")
+
+
+def _handover_alert(live: dict) -> str:
+    """A warning from 24 hours before 2016 runs out, while nothing is queued to continue."""
+    model = ((live.get("stages") or {}).get("2016") or {}).get("model")
+    if not model or any(_SUCCESSOR.match(name) for name in live.get("queue") or {}):
+        return ""
+    left, rate = len(model) - model.count("P"), live.get("days_last_24h") or 0
+    if left and (not rate or left / rate > 1):
+        return ""
+    when = f"2016 runs out in about {ceil(left / rate * 24)} hours" if left else "2016 is fully simulated"
+    return (
+        f'<aside class="alert" aria-label="Warning"><strong>{when}, and nothing is queued to continue with 2017.</strong>'
+        ' <span>Without a 2017 orchestrator the model stops. <a href="technical.html#open">See the open issue</a></span></aside>'
+    )
+
+
 def _pipeline_section(live: dict) -> str:
     """Where every year stands in download, prep, model run and post-processing."""
     stages = live.get("stages")
@@ -1109,7 +1129,8 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
     scope = "" if progress.get("scope_confirmed") else " The hindcast period is provisional and not yet confirmed."
 
     plan = _schedule(metadata, expected - present)
-    overview = f"""{_forecast(present, expected, plan)}
+    alert = _handover_alert(live)
+    overview = f"""{alert}{_forecast(present, expected, plan)}
 <p class="muted">Updated {updated}.{scope}</p>
 {_progress_facts(live, plan, running, years, expected - present)}
 <section id="map" aria-label="Days simulated per year">{_day_map(years, running, live, metadata.get("historical_delivery"))}</section>"""
@@ -1123,7 +1144,7 @@ Simulated means the output files exist. It does not mean they are verified or ac
         ("years", "Output"), ("reports", "Reports"),
     )
     pipeline = _pipeline_section(live)
-    technical = f"""<div class="title"><h1>Pipeline status</h1>
+    technical = f"""{alert}<div class="title"><h1>Pipeline status</h1>
 <p class="muted">Updated {updated}. Counts and jobs are collected about every 15 minutes; tasks, issues and reports are kept by hand.</p></div>
 {_status_tiles(live, running)}
 <nav class="jump" aria-label="Sections">{{jump}}</nav>

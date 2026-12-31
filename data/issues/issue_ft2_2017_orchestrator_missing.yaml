@@ -1,0 +1,19 @@
+id: issue_ft2_2017_orchestrator_missing
+title: No orchestrator yet for 2017 to 2026
+description: >
+  The 2016 orchestrator ends at 31 December 2016. Nothing is set up to run 2017 onwards.
+severity: HIGH
+impact: >
+  The model stops when 2016 finishes, around 4 to 5 January 2027.
+owner: member_02
+status: OPEN
+opened_date: '2026-12-31'
+next_step: >
+  Start a new orchestrator for 2017 to 2026 without changing the running 2016 one. It waits for the complete 20161231 restart, runs day by day from 20170101, and checks each day's inputs first. Name its Slurm job y2017 (or y2017_2026) so this page detects it.
+resolution: null
+related_task_ids: []
+related_run_ids: []
+related_period_ids: [period_2017]
+evidence: []
+notes: >
+  The page shows a warning 24 hours before 2016 runs out if no such job is queued.

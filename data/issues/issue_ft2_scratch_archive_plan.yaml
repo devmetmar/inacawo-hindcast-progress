@@ -1,0 +1,19 @@
+id: issue_ft2_scratch_archive_plan
+title: Archive plan for scratch before ten more years of output
+description: >
+  Scratch was 69% used on 31 December and the 95% limit still applies.
+severity: MEDIUM
+impact: >
+  Ten years of output will probably not fit without moving data off scratch.
+owner: member_02
+status: OPEN
+opened_date: '2026-12-31'
+next_step: >
+  Decide what is archived, where to, and when.
+resolution: null
+related_task_ids: []
+related_run_ids: []
+related_period_ids: []
+evidence: []
+notes: >
+  No archive location is decided yet.

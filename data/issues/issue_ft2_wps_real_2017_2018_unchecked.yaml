@@ -1,0 +1,19 @@
+id: issue_ft2_wps_real_2017_2018_unchecked
+title: Recheck WPS real output for 2017 and 2018
+description: >
+  Inputs for 2017 and 2018 count as complete because the files exist. A failed real.exe run can be counted too, as happened for December 2016.
+severity: MEDIUM
+impact: >
+  A bad day would stop the model run when it is reached.
+owner: member_02
+status: OPEN
+opened_date: '2026-12-31'
+next_step: >
+  Check the WPS real logs and files for 2017 and 2018, and rerun the failed days.
+resolution: null
+related_task_ids: []
+related_run_ids: []
+related_period_ids: [period_2017, period_2018]
+evidence: []
+notes: >
+  Raised while preparing the 2017 handover.

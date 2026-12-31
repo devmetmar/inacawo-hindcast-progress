@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T03:50:04+00:00",
+ "checked_at": "2026-12-31T04:05:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -136,7 +136,7 @@
   }
  },
  "scratch_use_percent": 68,
- "days_last_24h": 41,
+ "days_last_24h": 40,
  "logs": {
   "Hindcast 2016": [
    "12-31 03:35 POSTPROCESS kick 20160714..20160714 (--stage all --no-wait)",
@@ -169,25 +169,17 @@
    "12-31 03:08 kick real 20161228 partition=HDCAST",
    "12-31 03:08 kick real 20161229 partition=HDCAST",
    "12-31 03:13 first WPS gap 20161228; fill full year (no HDCST wait)",
-   "12-31 03:50 first WPS gap 20161230; fill full year (no HDCST wait)",
-   "12-31 03:50 year fill 20160101..20170101 (no HDCST wait)"
+   "12-31 04:05 first WPS gap 20161230; fill full year (no HDCST wait)",
+   "12-31 04:05 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
-   "12-29 08:25 2017 stage finished",
-   "12-29 08:25 stage 2017 rc=0",
-   "12-29 08:25 campaign stage 2018 launch",
-   "12-29 08:25 2018 stage start",
-   "12-29 08:25 campaign download 2019",
-   "12-29 08:25 2019 download start",
-   "12-29 08:26 2018 wps start 20180101-20181231 pad 20190101",
-   "12-29 08:26 2018 swan start 20180101-20181231 pad 20190101",
    "12-29 08:26 2018 roms start 20180101-20181231 pad 20190101",
    "12-30 05:07 2018 wps finished rc=0",
    "12-30 05:07 2018 swan finished rc=0",
    "12-30 09:41 2018 roms finished rc=0",
    "12-30 09:41 2018 stage finished",
-   "12-31 03:47 download 20190101-20191231 pad 20200101",
-   "12-31 03:50 download rc=1"
+   "12-31 04:03 download rc=1",
+   "12-31 04:04 download 20190101-20191231 pad 20200101"
   ]
  }
 }

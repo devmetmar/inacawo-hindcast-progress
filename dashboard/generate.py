@@ -762,7 +762,7 @@ def _handover_alert(live: dict) -> str:
         return ""
     when = f"2016 runs out in about {ceil(left / rate * 24)} hours" if left else "2016 is fully simulated"
     return (
-        f'<aside class="alert" aria-label="Warning"><strong>{when}, and nothing is queued to continue with 2017.</strong>'
+        f'<aside class="handover" aria-label="Warning"><strong>{when}, and nothing is queued to continue with 2017.</strong>'
         ' <span>Without a 2017 orchestrator the model stops. <a href="technical.html#open">See the open issue</a></span></aside>'
     )
 

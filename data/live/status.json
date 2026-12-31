@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T07:03:30+00:00",
+ "checked_at": "2026-12-31T07:06:07+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -43,10 +43,10 @@
   },
   "2020": {
    "days": 366,
-   "ERA5 surface": 28,
+   "ERA5 surface": 30,
    "ERA5 pressure": 19,
-   "ERA5 waves": 52,
-   "GLORYS": 267,
+   "ERA5 waves": 55,
+   "GLORYS": 277,
    "WPS real": 0,
    "SWAN boundary": 1,
    "ROMS forcing": 0
@@ -138,7 +138,7 @@
    "post": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
   },
   "2020": {
-   "download": "PPPPPPPPPPPPPPPPPPPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+   "download": "PPPPPPPPPPPPPPPPPPPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "prep": "ANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "model": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "post": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
@@ -187,14 +187,20 @@
   "forcing_parallel": {
    "running": 1
   },
-  "postR2d_days": {
+  "post2d_days": {
    "running": 1
+  },
+  "post3d_days": {
+   "running": 1
+  },
+  "postR2d_days": {
+   "running": 2
   },
   "postR3d_days": {
-   "running": 1
+   "running": 2
   },
   "run_metgrid": {
-   "pending": 201,
+   "pending": 197,
    "running": 4
   },
   "y2016": {
@@ -207,77 +213,107 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 1801,
+   "elapsed": 65,
    "limit": 7200,
    "nodes": 88,
-   "day": "2016-07-20",
-   "done": 24,
+   "day": "2016-07-21",
+   "done": 0,
    "total": 24
   },
   {
    "name": "forcing_parallel",
-   "elapsed": 6613,
+   "elapsed": 6768,
    "limit": 43200,
    "nodes": 1,
-   "day": "2019-12-13",
-   "done": 347,
+   "day": "2019-12-20",
+   "done": 354,
    "total": 365
   },
   {
+   "name": "post2d_days",
+   "elapsed": 97,
+   "limit": 7200,
+   "nodes": 1,
+   "day": "2016-07-20",
+   "done": 1,
+   "total": 8
+  },
+  {
+   "name": "post3d_days",
+   "elapsed": 97,
+   "limit": 7200,
+   "nodes": 1,
+   "day": "2016-07-20",
+   "done": 0,
+   "total": 8
+  },
+  {
    "name": "postR2d_days",
-   "elapsed": 1825,
+   "elapsed": 98,
+   "limit": 10800,
+   "nodes": 1
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 1980,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-07-19",
-   "done": 18,
+   "done": 19,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 1824,
+   "elapsed": 97,
+   "limit": 10800,
+   "nodes": 1
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 1979,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-07-19",
-   "done": 6,
+   "done": 7,
    "total": 8
   },
   {
    "name": "run_metgrid",
-   "elapsed": 100,
+   "elapsed": 89,
    "limit": 14400,
    "nodes": 1,
-   "day": "2019-06-11"
+   "day": "2019-06-15"
   },
   {
    "name": "run_metgrid",
-   "elapsed": 91,
+   "elapsed": 83,
    "limit": 14400,
    "nodes": 1,
-   "day": "2019-06-12"
+   "day": "2019-06-16"
   },
   {
    "name": "run_metgrid",
-   "elapsed": 74,
+   "elapsed": 71,
    "limit": 14400,
    "nodes": 1,
-   "day": "2019-06-13"
+   "day": "2019-06-17"
   },
   {
    "name": "run_metgrid",
-   "elapsed": 46,
+   "elapsed": 47,
    "limit": 14400,
    "nodes": 1,
-   "day": "2019-06-14"
+   "day": "2019-06-18"
   },
   {
    "name": "y2016",
-   "elapsed": 182830,
+   "elapsed": 182985,
    "limit": 1814400,
    "nodes": 1
   },
   {
    "name": "y2016pre-year",
-   "elapsed": 97443,
+   "elapsed": 97598,
    "limit": 1209600,
    "nodes": 1
   }
@@ -285,7 +321,7 @@
  "downloading": 2020,
  "current": {
   "2016": {
-   "day": "2016-07-20",
+   "day": "2016-07-21",
    "state": "model running"
   }
  },
@@ -293,21 +329,21 @@
  "days_last_24h": 40,
  "logs": {
   "Hindcast 2016": [
-   "12-31 06:33 POSTPROCESS kick 20160719..20160719 (--stage all --no-wait)",
-   "12-31 06:33 y2016_q3_20160719 day 20160719 submit+post-kick finished",
-   "12-31 06:33 post arrays live; skip kick 20160718",
-   "12-31 06:33 post arrays live; skip kick 20160719",
-   "12-31 06:33 day 20160720 try 1",
-   "12-31 06:33 q3 hindcast 20160720 prior=20160719",
-   "12-31 06:33 y2016_q3_20160720 CLS-aligned orchestrator start",
-   "12-31 06:33 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
-   "12-31 06:33 STAGE triad: verify prior f20160719",
-   "12-31 06:33 STAGE busy-check: no active HDCAST on 20160720..20160720",
-   "12-31 06:33 STAGE setup: run_hindcast 20160720..20160720 --stage setup",
-   "12-31 06:33 STAGE binary+nodelist: safe coawstM + nodelist for 20160720..20160720",
-   "12-31 06:33 STAGE backup-outputs: archive pre-existing raw & post for 20160720..20160720",
-   "12-31 06:33 STAGE submit+post pipeline: 20160720..20160720",
-   "12-31 06:33 HINDCAST day 20160720"
+   "12-31 07:04 POSTPROCESS kick 20160720..20160720 (--stage all --no-wait)",
+   "12-31 07:04 y2016_q3_20160720 day 20160720 submit+post-kick finished",
+   "12-31 07:04 post arrays live; skip kick 20160719",
+   "12-31 07:04 post arrays live; skip kick 20160720",
+   "12-31 07:04 day 20160721 try 1",
+   "12-31 07:04 q3 hindcast 20160721 prior=20160720",
+   "12-31 07:04 y2016_q3_20160721 CLS-aligned orchestrator start",
+   "12-31 07:04 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
+   "12-31 07:04 STAGE triad: verify prior f20160720",
+   "12-31 07:04 STAGE busy-check: no active HDCAST on 20160721..20160721",
+   "12-31 07:04 STAGE setup: run_hindcast 20160721..20160721 --stage setup",
+   "12-31 07:05 STAGE binary+nodelist: safe coawstM + nodelist for 20160721..20160721",
+   "12-31 07:05 STAGE backup-outputs: archive pre-existing raw & post for 20160721..20160721",
+   "12-31 07:05 STAGE submit+post pipeline: 20160721..20160721",
+   "12-31 07:05 HINDCAST day 20160721"
   ],
   "Forcing 2016": [
    "12-31 06:08 kick roms-gcawo 20160924 partition=HDCAST",
@@ -323,8 +359,8 @@
    "12-31 06:37 gcawo 20160926 already writing; skip kick",
    "12-31 06:37 gcawo 20160927 already writing; skip kick",
    "12-31 06:37 gcawo 20160928 already writing; skip kick",
-   "12-31 07:03 first WPS gap 20170101; fill full year (no HDCST wait)",
-   "12-31 07:03 year fill 20160101..20170101 (no HDCST wait)"
+   "12-31 07:05 first WPS gap 20170101; fill full year (no HDCST wait)",
+   "12-31 07:05 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "12-30 09:41 2018 stage finished",

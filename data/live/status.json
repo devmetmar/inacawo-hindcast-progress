@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T05:05:04+00:00",
+ "checked_at": "2026-12-31T05:20:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -7,7 +7,7 @@
    "ERA5 pressure": 366,
    "ERA5 waves": 366,
    "GLORYS": 366,
-   "WPS real": 364,
+   "WPS real": 366,
    "SWAN boundary": 366,
    "ROMS forcing": 265
   },
@@ -34,11 +34,11 @@
   "2019": {
    "days": 365,
    "ERA5 surface": 365,
-   "ERA5 pressure": 364,
+   "ERA5 pressure": 365,
    "ERA5 waves": 365,
    "GLORYS": 365,
    "WPS real": 1,
-   "SWAN boundary": 1,
+   "SWAN boundary": 365,
    "ROMS forcing": 1
   },
   "2020": {
@@ -48,7 +48,7 @@
    "ERA5 waves": 1,
    "GLORYS": 1,
    "WPS real": 0,
-   "SWAN boundary": 0,
+   "SWAN boundary": 1,
    "ROMS forcing": 0
   },
   "2021": {
@@ -116,10 +116,7 @@
   "HDCST-FT": {
    "running": 1
   },
-  "post2d_days": {
-   "running": 1
-  },
-  "post3d_days": {
+  "forcing_parallel": {
    "running": 1
   },
   "postR2d_days": {
@@ -127,6 +124,10 @@
   },
   "postR3d_days": {
    "running": 1
+  },
+  "run_metgrid": {
+   "pending": 357,
+   "running": 4
   },
   "y2016": {
    "running": 1
@@ -142,7 +143,7 @@
   }
  },
  "scratch_use_percent": 68,
- "days_last_24h": 41,
+ "days_last_24h": 40,
  "logs": {
   "Hindcast 2016": [
    "12-31 04:54 POSTPROCESS kick 20160716..20160716 (--stage all --no-wait)",
@@ -162,10 +163,6 @@
    "12-31 04:54 HINDCAST day 20160717"
   ],
   "Forcing 2016": [
-   "12-31 04:06 kick roms-gcawo 20160916 partition=HDCAST",
-   "12-31 04:06 kick roms-gcawo 20160917 partition=HDCAST",
-   "12-31 04:06 kick roms-gcawo 20160918 partition=HDCAST",
-   "12-31 04:07 kick roms-gcawo 20160919 partition=HDCAST",
    "12-31 04:07 kick roms-gcawo 20160920 partition=HDCAST",
    "12-31 04:34 gcawo 20161231 already writing; skip kick",
    "12-31 04:35 gcawo 20160914 already writing; skip kick",
@@ -175,16 +172,29 @@
    "12-31 04:35 gcawo 20160918 already writing; skip kick",
    "12-31 04:36 gcawo 20160919 already writing; skip kick",
    "12-31 04:36 gcawo 20160920 already writing; skip kick",
-   "12-31 05:04 first WPS gap 20161230; fill full year (no HDCST wait)",
-   "12-31 05:04 year fill 20160101..20170101 (no HDCST wait)"
+   "12-31 05:08 kick real 20161230 partition=HDCAST",
+   "12-31 05:08 kick real 20161231 partition=HDCAST",
+   "12-31 05:13 first WPS gap 20161230; fill full year (no HDCST wait)",
+   "12-31 05:14 first WPS gap 20161231; fill full year (no HDCST wait)",
+   "12-31 05:19 first WPS gap 20170101; fill full year (no HDCST wait)",
+   "12-31 05:19 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
-   "12-30 05:07 2018 wps finished rc=0",
-   "12-30 05:07 2018 swan finished rc=0",
-   "12-30 09:41 2018 roms finished rc=0",
    "12-30 09:41 2018 stage finished",
    "12-31 05:03 download rc=1",
-   "12-31 05:05 download 20190101-20191231 pad 20200101"
+   "12-31 05:05 download 20190101-20191231 pad 20200101",
+   "12-31 05:12 download rc=0",
+   "12-31 05:12 2019 download finished",
+   "12-31 05:12 wait stage 2018 pid=3065213",
+   "12-31 05:13 stage 2018 rc=0",
+   "12-31 05:13 campaign stage 2019 launch",
+   "12-31 05:13 2019 stage start",
+   "12-31 05:13 campaign download 2020",
+   "12-31 05:13 2020 download start",
+   "12-31 05:13 download 20200101-20201231 pad 20210101",
+   "12-31 05:13 2019 wps start 20190101-20191231 pad 20200101",
+   "12-31 05:13 2019 swan start 20190101-20191231 pad 20200101",
+   "12-31 05:13 2019 roms start 20190101-20191231 pad 20200101"
   ]
  }
 }

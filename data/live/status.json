@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T23:50:05+00:00",
+ "checked_at": "2026-12-31T00:05:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -116,17 +116,11 @@
   "HDCST-FT": {
    "running": 1
   },
-  "post2d_days": {
-   "running": 1
-  },
-  "post3d_days": {
-   "running": 1
-  },
   "postR2d_days": {
-   "running": 2
+   "running": 1
   },
   "postR3d_days": {
-   "running": 2
+   "running": 1
   },
   "y2016": {
    "running": 1
@@ -142,7 +136,7 @@
   }
  },
  "scratch_use_percent": 69,
- "days_last_24h": 40,
+ "days_last_24h": 41,
  "logs": {
   "Hindcast 2016": [
    "12-30 23:46 POSTPROCESS kick 20160707..20160707 (--stage all --no-wait)",
@@ -175,8 +169,8 @@
    "12-30 23:08 kick real 20161224 partition=HDCAST",
    "12-30 23:08 kick real 20161225 partition=HDCAST",
    "12-30 23:12 first WPS gap 20161224; fill full year (no HDCST wait)",
-   "12-30 23:50 first WPS gap 20161226; fill full year (no HDCST wait)",
-   "12-30 23:50 year fill 20160101..20170101 (no HDCST wait)"
+   "12-31 00:04 first WPS gap 20161226; fill full year (no HDCST wait)",
+   "12-31 00:04 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "12-29 08:25 2017 stage finished",
@@ -192,8 +186,8 @@
    "12-30 05:07 2018 swan finished rc=0",
    "12-30 09:41 2018 roms finished rc=0",
    "12-30 09:41 2018 stage finished",
-   "12-30 23:46 download rc=1",
-   "12-30 23:48 download 20190101-20191231 pad 20200101"
+   "12-31 00:00 download 20190101-20191231 pad 20200101",
+   "12-31 00:04 download rc=1"
   ]
  }
 }

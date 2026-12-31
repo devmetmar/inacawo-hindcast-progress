@@ -103,6 +103,35 @@ def complete_output() -> tuple[dict, int]:
     return found, recent
 
 
+DOWNLOAD = ("ERA5 surface", "ERA5 pressure", "ERA5 waves", "GLORYS")
+PREP = ("WPS real", "SWAN boundary", "ROMS forcing")
+
+
+def day_state(flags: list) -> str:
+    """P when every check holds, A when only some do, N when none does."""
+    return "P" if all(flags) else "A" if any(flags) else "N"
+
+
+def stages(ready: dict) -> dict:
+    """One letter per day for each pipeline stage, from the input checks and the output files."""
+    output = os.environ.get("CAWO_OUTPUT") or str(Path(POST).parent / "cawo_output")
+    out = {}
+    for year in YEARS:
+        manifest = read(ROOT / "data" / "manifests" / f"day_presence_{year}.json")
+        post = {p: set(manifest.get("streams", {}).get("internal", {}).get(p, [])) for p in PRODUCTS}
+        lanes = {"download": "", "prep": "", "model": "", "post": ""}
+        for day, _ in days_of(year):
+            done = [day in post[p] for p in PRODUCTS]
+            lanes["download"] += day_state([ready[day][n] for n in DOWNLOAD])
+            lanes["prep"] += day_state([ready[day][n] for n in PREP])
+            # Raw model output may be cleared later, so finished post-processing also counts.
+            restart = f"{output}/f{day}/cawo_g2.8.0_rst_{day}_12.nc"
+            lanes["model"] += "P" if all(done) or size(restart) >= 10_000_000_000 else "N"
+            lanes["post"] += day_state(done)
+        out[str(year)] = lanes
+    return out
+
+
 def clean_line(line: str) -> str | None:
     """A progress line made safe to publish, or None to leave it out."""
     match = LOG_LINE.match(line.strip())
@@ -170,6 +199,110 @@ def queue() -> dict:
     return dict(sorted(jobs.items()))
 
 
+# Only the numbers and dates found here are published, never the log text.
+POST_PRODUCT = {"postR2d_days": "ocean2d", "postR3d_days": "ocean3d", "post2d_days": "wrf2d", "post3d_days": "wrf3d"}
+DAY_MARKS = (
+    r"^\++ current_date=(\d{8})$",           # WPS metgrid and real
+    r"^TASK_ID \d+ processing \D*(\d{8})",    # WPS ungrib and SWAN boundary
+    r"result=success.*|day=(\d{4}\.\d\d\.\d\d), result=success",  # ROMS forcing
+)
+
+
+def run(*command: str) -> str:
+    try:
+        return subprocess.run(command, capture_output=True, text=True, check=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def read_end(path: str, limit: int = 2_000_000) -> str:
+    try:
+        with open(path, "rb") as handle:
+            handle.seek(max(0, os.path.getsize(path) - limit))
+            return handle.read().decode("utf-8", "replace")
+    except OSError:
+        return ""
+
+
+def read_start(path: str, limit: int = 1_000_000) -> str:
+    try:
+        with open(path, "rb") as handle:
+            return handle.read(limit).decode("utf-8", "replace")
+    except OSError:
+        return ""
+
+
+def seconds(clock: str) -> int:
+    """Slurm durations: [days-]hours:minutes:seconds, or minutes:seconds."""
+    days, _, rest = clock.rpartition("-")
+    total = 0
+    for part in rest.split(":"):
+        if not part.isdigit():
+            return 0
+        total = total * 60 + int(part)
+    return total + 86400 * int(days or 0)
+
+
+def iso_day(text: str) -> str:
+    text = text.replace(".", "").replace("-", "")
+    return f"{text[:4]}-{text[4:6]}-{text[6:8]}"
+
+
+def model_progress(folder: str, log: str) -> dict:
+    """Hours simulated of the 24 in one run, which starts at 12:00 on the folder's day."""
+    found = re.search(r"f(\d{8})$", folder)
+    if not found:
+        return {}
+    start = datetime.strptime(found[1], "%Y%m%d") + timedelta(hours=12)
+    steps = re.findall(r"^ +\d+ +(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)", log, re.M)
+    hours = (datetime.fromisoformat(steps[-1]) - start).total_seconds() / 3600 if steps else 0
+    return {"day": iso_day(found[1]), "done": max(0, min(24, round(hours, 1))), "total": 24}
+
+
+def job_progress(name: str, folder: str, output: str) -> dict:
+    """The day a job works on and, where it can be counted, how far it is."""
+    if name.startswith("HDCST"):
+        return model_progress(folder, read_end(output))
+    if name in POST_PRODUCT:
+        product = POST_PRODUCT[name]
+        written = re.findall(rf"/{product}/f(\d{{8}})/", read_end(output, 200_000))
+        if not written:
+            return {}
+        total = PRODUCTS[product]
+        done = min(total, count_files(f"{POST}/{product}/f{written[-1]}", ".nc"))
+        return {"day": iso_day(written[-1]), "done": done, "total": total}
+    text = read_start(output) + read_end(output, 200_000)
+    for mark in DAY_MARKS:
+        days = [d for d in re.findall(mark, text, re.M) if d]
+        if days:
+            record = {"day": iso_day(days[-1])}
+            if name.startswith("forcing"):
+                day = date.fromisoformat(record["day"])
+                record.update(done=day.timetuple().tm_yday, total=date(day.year, 12, 31).timetuple().tm_yday)
+            return record
+    return {}
+
+
+def running_jobs() -> list:
+    user = os.environ.get("USER", "")
+    jobs = []
+    out = run("squeue", "-h", "-u", user, "-r", "-t", "RUNNING", "-o", "%i|%j|%M|%l|%D")
+    for line in out.splitlines()[:60]:
+        number, name, elapsed, limit, nodes = line.split("|")
+        detail = dict(re.findall(r"^ *(StdOut|WorkDir)=(.*)$", run("scontrol", "show", "job", number), re.M))
+        jobs.append({
+            "name": name, "elapsed": seconds(elapsed), "limit": seconds(limit), "nodes": int(nodes),
+            **job_progress(name, detail.get("WorkDir", ""), detail.get("StdOut", "")),
+        })
+    return sorted(jobs, key=lambda j: (j["name"], j.get("day", "")))
+
+
+def downloading() -> int | None:
+    """The year being downloaded. Downloads run beside the queue, on the login node."""
+    found = re.search(r"run_year_download\.sh (\d{4})", run("pgrep", "-u", os.environ.get("USER", ""), "-af", "run_year_download"))
+    return int(found[1]) if found else None
+
+
 def read(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -208,10 +341,11 @@ def main() -> int:
             "notes": "Days with full file counts, collected automatically. Not integrity VERIFIED.",
             "streams": {"cls_brazil": {p: [] for p in PRODUCTS}, "internal": internal},
         })
+    ready = {d: {name: ok(d, iso) for name, ok in INPUTS.items()} for year in YEARS for d, iso in days_of(year)}
     inputs = {
         str(year): {
             "days": sum(1 for _ in days_of(year)),
-            **{name: sum(1 for d, iso in days_of(year) if ok(d, iso)) for name, ok in INPUTS.items()},
+            **{name: sum(1 for d, _ in days_of(year) if ready[d][name]) for name in INPUTS},
         }
         for year in YEARS
     }
@@ -219,7 +353,10 @@ def main() -> int:
     jobs = queue()
     status = {
         "inputs": inputs,
+        "stages": stages(ready),
         "queue": jobs,
+        "jobs": running_jobs(),
+        "downloading": downloading(),
         "current": current_day(jobs),
         "scratch_use_percent": round(100 * disk.used / (disk.used + disk.free)),
         "days_last_24h": recent,

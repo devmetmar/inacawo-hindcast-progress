@@ -30,3 +30,14 @@ def test_current_day_is_the_last_one_started(tmp_path, monkeypatch) -> None:
     jobs = {"HDCST-FT": {"running": 1}}
     assert collect.current_day(jobs) == {"2016": {"day": "2016-06-04", "state": "model running"}}
     assert collect.current_day({})["2016"]["state"] == "not running"
+
+
+def test_model_progress_counts_hours_from_noon_of_the_run_day():
+    log = "   7200 2016-07-19 08:00:00.00  7.6E-03  2.0E+04\n"
+    got = collect.model_progress("/scratch/x/f20160718", log)
+    assert got == {"day": "2016-07-18", "done": 20.0, "total": 24}
+
+
+def test_slurm_durations_are_read_in_seconds():
+    assert collect.seconds("26:43") == 1603
+    assert collect.seconds("2-01:31:08") == 178268

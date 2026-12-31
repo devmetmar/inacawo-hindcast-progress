@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -308,8 +308,13 @@ h3{font-size:1.15rem}
 .facts li{padding:.4rem .65rem;line-height:1.3}
 .facts li>span{font-size:.78rem}
 .facts strong{font-size:1.15rem;line-height:1.3}
+
+/* The one warning that must not be missed, on both pages. */
+.alert{border:3px solid var(--coral);color:var(--coral);padding:.8rem 1rem;margin:0 0 2rem}
+.alert strong{display:block;font-size:1.15rem}
+.alert span{color:var(--ink)}
 </style>
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html"><img class="logo" alt="BMKG" width="36" height="36" src="assets/bmkg.png">INACAWO Hindcast</a><nav class="menu" aria-label="Pages"><a href="index.html">Progress</a><a href="technical.html" aria-current=page>Status</a></nav><button id="theme" type="button" hidden><svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
@@ -366,7 +371,7 @@ h3{font-size:1.15rem}
 
 <script>
 // Theme button, age of the data, and a reload on new data that keeps open sections open.
-// Inlined by generate.py. Without it the page is dark, shows UTC times and does not reload.
+// Inlined by generate.py. Without it the page is light, shows UTC times and does not reload.
 (function () {
   var root = document.documentElement, button = document.getElementById("theme"), loaded = Date.now();
   function label() {

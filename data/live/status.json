@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T05:35:04+00:00",
+ "checked_at": "2026-12-31T05:50:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -43,10 +43,10 @@
   },
   "2020": {
    "days": 366,
-   "ERA5 surface": 5,
-   "ERA5 pressure": 5,
-   "ERA5 waves": 5,
-   "GLORYS": 10,
+   "ERA5 surface": 9,
+   "ERA5 pressure": 8,
+   "ERA5 waves": 12,
+   "GLORYS": 56,
    "WPS real": 0,
    "SWAN boundary": 1,
    "ROMS forcing": 0
@@ -119,12 +119,6 @@
   "forcing_parallel": {
    "running": 1
   },
-  "post2d_days": {
-   "running": 1
-  },
-  "post3d_days": {
-   "running": 1
-  },
   "postR2d_days": {
    "running": 1
   },
@@ -132,7 +126,7 @@
    "running": 1
   },
   "run_metgrid": {
-   "pending": 333,
+   "pending": 310,
    "running": 4
   },
   "y2016": {
@@ -148,8 +142,8 @@
    "state": "model running"
   }
  },
- "scratch_use_percent": 68,
- "days_last_24h": 41,
+ "scratch_use_percent": 69,
+ "days_last_24h": 40,
  "logs": {
   "Hindcast 2016": [
    "12-31 05:24 POSTPROCESS kick 20160717..20160717 (--stage all --no-wait)",
@@ -182,8 +176,8 @@
    "12-31 05:08 kick real 20161231 partition=HDCAST",
    "12-31 05:13 first WPS gap 20161230; fill full year (no HDCST wait)",
    "12-31 05:14 first WPS gap 20161231; fill full year (no HDCST wait)",
-   "12-31 05:35 first WPS gap 20170101; fill full year (no HDCST wait)",
-   "12-31 05:35 year fill 20160101..20170101 (no HDCST wait)"
+   "12-31 05:50 first WPS gap 20170101; fill full year (no HDCST wait)",
+   "12-31 05:50 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "12-30 09:41 2018 stage finished",

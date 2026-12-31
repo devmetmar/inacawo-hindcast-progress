@@ -9,7 +9,13 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
 
 The hindcast is a count of days: one model day after another, 2015 to 2026. The page shows exactly that. One row is one year, the row fills with sea colour as days are simulated, and one coral mark shows the day being simulated now.
 
-The day strip is the motif. It appears as the map on Progress, as the output rows on Status, and as the fill behind the counts in the input table.
+The day strip is the motif. It appears as the map on Progress, and as the lanes and output rows on Status.
+
+The BMKG emblem sits before the name in the header. It comes from the InaCAWO training slides (`dashboard/assets/bmkg.png`).
+
+## Shape and type
+
+After sonora.tech, at the owner's request: square corners, thin firm outlines, no fills or shadows, serif headings and monospace figures. Its colours, logo and textures are not used; the ocean palette stays.
 
 ## Pages
 
@@ -28,14 +34,17 @@ The day strip is the motif. It appears as the map on Progress, as the output row
 | Sand for partial or in preparation | It must differ from done without looking like an error |
 | Coral only for the current day, a late forecast, and faults | It is the one accent and means "look here" |
 | Running is shown in plain ink, not colour | It is the normal state |
-| System typeface with equal-width digits | Counts line up, and no font is loaded from another company |
+| Neuton headings, IBM Plex Mono figures, system text | Owner asked for the sonora.tech type and sharp shapes, with the ocean colours kept. Both fonts are open licensed and served from this site |
 | Status words sit in small square-cornered labels, on Status only | The team scans for them; managers get plain words |
 | Issues are on Status only | Owner's choice: Progress stays on the forecast and the map |
 | A sun or moon symbol switches the theme | It shows the theme you get; the button has a spoken name and a tooltip |
 | The menu stays at the top while scrolling | Owner's choice. On phones only the menu row stays, so content keeps the screen |
-| No cards and no shadows | Rows and space group the content; nothing needs to float |
+| Cards have a firm square outline and no fill; colour is on letters and numbers only. The key-number cards are short | Owner's choice. Data bars and rings keep their fill, because the fill is the value |
 | Dark by default, with a light switch | Owner's choice. The page is watched next to terminals; light suits printing and meetings |
-| One animation: the pulsing REALTIME dot left of the menu | Owner's choice. It shows only while the data is under 90 minutes old, and stays still for reduced motion |
+| One looping motion: the heartbeat on the NEAR REALTIME dot. A still coral dot marks a step with running jobs | Owner's choice, kept over the anti-slop rule against endless pulses. The dot shows only while the data is under 90 minutes old, and stays still for reduced motion |
+| Status opens with four rings (the steps), day lanes for the running year, a table of percentages for the others | Owner asked for a picture of progress across download, prep, model run and post-processing |
+| On wide screens the Status columns end on the same line; running jobs scroll inside theirs | Owner's choice. The job list changes length, the page layout should not |
+| Each running step says what it does and, where it can be counted, how far it is | A job name alone tells a reader nothing |
 
 ## Colour
 

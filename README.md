@@ -15,10 +15,12 @@ This repository tracks **progress, evidence, issues, and readiness**. It does **
 
 Two pages, regenerated with `python dashboard/generate.py`:
 
-- **Progress** (`dashboard/public/index.html`), for everyone: forecast finish against the target, a day map with one row per year and a mark on the day being simulated.
-- **Status** (`dashboard/public/technical.html`), for the team: input data per year, job queue, running logs, output per product with missing dates, issues, troubleshooting, reports (one generated page each, under `dashboard/public/reports/`).
+- **Progress** (`dashboard/public/index.html`), for everyone: forecast finish against the target, a row of key numbers, and a day map with one row per year and a mark on the day being simulated.
+- **Status** (`dashboard/public/technical.html`), for the team: key numbers, progress through download, prep, model run and post-processing, what each running job is doing, issues, troubleshooting, job queue, running logs, input data per year, output per product with missing dates, and reports (one generated page each, under `dashboard/public/reports/`).
 
-Design direction is in [DESIGN.md](DESIGN.md); styles are in `dashboard/style.css` and the page script in `dashboard/page.js`. The theme is dark by default; the button at the top right switches to light and the browser remembers it.
+Open pages check for newer data every minute and reload by themselves.
+
+Design direction is in [DESIGN.md](DESIGN.md); styles are in `dashboard/style.css` and the page script in `dashboard/page.js`. Fonts (Neuton, IBM Plex Mono, both SIL OFL) are served from `dashboard/public/assets/`. The theme is dark by default; the button at the top right switches to light and the browser remembers it.
 
 "Files present" comes from directory listings. It does not mean verified or accepted.
 

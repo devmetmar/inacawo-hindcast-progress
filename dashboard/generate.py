@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import base64
 import html
 import json
 import re
@@ -74,12 +73,8 @@ def _current(task: dict, live: dict) -> tuple[str, dict]:
     return "", {}
 
 
-# BMKG emblem, taken from the InaCAWO training slides. Inlined so every page carries it.
-_LOGO = (
-    '<img class="logo" alt="BMKG" width="36" height="36" src="data:image/png;base64,'
-    + base64.b64encode((ROOT / "dashboard" / "assets" / "bmkg.png").read_bytes()).decode("ascii")
-    + '">'
-)
+# BMKG emblem, taken from the InaCAWO training slides.
+_LOGO = '<img class="logo" alt="BMKG" width="36" height="36" src="assets/bmkg.png">'
 
 
 def _page(title: str, body: str, current: str, foot: str = "", base: str = "", reload: bool = False, since: str = "") -> str:

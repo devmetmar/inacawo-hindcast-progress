@@ -350,7 +350,7 @@ def test_progress_page_is_for_everyone_and_technical_has_the_detail() -> None:
         assert 'id="theme"' in page
         assert '<a class="brand" href="index.html"><img class="logo" alt="BMKG"' in page
         assert page.count("<h1") == 1 and page.count("<main") == 1
-        assert len(page.encode("utf-8")) < 100_000
+        assert len(page.encode("utf-8")) < 120_000  # the job list grows with the queue
 
 
 def test_day_mark_sits_on_the_running_day() -> None:

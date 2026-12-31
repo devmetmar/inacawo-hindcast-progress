@@ -11,7 +11,7 @@ The hindcast is a count of days: one model day after another, 2015 to 2026. The 
 
 The day strip is the motif. It appears as the map on Progress, and as the lanes and output rows on Status.
 
-The BMKG emblem sits before the name in the header. It comes from the InaCAWO training slides (`dashboard/assets/bmkg.png`).
+The BMKG emblem sits before the name in the header. It comes from the InaCAWO training slides (`dashboard/public/assets/bmkg.png`).
 
 ## Shape and type
 

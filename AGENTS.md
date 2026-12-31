@@ -9,7 +9,7 @@ Public repository: a static dashboard for the INACAWO hindcast, published on Git
 3. Run its Delivery Gate before handing over.
 
 Pages are built by `dashboard/generate.py`. Edit that file, never the output in `dashboard/public/`.
-The publisher (`scripts/live/publish.sh`, cron) rebuilds and pushes the output, so do not commit it by hand. The fonts in `dashboard/public/assets/` are the exception: they are source files.
+The publisher (`scripts/live/publish.sh`, cron) rebuilds and pushes the output, so do not commit it by hand. The fonts and emblem in `dashboard/public/assets/` are the exception: they are source files.
 
 What the owner has chosen over the skill's defaults is recorded in DESIGN.md (the looping heartbeat on the live dot, square outlined cards). Keep those unless asked.
 

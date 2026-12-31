@@ -114,3 +114,8 @@ entries:
   problem: 'QC of 23,030 files found one unreadable wrf3d file (2016-04-02 06:00, HDF error).'
   fix: Regenerated from the model output for that hour; it passes the QC.
   status: Fixed
+- date: '2026-12-31'
+  area: Download
+  problem: One ERA5 file for April 2019 failed 254 times on a refused cached result, holding back later years.
+  fix: Requested it as two time ranges and joined them; the campaign continued by itself.
+  status: Fixed

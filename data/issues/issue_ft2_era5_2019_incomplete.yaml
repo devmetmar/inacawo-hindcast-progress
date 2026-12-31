@@ -1,17 +1,19 @@
 id: issue_ft2_era5_2019_incomplete
-title: ERA5 2019 download in progress
+title: ERA5 2019 download stuck on one file
 description: >
-  The download stopped on 2019-05-08 and was resumed by the restarted campaign.
-  At 2026-12-29T13:08Z, 57 of 365 days had all four files.
+  One pressure-level file (14 April 2019) failed 254 times. The ECMWF service
+  kept returning the same cached result, which it then refused to deliver.
 severity: MEDIUM
 impact: >
-  2019 cannot start until its input data is complete. Current counts are in the
-  Input data table.
+  It held back 2019 preprocessing and the 2020 to 2026 downloads until
+  31 December.
 owner: member_02
-status: IN_PROGRESS
+status: RESOLVED
 opened_date: '2026-12-19'
-next_step: Close this once every 2019 input is complete.
-resolution: null
+next_step: null
+resolution: >
+  Fetched the file as two time ranges and joined them. The campaign finished the
+  2019 download at 05:12 UTC on 31 December and moved on.
 related_task_ids: []
 related_run_ids: []
 related_period_ids:

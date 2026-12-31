@@ -1,0 +1,10 @@
+id: act_20261231_issue_ft2_era5_2019_resolved
+timestamp: '2026-12-31T05:12:31+00:00'
+actor: cawohdcst_ft2
+entity_type: issue
+entity_id: issue_ft2_era5_2019_incomplete
+action: status_change
+previous_state: IN_PROGRESS
+new_state: RESOLVED
+evidence_reference: null
+notes: The missing file was fetched in two parts; the campaign reported 2019 downloads complete.

@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T18:00:05+00:00",
+ "checked_at": "2026-12-31T18:15:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -37,15 +37,15 @@
    "ERA5 pressure": 365,
    "ERA5 waves": 365,
    "GLORYS": 365,
-   "WPS real": 198,
+   "WPS real": 204,
    "SWAN boundary": 365,
    "ROMS forcing": 169
   },
   "2020": {
    "days": 366,
-   "ERA5 surface": 206,
+   "ERA5 surface": 208,
    "ERA5 pressure": 161,
-   "ERA5 waves": 258,
+   "ERA5 waves": 272,
    "GLORYS": 366,
    "WPS real": 0,
    "SWAN boundary": 1,
@@ -116,7 +116,7 @@
   "2016": {
    "download": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
    "prep": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAP",
-   "model": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+   "model": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "post": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
   },
   "2017": {
@@ -191,11 +191,8 @@
   "postR2d_days": {
    "running": 1
   },
-  "postR3d_days": {
-   "running": 1
-  },
   "run_real": {
-   "pending": 167,
+   "pending": 161,
    "running": 2
   },
   "y2016": {
@@ -205,96 +202,87 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 1400,
+   "elapsed": 2299,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-08-06",
-   "done": 17.2,
+   "done": 24,
    "total": 24
   },
   {
    "name": "forcing_days",
-   "elapsed": 647,
+   "elapsed": 1546,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 660,
+   "elapsed": 1559,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 694,
+   "elapsed": 1593,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 722,
+   "elapsed": 1621,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 725,
+   "elapsed": 1624,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 737,
+   "elapsed": 1636,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 792,
+   "elapsed": 1691,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 798,
+   "elapsed": 1697,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "postR2d_days",
-   "elapsed": 1423,
+   "elapsed": 2322,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-08-05",
-   "done": 14,
+   "done": 23,
    "total": 24
   },
   {
-   "name": "postR3d_days",
-   "elapsed": 1422,
-   "limit": 10800,
+   "name": "run_real",
+   "elapsed": 137,
+   "limit": 28800,
    "nodes": 1,
-   "day": "2016-08-05",
-   "done": 5,
-   "total": 8
+   "day": "2019-07-23"
   },
   {
    "name": "run_real",
-   "elapsed": 176,
+   "elapsed": 69,
    "limit": 28800,
    "nodes": 1,
-   "day": "2019-07-17"
-  },
-  {
-   "name": "run_real",
-   "elapsed": 119,
-   "limit": 28800,
-   "nodes": 1,
-   "day": "2019-07-18"
+   "day": "2019-07-24"
   },
   {
    "name": "y2016",
-   "elapsed": 222230,
+   "elapsed": 223129,
    "limit": 1814400,
    "nodes": 1
   }

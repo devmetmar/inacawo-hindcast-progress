@@ -348,7 +348,7 @@ def test_progress_page_is_for_everyone_and_technical_has_the_detail() -> None:
         assert 'href="index.html"' in page and 'href="technical.html"' in page
         assert page.count("aria-current=page") == 1
         assert 'id="theme"' in page
-        assert '<a class="brand" href="index.html">' in page
+        assert '<a class="brand" href="index.html"><img class="logo" alt="BMKG"' in page
         assert page.count("<h1") == 1 and page.count("<main") == 1
         assert len(page.encode("utf-8")) < 100_000
 

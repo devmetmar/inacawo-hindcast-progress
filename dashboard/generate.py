@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 import re
@@ -73,6 +74,14 @@ def _current(task: dict, live: dict) -> tuple[str, dict]:
     return "", {}
 
 
+# BMKG emblem, taken from the InaCAWO training slides. Inlined so every page carries it.
+_LOGO = (
+    '<img class="logo" alt="BMKG" width="36" height="36" src="data:image/png;base64,'
+    + base64.b64encode((ROOT / "dashboard" / "assets" / "bmkg.png").read_bytes()).decode("ascii")
+    + '">'
+)
+
+
 def _page(title: str, body: str, current: str, foot: str = "", base: str = "", reload: bool = False, since: str = "") -> str:
     """The shared shell: menu, theme button and script. current is the active menu page."""
     base_tag = f'<base href="{base}">\n' if base else ""
@@ -85,14 +94,14 @@ def _page(title: str, body: str, current: str, foot: str = "", base: str = "", r
     # since: when the data was collected. page.js shows the badge only while that is recent.
     badge = (
         f'<span class="live" data-since="{_esc(since)}" hidden'
-        ' title="Updates by itself; data is collected about every 15 minutes">REALTIME</span>'
+        ' title="Updates by itself; data is collected about every 15 minutes">NEAR REALTIME</span>'
         if since else ""
     )
     return (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">\n{base_tag}'
         f"<title>{_esc(title)}</title>\n<style>{_CSS}</style>\n{_THEME_SCRIPT}\n</head>\n"
-        f'<body{" data-reload=1" if reload else ""}>\n{skip}<header class="top"><a class="brand" href="index.html">INACAWO Hindcast</a>'
+        f'<body{" data-reload=1" if reload else ""}>\n{skip}<header class="top"><a class="brand" href="index.html">{_LOGO}INACAWO Hindcast</a>'
         f'{badge}<nav class="menu" aria-label="Pages">{menu}</nav>'
         f'<button id="theme" type="button" hidden>{_THEME_ICONS}</button></header>\n'
         f'<main id="content">\n{body}\n</main>\n'
@@ -150,7 +159,8 @@ def _report_meta(text: str) -> dict[str, str]:
     }
     for line in text.splitlines():
         if line.startswith("# "):
-            title = line[2:].strip()
+            # The dashboard uses no em dashes; the source document keeps its own.
+            title = line[2:].strip().replace(" \u2014 ", ": ")
             break
     for line in text.splitlines():
         stripped = line.strip()
@@ -542,8 +552,7 @@ def _forecast(present: int, expected: int, plan: dict) -> str:
     """The page title as an answer: when it finishes, then how far it is."""
     if expected and present >= expected:
         return f"<h1>All {expected:,} days are simulated</h1>"
-    share = 100 * present / expected if expected else 0
-    counted = f"{present:,} of {expected:,} days are simulated ({share:.1f}%)."
+    counted = f"{present:,} of {expected:,} days are simulated."
     if not plan:
         return f'<h1>Hindcast progress</h1><p class="lead">{counted}</p>'
     late = plan["late"]
@@ -554,16 +563,9 @@ def _forecast(present: int, expected: int, plan: dict) -> str:
         against = f"{-late} {unit} before the target"
     else:
         against = "on the target date"
-    finish_by = _day(plan["finish_by"])
-    need = (
-        f"finishing by {finish_by} takes {plan['need']}."
-        if plan["need"]
-        else f"the target date, {finish_by}, has passed."
-    )
     return (
         f'<h1>The hindcast should finish on {_day(plan["eta"])}, {against}</h1>'
-        f'<p class="lead">{counted} The run adds {plan["rate"]} days every 24 hours; {need}</p>'
-        '<p class="muted">The forecast assumes this pace holds and input data arrives in time.</p>'
+        f'<p class="lead">{counted} The forecast assumes the current pace holds and input data arrives in time.</p>'
     )
 
 
@@ -586,6 +588,10 @@ def _year_note(info: dict, counts: dict | None) -> str:
         return f"input {share}% ready" if share >= 5 else "not started"
     days = f'{info["present"]} of {info["expected"]} days'
     return days if label in {"Running", "Partial"} else f"{label.lower()}, {days}"
+
+
+def _day_short(day: date) -> str:
+    return f"{day.day} {day:%b}"
 
 
 def _day_mark(year: int, expected: int, record: dict) -> str:
@@ -638,20 +644,170 @@ def _live_status() -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
-def _pipeline_line(running: list[dict], live: dict) -> str:
-    """What is moving right now, in one line."""
+_STAGES = (("download", "Download"), ("prep", "Prep"), ("model", "Model run"), ("post", "Post-process"))
+
+
+def _job_stage(name: str) -> str:
+    """The pipeline stage a Slurm job works on; empty for orchestrators."""
+    if name.startswith("HDCST"):
+        return "model"
+    if name.startswith("post"):
+        return "post"
+    return "prep" if name.startswith(("forcing", "run_", "swan")) else ""
+
+
+def _percent(states: str) -> int:
+    """Rounded down, so 100 means every day is complete."""
+    return 100 * states.count("P") // len(states) if states else 0
+
+
+def _ring(share: int, label: str, extra: str = "") -> str:
+    done = " done" if share == 100 else ""
+    return (
+        f'<span class="ring{done}{extra}" style="--p:{share}" role="img" aria-label="{_esc(label)}: {share}%">'
+        f"<span>{share}%</span></span>"
+    )
+
+
+def _supply(live: dict) -> dict:
+    """Days prepared ahead of the model, and model days still waiting for post-processing."""
+    stages = live.get("stages")
+    if not stages:
+        return {}
+    lanes = {key: "".join(stages[y][key] for y in sorted(stages)) for key, _ in _STAGES}
+    frontier = len(lanes["model"]) - len(lanes["model"].lstrip("P"))
+    ahead = lanes["prep"][frontier:]
+    return {
+        "ahead": len(ahead) - len(ahead.lstrip("P")),
+        "lag": max(0, lanes["model"].count("P") - lanes["post"].count("P")),
+    }
+
+
+def _tiles(items: list[tuple]) -> str:
+    """Key numbers in one ruled line: (label, value, note, mark as a problem)."""
+    cells = "".join(
+        f'<li{" class=alert" if alert else ""}><span class="muted">{_esc(label)}</span>'
+        f'<strong>{_esc(value)}</strong><span class="muted">{_esc(note)}</span></li>'
+        for label, value, note, alert in items
+    )
+    return f'<ul class="facts">{cells}</ul>' if cells else ""
+
+
+def _ahead_note(ahead: int, rate: float) -> str:
+    return f"about {ahead / rate:.1f} days of model running" if rate else "no pace measured yet"
+
+
+def _progress_facts(live: dict, plan: dict, running: list[dict], years: dict, left: int) -> str:
+    """Key numbers for managers, beside what the headline and the day map say."""
+    items = []
+    rate = live.get("days_last_24h") or 0
+    if plan:
+        need = f'finishing by {_day(plan["finish_by"])} takes {plan["need"]}' if plan["need"] else "the target date has passed"
+        slow = bool(plan["need"]) and plan["rate"] < plan["need"]
+        items.append(("Days simulated per 24 hours", f'{plan["rate"]}', need, slow))
+    supply = _supply(live)
+    if supply:
+        items.append(("Days prepared ahead of the model", f'{supply["ahead"]}', _ahead_note(supply["ahead"], rate), supply["ahead"] < rate))
+    items.append(("Days left to simulate", f"{left:,}", "until the end of the hindcast", False))
+    for task in running:
+        year, record = _current(task, live)
+        info = years.get(int(year)) if year else None
+        if not info:
+            continue
+        day = date.fromisoformat(record["day"])
+        stopped = record["state"] == "not running"
+        items.append(("Simulating now", f"{_day_short(day)} {day.year}", record["state"], stopped))
+        remaining = info["expected"] - info["present"]
+        if rate and remaining > 0:
+            done_by = date.fromisoformat(live["checked_at"][:10]) + timedelta(days=ceil(remaining / rate))
+            items.append((f"{year} finishes around", _day(done_by), f"{remaining} days of that year left", False))
+    inputs = live.get("inputs") or {}
+    ready = [str(y) for y, info in years.items()
+             if info["stream"] == "internal" and _year_note(info, inputs.get(str(y))) == "ready to run"]
+    if ready:
+        items.append(("Years ready to run", f"{len(ready)}", ", ".join(ready), False))
+    return _tiles(items)
+
+
+def _status_tiles(live: dict, running: list[dict]) -> str:
     if not live:
         return ""
-    parts = []
+    active, waiting = (sum(s.get(k, 0) for s in live["queue"].values()) for k in ("running", "pending"))
+    rate, supply = live.get("days_last_24h") or 0, _supply(live)
+    items = []
     for task in running:
         _, record = _current(task, live)
         if record.get("state") == "not running":
-            parts.append(f'<span class="late">Stopped at {_day(record["day"])}.</span>')
-        elif record:
-            parts.append(f'Model day {_day(record["day"])}, {_esc(record["state"])}.')
-    active, waiting = (sum(s.get(k, 0) for s in live["queue"].values()) for k in ("running", "pending"))
-    parts.append(f"{active} jobs running, {waiting} pending. Scratch {live['scratch_use_percent']}% full.")
-    return f'<p class="lead">{" ".join(parts)}</p>'
+            day = date.fromisoformat(record["day"])
+            items.append(("Model stopped at", f"{_day_short(day)} {day.year}", "not running", True))
+    items.append(("Jobs running", f"{active}", f"{waiting} waiting", not active))
+    if supply:
+        items += [
+            ("Model pace", f"{rate} days", "finished in the last 24 hours", not rate),
+            ("Ready ahead of model", f'{supply["ahead"]} days', _ahead_note(supply["ahead"], rate), supply["ahead"] < rate),
+            ("Waiting for post", f'{supply["lag"]} day{"" if supply["lag"] == 1 else "s"}', "simulated, not yet post-processed", supply["lag"] > 5),
+        ]
+    scratch = live["scratch_use_percent"]
+    items.append(("Scratch used", f"{scratch}%", "downloads stop at 95%", scratch >= 85))
+    return _tiles(items)
+
+
+def _pipeline_section(live: dict) -> str:
+    """Where every year stands in download, prep, model run and post-processing."""
+    stages = live.get("stages")
+    if not stages:
+        return ""
+    jobs = {key: 0 for key, _ in _STAGES}
+    for name, states in live["queue"].items():
+        stage = _job_stage(name)
+        if stage:
+            jobs[stage] += states.get("running", 0)
+    total = ""
+    for key, title in _STAGES:
+        every = "".join(year[key] for year in stages.values())
+        busy = jobs[key]
+        note = f'{busy} job{"" if busy == 1 else "s"} running' if busy else "no jobs running"
+        if key == "download":
+            note = "runs outside the queue"
+        total += (
+            f'<li{" class=busy" if busy else ""}>{_ring(_percent(every), title)}<b>{title}</b>'
+            f'<span class="muted">{every.count("P"):,} of {len(every):,} days<br>{note}</span></li>'
+        )
+    years = sorted(stages)
+    html = (
+        f'<section id="pipeline" class="panel"><h2>Pipeline</h2><p class="muted">Each day passes four steps. '
+        f'Totals for {years[0]}\u2013{years[-1]}.</p><ol class="flow">{total}</ol>'
+    )
+    now = [y for y in years if y in (live.get("current") or {})]
+    for year in now:
+        lanes = ""  # Prep jobs may belong to a later year, so that lane gets no marker.
+        for key, title in _STAGES:
+            states = stages[year][key]
+            last = states.rfind("P")
+            upto = f"to {_day_short(date(int(year), 1, 1) + timedelta(days=last))}" if last >= 0 else "not started"
+            lanes += (
+                f'<li{" class=busy" if jobs[key] and key != "prep" else ""}><b>{title}</b>'
+                f'{_strip(states, f"{year} {title}: {states.count(chr(80))} of {len(states)} days")}'
+                f'<span class="muted">{_percent(states)}%, {upto}</span></li>'
+            )
+        html += (
+            f'<h3>{year}, running now</h3><ul class="lanes">{lanes}</ul>'
+            f'<div class="lanes-scale">{_months()}</div>'
+        )
+    head = "".join(f'<th scope="col">{title}</th>' for _, title in _STAGES)
+    rows = ""
+    for year in years:
+        if year in now:
+            continue
+        cells = "".join(
+            f'<td class="{"full" if share == 100 else "" if share else "none"}" style="--ready:{share}%">{share}%</td>'
+            for share in (_percent(stages[year][key]) for key, _ in _STAGES)
+        )
+        rows += f'<tr><th scope="row">{year}</th>{cells}</tr>'
+    return html + (
+        f'<h3>Other years</h3><div class="table-wrap"><table class="heat"><thead><tr><th scope="col">Year</th>{head}'
+        f"</tr></thead><tbody>{rows}</tbody></table></div></section>"
+    )
 
 
 def _live_section(live: dict) -> str:
@@ -673,9 +829,9 @@ def _live_section(live: dict) -> str:
         rows += f'<tr><th scope="row">{year} <small>/{counts["days"]}</small></th>{cells}</tr>'
     return (
         '<section id="inputs"><h2>Input data</h2>'
-        '<p class="muted">Days ready per year. The fill shows the share of the year.</p>'
+        '<details><summary>Days ready per input and year</summary>'
         f'<div class="table-wrap"><table class="inputs"><thead><tr><th scope="col">Year</th>{head}</tr></thead>'
-        f"<tbody>{rows}</tbody></table></div></section>"
+        f"<tbody>{rows}</tbody></table></div></details></section>"
     )
 
 
@@ -684,6 +840,7 @@ _JOBS = {
     "y2016": "Hindcast 2016 orchestrator",
     "y2016pre": "Forcing 2016 orchestrator",
     "forcing_days": "ROMS forcing",
+    "forcing_parallel": "Ocean boundary forcing",
     "run_ungrib": "WPS ungrib",
     "run_metgrid": "WPS metgrid",
     "run_real": "WPS real",
@@ -706,6 +863,107 @@ def _other_states(states: dict) -> str:
     return f" ({other})" if other else ""
 
 
+# What each step does, in a sentence. Keys follow _JOBS.
+_DOES = {
+    "HDCST-FT": "WRF atmosphere, ROMS ocean and SWAN waves run together for one day.",
+    "y2016": "Submits the 2016 model days one after another.",
+    "y2016pre": "Keeps the 2016 inputs prepared ahead of the model.",
+    "forcing_parallel": "Builds initial and boundary ocean files from the GLORYS reanalysis.",
+    "forcing_days": "Builds ocean forcing files for the model grid.",
+    "run_ungrib": "Unpacks ERA5 GRIB files for the weather preprocessor.",
+    "run_metgrid": "Interpolates ERA5 onto the atmosphere model grid.",
+    "run_real": "Builds the atmosphere initial and boundary files.",
+    "swan_bc": "Builds wave boundary files from ERA5 waves.",
+    "postR2d_days": "Writes hourly surface ocean files from the model output.",
+    "postR3d_days": "Writes three-dimensional ocean files from the model output.",
+    "post2d_days": "Writes surface atmosphere files from the model output.",
+    "post3d_days": "Writes three-dimensional atmosphere files from the model output.",
+}
+
+
+def _duration(seconds: float) -> str:
+    minutes = round(seconds / 60)
+    if minutes < 60:
+        return f"{minutes} min"
+    hours, minutes = divmod(minutes, 60)
+    return f"{hours} h {minutes} min" if hours < 48 else f"{hours // 24} days {hours % 24} h"
+
+
+def _task_line(name: str, task: dict) -> str:
+    day = _day(task["day"]) if task.get("day") else "just started"
+    done, total = task.get("done"), task.get("total")
+    facts = [_duration(task["elapsed"])]
+    bar = ""
+    if total:
+        unit = "model hours" if name.startswith("HDCST") else "days of the year" if total > 300 else "files"
+        facts.insert(0, f"{done:g} of {total} {unit}")
+        bar = f'<span class="bar" style="--p:{100 * done / total:.1f}%" aria-hidden="true"></span>'
+        # A rough guess from the speed so far; too early to tell below a tenth.
+        if name.startswith("HDCST") and 0.1 < done / total < 1:
+            facts.append(f'about {_duration(task["elapsed"] * (total - done) / done)} left')
+    if task.get("nodes", 1) > 1:
+        facts.append(f'{task["nodes"]} nodes')
+    return f'<li><b>{_esc(day)}</b>{bar}<span class="muted">{_esc(", ".join(facts))}</span></li>'
+
+
+def _job_row(name: str, tasks: list[dict], waiting: int) -> str:
+    """One step: what it does, which days it is on and how far it is."""
+    if len(tasks) > 1 and not any(t.get("total") for t in tasks):
+        # Array tasks without a counter: one line for the whole span of days.
+        days = sorted(t["day"] for t in tasks if t.get("day"))
+        span = f"{_day(days[0])} to {_day(days[-1])}" if days else f"{len(tasks)} tasks, day not reported yet"
+        longest = _duration(max(t["elapsed"] for t in tasks))
+        detail = f'<li><b class="span">{_esc(span)}</b><span class="muted">longest {longest}</span></li>'
+    else:
+        detail = "".join(_task_line(name, task) for task in tasks)
+    queued = f", {waiting} waiting" if waiting else ""
+    count = f"{len(tasks)} running{queued}" if tasks else f"{waiting} waiting"
+    does = _DOES.get(name) or _DOES.get(name.split("-")[0], "")
+    tasks_html = f'<ul class="tasks">{detail}</ul>' if detail else ""
+    return (
+        f'<li><div class="job-head"><h3>{_esc(_job_step(name))}</h3><span class="muted">{count}</span></div>'
+        f'<p class="muted">{_esc(does)}</p>{tasks_html}</li>'
+    )
+
+
+def _jobs_section(live: dict) -> str:
+    """Running work, step by step, in the order of the pipeline."""
+    if "jobs" not in live:
+        return ""
+    by_name: dict = {}
+    helpers = []
+    for job in live["jobs"]:
+        if job["name"].startswith("y2016"):  # they only submit other jobs
+            helpers.append(f'{_job_step(job["name"])} ({_duration(job["elapsed"])})')
+        else:
+            by_name.setdefault(job["name"], []).append(job)
+    for name, states in live["queue"].items():
+        if states.get("pending"):
+            by_name.setdefault(name, [])
+
+    def order(name: str) -> tuple:
+        return {"model": 0, "post": 1, "prep": 2}.get(_job_stage(name), 3), name
+
+    rows = "".join(
+        _job_row(name, by_name[name], live["queue"].get(name, {}).get("pending", 0))
+        for name in sorted(by_name, key=order)
+    )
+    year = live.get("downloading")
+    counts = live["inputs"].get(str(year))
+    if counts:
+        share = _input_share(counts)
+        rows += (
+            f'<li><div class="job-head"><h3>Input download</h3><span class="muted">outside the queue</span></div>'
+            '<p class="muted">Downloads ERA5 weather and waves and the GLORYS ocean reanalysis.</p>'
+            f'<ul class="tasks"><li><b>{year}</b><span class="bar" style="--p:{share}%" aria-hidden="true"></span>'
+            f'<span class="muted">{share}% of the input days</span></li></ul></li>'
+        )
+    body = f'<ul class="jobs">{rows}</ul>' if rows else "<p>Nothing is running.</p>"
+    if helpers:
+        body += f'<p class="muted">Also running, to submit these jobs: {_esc("; ".join(helpers))}.</p>'
+    return f'<section id="jobs" class="panel"><h2>What is running</h2>{body}</section>'
+
+
 def _queue_section(live: dict) -> str:
     if not live:
         return ""
@@ -715,9 +973,9 @@ def _queue_section(live: dict) -> str:
         for name, states in live["queue"].items()
     ) or '<tr><td colspan="3">No jobs listed. The queue is empty or could not be read.</td></tr>'
     return (
-        '<section id="queue"><h2>Job queue</h2><div class="table-wrap"><table class="queue"><thead><tr>'
+        '<section id="queue"><h2>Job queue</h2><details><summary>Slurm names and counts</summary><div class="table-wrap"><table class="queue"><thead><tr>'
         '<th scope="col">Step and Slurm name</th><th scope="col">Running</th>'
-        f'<th scope="col">Pending</th></tr></thead><tbody>{rows}</tbody></table></div></section>'
+        f'<th scope="col">Pending</th></tr></thead><tbody>{rows}</tbody></table></div></details></section>'
     )
 
 
@@ -855,22 +1113,30 @@ def render(store: TrackingStore, progress: dict, catalog: dict | None = None) ->
     period = f"{min(hindcast)}\u2013{max(hindcast)}" if hindcast else ""
     scope = "" if progress.get("scope_confirmed") else " The hindcast period is provisional and not yet confirmed."
 
-    overview = f"""{_forecast(present, expected, _schedule(metadata, expected - present))}
+    plan = _schedule(metadata, expected - present)
+    overview = f"""{_forecast(present, expected, plan)}
 <p class="muted">Updated {updated}.{scope}</p>
+{_progress_facts(live, plan, running, years, expected - present)}
 <section id="map" aria-label="Days simulated per year">{_day_map(years, running, live, metadata.get("historical_delivery"))}</section>"""
     overview_foot = """<p>The hindcast simulates past atmosphere, wave and ocean conditions one day at a time.
 Simulated means the output files exist. It does not mean they are verified or accepted.</p>
 <p>Select a year to see its missing dates. Issues, logs, input data and reports are on the <a href="technical.html">Status page</a>.</p>"""
 
     sections = (
-        ("running", "Running"), ("queue", "Queue"), ("logs", "Logs"), ("inputs", "Inputs"),
-        ("years", "Output"), ("open", "Issues"), ("troubleshooting", "Troubleshooting"), ("reports", "Reports"),
+        ("pipeline", "Pipeline"), ("jobs", "Jobs"), ("running", "Tasks"), ("open", "Issues"),
+        ("troubleshooting", "Troubleshooting"), ("queue", "Queue"), ("logs", "Logs"), ("inputs", "Inputs"),
+        ("years", "Output"), ("reports", "Reports"),
     )
-    technical = f"""<h1>Pipeline status</h1>
-{_pipeline_line(running, live)}
-<p class="muted">Updated {updated}. Counts, queue and logs are collected about every 15 minutes. The team updates task status, issues and reports by hand.</p>
+    pipeline = _pipeline_section(live)
+    technical = f"""<div class="title"><h1>Pipeline status</h1>
+<p class="muted">Updated {updated}. Counts and jobs are collected about every 15 minutes; tasks, issues and reports are kept by hand.</p></div>
+{_status_tiles(live, running)}
 <nav class="jump" aria-label="Sections">{{jump}}</nav>
-<section id="running"><h2>Running now</h2><ul class="items">{_running_items(running, str(progress["generated_at"]), live)}</ul></section>
+<div class="{"cols level" if pipeline else "one"}"><div>{pipeline}</div><div class="side"><div tabindex="0" role="region" aria-label="Running jobs and tasks">
+{_jobs_section(live)}
+<section id="running" class="panel"><h2>Tasks in progress</h2><ul class="items">{_running_items(running, str(progress["generated_at"]), live)}</ul></section></div></div></div>
+<div class="cols even"><section id="open"><h2>To do and issues</h2><ul class="items">{open_items}</ul></section>
+{_troubleshooting()}</div>
 {_queue_section(live)}
 {_log_section(live)}
 {_live_section(live)}
@@ -881,8 +1147,6 @@ Simulated means the output files exist. It does not mean they are verified or ac
 <li><span class="key" style="background:var(--empty)"></span>none</li></ul>
 <div class="row head">{_months()}</div>
 {rows}</section>
-<section id="open"><h2>To do and issues</h2><ul class="items">{open_items}</ul></section>
-{_troubleshooting()}
 <section id="reports"><h2>Reports</h2>{_report_links(_report_records())}</section>"""
     technical_foot = f"""<p>Day counts come from directory listings dated {_esc(", ".join(_day(s) for s in sorted(scans)) or "unknown")}.
 Files present does not mean verified or accepted.</p>"""

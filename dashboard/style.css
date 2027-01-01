@@ -333,6 +333,24 @@ dialog td.slow{color:var(--sand);font-weight:700}
   #rt-range input{flex:1;min-width:0}#rt-last{width:100%}}
 @media(forced-colors:active){.rt-cards svg{forced-color-adjust:none}}
 
+/* Anything that opens: an outlined bar, a boxed plus or minus, and the word for what a click does. */
+summary{display:flex;align-items:center;gap:.65rem;margin:.4rem 0;padding:.4rem .75rem;list-style:none;
+  font-weight:650;color:var(--link);border:1.5px solid var(--link)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";flex:none;width:1.35rem;height:1.35rem;font:600 1.1rem/1.2rem var(--mono);text-align:center;
+  border:1.5px solid currentColor}
+summary::after{content:"Show";margin-left:auto;font-size:.8rem;text-decoration:underline;text-underline-offset:.2em}
+details[open]>summary{background:var(--soft)}
+details[open]>summary::before{content:"\2212"}
+details[open]>summary::after{content:"Hide"}
+summary:hover{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+/* Year rows are a grid of figures, so they take the outline and the sign, without the word. */
+details.year>summary,details.group>summary{padding:.4rem .5rem;color:var(--ink);border-color:var(--muted);font-weight:400}
+summary.row>span{white-space:nowrap}
+summary.row::before{width:1rem;height:1.15rem;line-height:1rem;color:var(--link)}
+summary.row::after{content:none}
+.row.head{padding-inline:calc(.5rem + 1.5px)}
+
 /* Type */
 h1,h2,h3,.brand{font-family:var(--serif);font-weight:700}
 h1{letter-spacing:-.01em}

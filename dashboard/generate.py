@@ -260,7 +260,7 @@ def _markdown_to_html(text: str) -> str:
             if "bias" in header_key and len(rows) > 8:
                 table_html = (
                     '<details class="report-compare">'
-                    f"<summary>Comparison table, {len(rows)} rows. Show or hide.</summary>"
+                    f"<summary>Comparison table, {len(rows)} rows</summary>"
                     f"{table_html}</details>"
                 )
             parts.append(table_html)

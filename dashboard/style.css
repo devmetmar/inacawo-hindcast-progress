@@ -373,6 +373,31 @@ summary.row::after{content:none}
 @media(max-width:64rem){.side>div{max-height:24rem;overflow-y:auto}}
 @media(max-width:36rem){#pipeline .others th,#pipeline .others td{padding-inline:.2rem;font-size:.75rem}}
 
+.burger,.sheet{display:none}
+@media(max-width:36rem){
+  .has-burger .jump{display:none}
+  .burger{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;color:var(--ink);background:none;
+    border:0}
+  .burger span,.burger span::before,.burger span::after{display:block;width:1.15rem;height:2px;background:currentColor}
+  .burger span{position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{top:-.35rem}
+  .burger span::after{top:.35rem}
+  .burger[aria-expanded=true]{background:var(--soft)}
+  .sheet:not([hidden]){display:grid;grid-template-columns:1fr 1fr;position:absolute;top:100%;left:0;right:0;
+    max-height:70vh;overflow-y:auto;background:var(--bg);border:1.5px solid var(--muted)}
+  .sheet a{display:flex;align-items:center;min-height:2.75rem;padding:0 .9rem;text-decoration:none;
+    border-bottom:1px solid var(--line)}
+  /* The live label moves up beside the name, to leave the menu row for the button. */
+  .has-burger .brand{flex:0 0 auto;font-size:1.1rem;white-space:nowrap}
+  .has-burger .logo{width:2rem;height:2rem;margin-right:.4rem}
+  .has-burger .live{order:0}
+  .has-burger .top::after{content:"";order:1;flex-basis:100%}
+  .has-burger .menu,.has-burger .burger{order:2}
+  .has-burger #theme{order:3;margin-left:auto}
+}
+@media(forced-colors:active){.burger span,.burger span::before,.burger span::after{background:ButtonText}}
+
 /* Type */
 h1,h2,h3,.brand{font-family:var(--serif);font-weight:700}
 h1{letter-spacing:-.01em}

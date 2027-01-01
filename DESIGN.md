@@ -42,7 +42,7 @@ After sonora.tech, at the owner's request: square corners, thin firm outlines, n
 | Cards have a firm square outline and no fill; colour is on letters and numbers only. The key-number cards are short | Owner's choice. Data bars and rings keep their fill, because the fill is the value |
 | The light theme is pure white with neutral greys, and no colour blending | Owner's choice. Colour is kept for state only; bars and rings use hard edges |
 | The live label is small; on phones it sits by the theme button | It must not outweigh the menu. Its colour stays, owner's choice |
-| On phones the section links wrap and scroll away | All of them are visible without side scrolling |
+| On phones the section links sit behind a three-bar button beside the menu | Owner's choice. The content starts higher and the list is reachable from anywhere |
 | Runtime history is chosen by month, year or date range in one row of lists, with arrows to step; a click on a bar opens that day | Owner asked for calendar selection, day detail and compact filters |
 | Runtime history is one card per step with a bar per day, open by default | Compact, and each step keeps its own scale. Sand marks a slow day |
 | To do and issues starts closed; its bar counts the items and the high priority ones | Owner's choice |

@@ -16,6 +16,32 @@
     label();
   });
 
+  // Phones: the section links move behind a three-bar button beside the page menu.
+  var jump = document.querySelector(".jump"), menu = document.querySelector(".menu");
+  if (jump && menu) {
+    var burger = document.createElement("button"), sheet = jump.cloneNode(true);
+    burger.type = "button";
+    burger.className = "burger";
+    burger.setAttribute("aria-label", "Sections");
+    burger.setAttribute("aria-controls", "sections-sheet");
+    burger.innerHTML = "<span></span>";
+    sheet.className = "sheet";
+    sheet.id = "sections-sheet";
+    var show = function (open) {
+      sheet.hidden = !open;
+      burger.setAttribute("aria-expanded", String(open));
+    };
+    show(false);
+    menu.after(burger, sheet);
+    document.body.classList.add("has-burger");
+    burger.addEventListener("click", function () { show(sheet.hidden); });
+    // Any click elsewhere, a chosen link or Escape closes it.
+    document.addEventListener("click", function (e) { if (!burger.contains(e.target)) show(false); });
+    addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !sheet.hidden) { show(false); burger.focus(); }
+    });
+  }
+
   function key(d) { return d.id || d.querySelector("summary").textContent; }
   var all = Array.from(document.querySelectorAll("details"));
   try {

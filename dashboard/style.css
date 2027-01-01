@@ -34,12 +34,12 @@ p{max-width:68ch;margin:.6rem 0}
 .skip{position:absolute;left:-99rem}
 .skip:focus{position:static;display:inline-block;padding:.7rem 0}
 
-.live{display:inline-flex;align-items:center;gap:.6rem;white-space:nowrap;
-  color:var(--coral);font-size:1.1rem;font-weight:700;letter-spacing:.08em}
+.live{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
+  color:var(--coral);font-size:.75rem;font-weight:700;letter-spacing:.08em}
 .live[hidden]{display:none}
-.live::before{content:"";width:.85rem;height:.85rem;border-radius:50%;background:currentColor;
+.live::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:currentColor;
   animation:pulse 1.8s ease-out infinite}
-@keyframes pulse{from{box-shadow:0 0 0 0 currentColor}70%,to{box-shadow:0 0 0 .75rem transparent}}
+@keyframes pulse{from{box-shadow:0 0 0 0 currentColor}70%,to{box-shadow:0 0 0 .45rem transparent}}
 @media(prefers-reduced-motion:reduce){.live::before{animation:none}}
 
 /* Shell */
@@ -240,10 +240,11 @@ dd{margin:0}
   .top{flex-wrap:wrap;top:-2.5rem;row-gap:0;padding-top:0}
   .brand{flex-basis:100%}
   .top{column-gap:.75rem}
-  .live{gap:.35rem;font-size:.75rem;letter-spacing:.02em}
-  .live::before{width:.65rem;height:.65rem}
+  /* The live label sits with the theme button, away from the menu links. */
+  .live{order:1;margin-left:auto;font-size:.7rem;letter-spacing:.02em}
+  #theme{order:2}
   .menu{gap:1rem}
-  #theme{margin-left:auto}
+  .live[hidden]+.menu+#theme{margin-left:auto}
   .year-row,.scale{grid-template-columns:1fr auto;row-gap:.2rem}
   .year-row{padding:.35rem 0;min-height:2.75rem}
   .year-row .track,.scale .months{grid-column:1/-1}
@@ -277,6 +278,12 @@ table.heat td,table.inputs td{background:none}
 table.heat td.full{color:var(--link);font-weight:700}
 #theme{border-radius:0}
 @media(max-width:36rem){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li:last-child:nth-child(odd){grid-column:1/-1}}
+
+.date{white-space:nowrap}
+.facts .alert{border-color:var(--coral)}
+.facts .alert strong{font-size:1.5rem}
+/* Phones: every section link is visible. Wrapped, the row is too tall to stay on screen. */
+@media(max-width:36rem){.jump{position:static;flex-wrap:wrap;column-gap:1.2rem;overflow:visible}}
 
 /* Type */
 h1,h2,h3,.brand{font-family:var(--serif);font-weight:700}

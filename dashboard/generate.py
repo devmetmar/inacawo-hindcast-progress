@@ -559,7 +559,7 @@ def _forecast(present: int, expected: int, plan: dict) -> str:
     else:
         against = "on the target date"
     return (
-        f'<h1>The hindcast should finish on {_day(plan["eta"])}, {against}</h1>'
+        f'<h1>The hindcast should finish on <span class="date">{_day(plan["eta"])}</span>, {against}</h1>'
         f'<p class="lead">{counted} The forecast assumes the current pace holds and input data arrives in time.</p>'
     )
 
@@ -699,7 +699,10 @@ def _progress_facts(live: dict, plan: dict, running: list[dict], years: dict, le
     if plan:
         need = f'finishing by {_day(plan["finish_by"])} takes {plan["need"]}' if plan["need"] else "the target date has passed"
         slow = bool(plan["need"]) and plan["rate"] < plan["need"]
-        items.append(("Days simulated per 24 hours", f'{plan["rate"]}', need, slow))
+        value = f'{plan["rate"]}'
+        if slow:
+            value, need = f'{value} of {plan["need"]}', f'needed to finish by {_day(plan["finish_by"])}'
+        items.append(("Days simulated per 24 hours", value, need, slow))
     supply = _supply(live)
     if supply:
         items.append(("Days prepared ahead of the model", f'{supply["ahead"]}', _ahead_note(supply["ahead"], rate), supply["ahead"] < rate))
@@ -923,16 +926,22 @@ def _task_line(name: str, task: dict) -> str:
 
 def _job_row(name: str, tasks: list[dict], waiting: int) -> str:
     """One step: what it does, which days it is on and how far it is."""
-    if len(tasks) > 1 and not any(t.get("total") for t in tasks):
+    # A task with no day and no counter has nothing to list beyond how long it has run.
+    shown = [t for t in tasks if t.get("day") or t.get("total")]
+    if not shown:
+        detail = ""
+    elif len(shown) > 1 and not any(t.get("total") for t in shown):
         # Array tasks without a counter: one line for the whole span of days.
-        days = sorted(t["day"] for t in tasks if t.get("day"))
-        span = f"{_day(days[0])} to {_day(days[-1])}" if days else f"{len(tasks)} tasks, day not reported yet"
-        longest = _duration(max(t["elapsed"] for t in tasks))
+        days = sorted(t["day"] for t in shown)
+        span = f"{_day(days[0])} to {_day(days[-1])}"
+        longest = _duration(max(t["elapsed"] for t in shown))
         detail = f'<li><b class="span">{_esc(span)}</b><span class="muted">longest {longest}</span></li>'
     else:
-        detail = "".join(_task_line(name, task) for task in tasks)
+        detail = "".join(_task_line(name, task) for task in shown)
     queued = f", {waiting} waiting" if waiting else ""
     count = f"{len(tasks)} running{queued}" if tasks else f"{waiting} waiting"
+    if tasks and not shown:
+        count += f", {_duration(max(t['elapsed'] for t in tasks))}"
     does = _DOES.get(name) or _DOES.get(name.split("-")[0], "")
     tasks_html = f'<ul class="tasks">{detail}</ul>' if detail else ""
     return (

@@ -41,6 +41,8 @@ After sonora.tech, at the owner's request: square corners, thin firm outlines, n
 | The menu stays at the top while scrolling | Owner's choice. On phones only the menu row stays, so content keeps the screen |
 | Cards have a firm square outline and no fill; colour is on letters and numbers only. The key-number cards are short | Owner's choice. Data bars and rings keep their fill, because the fill is the value |
 | The light theme is pure white with neutral greys, and no colour blending | Owner's choice. Colour is kept for state only; bars and rings use hard edges |
+| The live label is small; on phones it sits by the theme button | It must not outweigh the menu. Its colour stays, owner's choice |
+| On phones the section links wrap and scroll away | All of them are visible without side scrolling |
 | Light by default, with a dark switch | Owner's choice. Light suits meetings and printing; dark is there for reading next to terminals |
 | One looping motion: the heartbeat on the NEAR REALTIME dot. A still coral dot marks a step with running jobs | Owner's choice, kept over the anti-slop rule against endless pulses. The dot shows only while the data is under 90 minutes old, and stays still for reduced motion |
 | Status opens with four rings (the steps), day lanes for the running year, a table of percentages for the others | Owner asked for a picture of progress across download, prep, model run and post-processing |

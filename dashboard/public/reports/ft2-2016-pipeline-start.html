@@ -292,6 +292,119 @@ table.heat td.full{color:var(--link);font-weight:700}
 /* Phones: every section link is visible. Wrapped, the row is too tall to stay on screen. */
 @media(max-width:36rem){.jump{position:static;flex-wrap:wrap;column-gap:1.2rem;overflow:visible}}
 
+.picks{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.picks[hidden],span.step[hidden]{display:none}
+span.step{display:flex;align-items:center;gap:.25rem}
+.picks select,.picks input,.picks button{min-height:2.5rem;padding:0 .5rem;font:inherit;font-size:.85rem;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:0}
+.picks button{min-width:2.5rem;font-size:1.2rem}
+.picks button:disabled{opacity:.4}
+.picks select:hover,.picks button:hover:enabled{border-color:var(--muted)}
+#rt-note:empty,#rt-tiles:empty,#rt-cards:empty{display:none}
+.rt-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.5rem;margin:.5rem 0 0;padding:0;list-style:none}
+.rt-cards li{padding:.5rem .65rem;border:var(--card);line-height:1.35}
+.rt-cards h3{margin:0;font-size:1rem}
+.rt-cards strong{font:600 1.15rem var(--mono);color:var(--link)}
+.rt-cards .muted{font-size:.78rem}
+.rt-cards svg{display:block;width:100%;height:3.5rem;margin-top:.35rem;border-bottom:1px solid var(--muted)}
+.rt-cards .bar{fill:var(--sea)}
+.rt-cards .slow .bar{fill:var(--sand)}
+.rt-cards .hit{fill:transparent}
+.rt-cards g:hover .hit{fill:var(--empty)}
+.rt-cards line{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.rt-cards .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.7rem}
+.rt-cards dl{display:flex;justify-content:space-between;gap:.5rem;margin:.25rem 0 0}
+.rt-cards dt{font-size:.7rem}
+.rt-cards dd{font:600 .82rem var(--mono)}
+table.runtime{font-size:.8rem}
+table.runtime th,table.runtime td{text-align:right;white-space:nowrap;padding:.15rem .5rem}
+table.runtime th:first-child{text-align:left}
+table.runtime thead th{position:sticky;top:0;background:var(--bg)}
+#runtime .table-wrap{max-height:20rem;overflow:auto}
+.rt-cards.wide{grid-template-columns:minmax(0,1fr)}
+.rt-cards svg{cursor:pointer}
+table.runtime th button{min-height:1.75rem;padding:0;font:inherit;font-weight:600;color:var(--link);background:none;border:0;
+  text-decoration:underline;text-underline-offset:.2em}
+dialog{width:min(32rem,calc(100vw - 1.5rem));max-height:calc(100vh - 1.5rem);overflow:auto;padding:1rem 1.1rem;
+  color:var(--ink);background:var(--bg);border:var(--card)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h3{margin:0 0 .5rem}
+.seg{display:flex;flex-wrap:wrap;margin-top:.75rem}
+.seg button{min-height:2.75rem;margin-right:-1px;padding:0 .7rem;font:inherit;font-size:.85rem;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line)}
+.seg button:disabled{color:var(--muted);opacity:.4}
+dialog tr.step>th{padding-left:1.25rem;font-weight:400;color:var(--muted)}
+dialog tr.group>*{font-weight:700}
+dialog td.slow{color:var(--sand);font-weight:700}
+@media(max-width:36rem){span.step{width:100%}#rt-when{flex:1}span#rt-range{flex-wrap:wrap}
+  #rt-range input{flex:1;min-width:0}#rt-last{width:100%}}
+@media(forced-colors:active){.rt-cards svg{forced-color-adjust:none}}
+
+/* Anything that opens: an outlined bar, a boxed plus or minus, and the word for what a click does. */
+summary{display:flex;align-items:center;gap:.65rem;margin:.4rem 0;padding:.4rem .75rem;list-style:none;
+  font-weight:650;color:var(--link);border:1.5px solid var(--link)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";flex:none;width:1.35rem;height:1.35rem;font:600 1.1rem/1.2rem var(--mono);text-align:center;
+  border:1.5px solid currentColor}
+summary::after{content:"Show";margin-left:auto;font-size:.8rem;text-decoration:underline;text-underline-offset:.2em}
+details[open]>summary{background:var(--soft)}
+details[open]>summary::before{content:"\2212"}
+details[open]>summary::after{content:"Hide"}
+summary:hover{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+/* Year rows are a grid of figures, so they take the outline and the sign, without the word. */
+details.year>summary,details.group>summary{padding:.4rem .5rem;color:var(--ink);border-color:var(--muted);font-weight:400}
+summary.row>span{white-space:nowrap}
+summary.row::before{width:1rem;height:1.15rem;line-height:1rem;color:var(--link)}
+summary.row::after{content:none}
+.row.head{padding-inline:calc(.5rem + 1.5px)}
+
+/* Pipeline and running jobs: kept short. The other years scroll under their headings. */
+#pipeline,.side .panel{padding:.7rem .9rem}
+#pipeline p{margin:.2rem 0}
+#pipeline h2,.side h2{margin-bottom:.25rem}
+#pipeline h3{margin:.6rem 0 .2rem}
+#pipeline .flow{margin-top:.5rem}
+#pipeline .flow li{gap:.1rem;line-height:1.3;font-size:.85rem}
+#pipeline .flow li+li::before{top:1.3rem}
+#pipeline .ring{width:4.25rem;height:4.25rem}
+#pipeline .ring>span{font-size:.95rem}
+#pipeline .lanes li{padding:.1rem 0;font-size:.85rem;line-height:1.3}
+#pipeline .lanes .strip{height:.9rem}
+.others{max-height:9.5rem;overflow:auto}
+.others thead th{position:sticky;top:0;background:var(--bg)}
+#pipeline .others th,#pipeline .others td{padding-block:.1rem;font-size:.85rem}
+.side .jobs>li{padding:.35rem 0}
+.side .jobs p,.side .jobs .muted{line-height:1.35;font-size:.82rem}
+.side .jobs p{margin:0 0 .15rem}
+.side .jobs h3,.side .job-head h3{font-size:1rem}
+@media(max-width:64rem){.side>div{max-height:24rem;overflow-y:auto}}
+@media(max-width:36rem){#pipeline .others th,#pipeline .others td{padding-inline:.2rem;font-size:.75rem}}
+
+.burger,.sheet{display:none}
+@media(max-width:36rem){
+  .has-burger .jump{display:none}
+  .burger{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;color:var(--ink);background:none;
+    border:0}
+  .burger span,.burger span::before,.burger span::after{display:block;width:1.15rem;height:2px;background:currentColor}
+  .burger span{position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{top:-.35rem}
+  .burger span::after{top:.35rem}
+  .burger[aria-expanded=true]{background:var(--soft)}
+  .sheet:not([hidden]){display:grid;grid-template-columns:1fr 1fr;position:absolute;top:100%;left:0;right:0;
+    max-height:70vh;overflow-y:auto;background:var(--bg);border:1.5px solid var(--muted)}
+  .sheet a{display:flex;align-items:center;min-height:2.75rem;padding:0 .9rem;text-decoration:none;
+    border-bottom:1px solid var(--line)}
+  /* The live label moves up beside the name, to leave the menu row for the button. */
+  .has-burger .brand{flex:0 0 auto;font-size:1.1rem;white-space:nowrap}
+  .has-burger .logo{width:2rem;height:2rem;margin-right:.4rem}
+  .has-burger .live{order:0}
+  .has-burger .top::after{content:"";order:1;flex-basis:100%}
+  .has-burger .menu,.has-burger .burger{order:2}
+  .has-burger #theme{order:3;margin-left:auto}
+}
+@media(forced-colors:active){.burger span,.burger span::before,.burger span::after{background:ButtonText}}
+
 /* Type */
 h1,h2,h3,.brand{font-family:var(--serif);font-weight:700}
 h1{letter-spacing:-.01em}
@@ -356,6 +469,32 @@ h3{font-size:1.15rem}
     label();
   });
 
+  // Phones: the section links move behind a three-bar button beside the page menu.
+  var jump = document.querySelector(".jump"), menu = document.querySelector(".menu");
+  if (jump && menu) {
+    var burger = document.createElement("button"), sheet = jump.cloneNode(true);
+    burger.type = "button";
+    burger.className = "burger";
+    burger.setAttribute("aria-label", "Sections");
+    burger.setAttribute("aria-controls", "sections-sheet");
+    burger.innerHTML = "<span></span>";
+    sheet.className = "sheet";
+    sheet.id = "sections-sheet";
+    var show = function (open) {
+      sheet.hidden = !open;
+      burger.setAttribute("aria-expanded", String(open));
+    };
+    show(false);
+    menu.after(burger, sheet);
+    document.body.classList.add("has-burger");
+    burger.addEventListener("click", function () { show(sheet.hidden); });
+    // Any click elsewhere, a chosen link or Escape closes it.
+    document.addEventListener("click", function (e) { if (!burger.contains(e.target)) show(false); });
+    addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !sheet.hidden) { show(false); burger.focus(); }
+    });
+  }
+
   function key(d) { return d.id || d.querySelector("summary").textContent; }
   var all = Array.from(document.querySelectorAll("details"));
   try {
@@ -382,7 +521,7 @@ h3{font-size:1.15rem}
     }).sort().pop() || "";
   }
   // Not while the tab is hidden or text is selected for copying.
-  function busy() { return document.hidden || !getSelection().isCollapsed; }
+  function busy() { return document.hidden || !getSelection().isCollapsed || !!document.querySelector("dialog[open]"); }
   function check() {
     if (!document.body.dataset.reload || checking || busy()) return;
     checking = true;
@@ -395,6 +534,7 @@ h3{font-size:1.15rem}
           sessionStorage.setItem("open", JSON.stringify({page: location.pathname,
             open: all.filter(function (d) { return d.open; }).map(key)}));
         } catch (e) {}
+        try { sessionStorage.setItem("runtime-keep", "1"); } catch (e) {}
         location.reload();
       })
       .catch(function () {})

@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T23:10:04+00:00",
+ "checked_at": "2027-01-01T23:15:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -47,15 +47,15 @@
    "ERA5 pressure": 366,
    "ERA5 waves": 366,
    "GLORYS": 366,
-   "WPS real": 267,
+   "WPS real": 269,
    "SWAN boundary": 366,
    "ROMS forcing": 217
   },
   "2021": {
    "days": 365,
-   "ERA5 surface": 252,
+   "ERA5 surface": 254,
    "ERA5 pressure": 204,
-   "ERA5 waves": 291,
+   "ERA5 waves": 292,
    "GLORYS": 365,
    "WPS real": 0,
    "SWAN boundary": 1,
@@ -198,7 +198,7 @@
    "running": 1
   },
   "run_real": {
-   "pending": 99,
+   "pending": 97,
    "running": 2
   },
   "y2016": {
@@ -208,102 +208,102 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 1309,
+   "elapsed": 1610,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-09-29",
-   "done": 19.5,
+   "done": 24,
    "total": 24
   },
   {
    "name": "forcing_days",
-   "elapsed": 451,
+   "elapsed": 752,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 470,
+   "elapsed": 771,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 472,
+   "elapsed": 773,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 512,
+   "elapsed": 813,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 550,
+   "elapsed": 851,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 553,
+   "elapsed": 854,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 588,
+   "elapsed": 889,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 640,
+   "elapsed": 941,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "postR2d_days",
-   "elapsed": 1335,
+   "elapsed": 1636,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-09-28",
-   "done": 13,
+   "done": 16,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 1334,
+   "elapsed": 1635,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-09-28",
-   "done": 4,
+   "done": 5,
    "total": 8
   },
   {
    "name": "prep_2016",
-   "elapsed": 49635,
+   "elapsed": 49936,
    "limit": 1209600,
    "nodes": 1
   },
   {
    "name": "run_real",
-   "elapsed": 184,
+   "elapsed": 175,
    "limit": 28800,
    "nodes": 1,
-   "day": "2020-09-23"
+   "day": "2020-09-25"
   },
   {
    "name": "run_real",
-   "elapsed": 71,
+   "elapsed": 61,
    "limit": 28800,
    "nodes": 1,
-   "day": "2020-09-24"
+   "day": "2020-09-26"
   },
   {
    "name": "y2016",
-   "elapsed": 327219,
+   "elapsed": 327520,
    "limit": 1814400,
    "nodes": 1
   }
@@ -349,8 +349,8 @@
    "01-01 21:43 kick roms-gcawo 20161127 partition=HDCAST",
    "01-01 21:43 kick roms-gcawo 20161128 partition=HDCAST",
    "01-01 21:43 kick roms-gcawo 20161129 partition=HDCAST",
-   "01-01 23:05 first WPS gap 20170101; fill full year (no HDCST wait)",
-   "01-01 23:05 year fill 20160101..20170101 (no HDCST wait)"
+   "01-01 23:10 first WPS gap 20170101; fill full year (no HDCST wait)",
+   "01-01 23:10 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "01-01 01:31 2019 swan finished rc=0",

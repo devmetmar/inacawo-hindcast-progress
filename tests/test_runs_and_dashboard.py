@@ -100,3 +100,13 @@ def test_completed_job_not_automatic_acceptance() -> None:
     from lib.tracking import is_year_fully_complete
 
     assert is_year_fully_complete(period, store.project) != "YES"
+
+
+def test_2016_forcing_job_is_listed_as_an_orchestrator() -> None:
+    gen = _load_generate()
+    live = {
+        "jobs": [{"name": "prep_2016", "elapsed": 600, "nodes": 1}],
+        "queue": {"prep_2016": {"running": 1}},
+        "inputs": {},
+    }
+    assert "Forcing 2016 orchestrator (10 min)" in gen._jobs_section(live)

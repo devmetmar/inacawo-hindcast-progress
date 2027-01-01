@@ -837,6 +837,7 @@ _JOBS = {
     "HDCST-FT": "Coupled model run",
     "y2016": "Hindcast 2016 orchestrator",
     "y2016pre": "Forcing 2016 orchestrator",
+    "prep_2016": "Forcing 2016 orchestrator",
     "forcing_days": "ROMS forcing",
     "forcing_parallel": "Ocean boundary forcing",
     "run_ungrib": "WPS ungrib",
@@ -866,6 +867,7 @@ _DOES = {
     "HDCST-FT": "WRF atmosphere, ROMS ocean and SWAN waves run together for one day.",
     "y2016": "Submits the 2016 model days one after another.",
     "y2016pre": "Keeps the 2016 inputs prepared ahead of the model.",
+    "prep_2016": "Keeps the 2016 inputs prepared ahead of the model.",
     "forcing_parallel": "Builds initial and boundary ocean files from the GLORYS reanalysis.",
     "forcing_days": "Builds ocean forcing files for the model grid.",
     "run_ungrib": "Unpacks ERA5 GRIB files for the weather preprocessor.",
@@ -937,7 +939,7 @@ def _jobs_section(live: dict) -> str:
     by_name: dict = {}
     helpers = []
     for job in live["jobs"]:
-        if job["name"].startswith("y2016"):  # they only submit other jobs
+        if job["name"].startswith(("y2016", "prep_2016")):  # they only submit other jobs
             helpers.append(f'{_job_step(job["name"])} ({_duration(job["elapsed"])})')
         else:
             by_name.setdefault(job["name"], []).append(job)

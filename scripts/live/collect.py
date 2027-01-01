@@ -17,6 +17,8 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import runtime
+
 ROOT = Path(__file__).resolve().parents[2]
 INPUT = os.environ.get("CAWO_INPUT", "")
 POST = os.environ.get("CAWO_POST", "")
@@ -379,6 +381,7 @@ def main() -> int:
         "days_last_24h": recent,
         "logs": recent_logs(),
     }
+    changed = runtime.update(INPUT, POST, YEARS) or changed
     path = ROOT / "data" / "live" / "status.json"
     old = read(path)
     stamp = old.pop("checked_at", None)

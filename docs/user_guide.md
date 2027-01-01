@@ -46,14 +46,14 @@ python scripts/log_activity.py \
 
 ## Interpreting the dashboard
 
-- **NEAR REALTIME** in the header shows while the collected data is under 90 minutes old. Data is collected about every 15 minutes, and open pages reload when newer data is published.
+- **NEAR REALTIME** in the header shows while the collected data is under 90 minutes old. Data is collected about every 5 minutes, and open pages reload when newer data is published.
 - **Days prepared ahead**: days after the model's current position whose WPS, SWAN and ROMS inputs are all in place.
 - **Waiting for post**: model days not yet post-processed.
 - **Pipeline rings**: share of days in 2016 to 2026 through each step (download, prep, model run, post-processing). These totals differ from the Progress headline, which also counts 2015.
 - **What is running**: one block per Slurm step, plus the input download. Model progress is counted in simulated hours, post-processing in files written. "About N min left" is a rough guess from the speed so far.
 - **Year status on the Progress page**: "all 365 days" means all output files exist. "ready to run" means every input day is ready. "input 52% ready" appears once at least 5% of input days are ready; below that the year reads "not started".
 - **Day counts**: days that have all four products. Historical years count CLS output. From 2015 a day counts if the internal hindcast or the CLS (cawohdcst) output has it.
-- Day counts come from `day_presence_YYYY.json` when present, otherwise from the latest `inventory_scan_*.json`. From 2016 the publisher recounts them about every 15 minutes.
+- Day counts come from `day_presence_YYYY.json` when present, otherwise from the latest `inventory_scan_*.json`. From 2016 the publisher recounts them about every 5 minutes.
 - **Year status**: Running, Blocked and Failed follow the period's `execution_status`. "Files present" and "Partial" follow the day counts. "Verified" and "Accepted" appear only when the period records them.
 - **Troubleshooting record** comes from `data/troubleshooting.yaml`. Add an entry (date, area, problem, fix, status) for each new problem.
 - **Automatic updates** come from `scripts/live/publish.sh`, run by cron from a dedicated clone. It counts input and output days (`scripts/live/collect.py`), rebuilds the page and pushes with its own deploy key. It also records how far each year is through the four steps and what each running job is working on (dates, counts, elapsed time and node count only), and publishes the last progress lines of three pipeline logs, with paths and machine names hidden. Log: `$WORK_BASE/logs/live_dashboard.log`. Remove the cron line to stop it.

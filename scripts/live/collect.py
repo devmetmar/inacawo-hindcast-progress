@@ -259,10 +259,27 @@ def model_progress(folder: str, log: str) -> dict:
     return {"day": iso_day(found[1]), "done": max(0, min(24, round(hours, 1))), "total": 24}
 
 
+def model_log(folder: str, output: str) -> str:
+    """The file holding the ocean time steps of a coupled run.
+
+    Newer job scripts write one log per node in model_logs_<job>_<restart>/, and
+    the ocean's first rank is on the first host of hostfile.<job>. Older runs
+    keep everything in the Slurm output file.
+    """
+    job = re.search(r"log_run_(\d+)\.out$", output)
+    if job:
+        logs = Path(folder).glob(f"model_logs_{job[1]}_*")
+        newest = max(logs, key=lambda p: int(p.name.rsplit("_", 1)[1]), default=None)
+        host = read_start(f"{folder}/hostfile.{job[1]}", 200).split()
+        if newest and host:
+            return str(newest / f"{host[0]}.out")
+    return output
+
+
 def job_progress(name: str, folder: str, output: str) -> dict:
     """The day a job works on and, where it can be counted, how far it is."""
     if name.startswith("HDCST"):
-        return model_progress(folder, read_end(output))
+        return model_progress(folder, read_end(model_log(folder, output)))
     if name in POST_PRODUCT:
         product = POST_PRODUCT[name]
         written = re.findall(rf"/{product}/f(\d{{8}})/", read_end(output, 200_000))

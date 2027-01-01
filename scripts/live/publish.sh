@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Collect, rebuild and push the dashboard from a dedicated clone. Run from cron.
 #   */5 * * * * $HOME/inacawo-dashboard-live/scripts/live/publish.sh
-# Pushes at most once per MIN_PUSH_S (GitHub Pages allows about 10 builds an hour).
+# Pushes on every 5-minute run. MIN_PUSH_S only stops back-to-back pushes. This can\n# reach 12 an hour; GitHub Pages' soft limit for branch builds is about 10.
 # --dry-run collects and builds, then shows what would be committed.
 set -euo pipefail
 export PATH="/usr/bin:/bin:${PATH:-}"
@@ -9,7 +9,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 WORK_BASE="${WORK_BASE:-$HOME/inacawo-iht}"
 KEY="${IHT_BOT_KEY:-$HOME/.ssh/inacawo_dashboard_bot}"
 PY="${IHT_LIVE_PYTHON:-$HOME/inacawo-deps/miniforge3/envs/hindcast/bin/python3}"
-MIN_PUSH_S="${MIN_PUSH_S:-590}"
+MIN_PUSH_S="${MIN_PUSH_S:-240}"
 LOG="${WORK_BASE}/logs/live_dashboard.log"
 DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
 

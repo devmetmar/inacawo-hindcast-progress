@@ -89,7 +89,7 @@ def _page(title: str, body: str, current: str, foot: str = "", base: str = "", r
     # since: when the data was collected. page.js shows the badge only while that is recent.
     badge = (
         f'<span class="live" data-since="{_esc(since)}" hidden'
-        ' title="Updates by itself; data is collected about every 15 minutes">NEAR REALTIME</span>'
+        ' title="Updates by itself; data is collected about every 5 minutes">NEAR REALTIME</span>'
         if since else ""
     )
     return (
@@ -1135,7 +1135,7 @@ Simulated means the output files exist. It does not mean they are verified or ac
     )
     pipeline = _pipeline_section(live)
     technical = f"""<div class="title"><h1>Pipeline status</h1>
-<p class="muted">Updated {updated}. Counts and jobs are collected about every 15 minutes; tasks, issues and reports are kept by hand.</p></div>
+<p class="muted">Updated {updated}. Counts and jobs are collected about every 5 minutes; tasks, issues and reports are kept by hand.</p></div>
 {_status_tiles(live, running)}
 <nav class="jump" aria-label="Sections">{{jump}}</nav>
 <div class="{"cols level" if pipeline else "one"}"><div>{pipeline}</div><div class="side"><div tabindex="0" role="region" aria-label="Running jobs and tasks">

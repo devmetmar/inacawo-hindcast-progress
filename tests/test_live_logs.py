@@ -38,6 +38,15 @@ def test_model_progress_counts_hours_from_noon_of_the_run_day():
     assert got == {"day": "2016-07-18", "done": 20.0, "total": 24}
 
 
+def test_model_log_is_the_first_host_of_the_latest_attempt(tmp_path):
+    output = str(tmp_path / "log_run_42.out")
+    assert collect.model_log(str(tmp_path), output) == output  # older job script
+    (tmp_path / "hostfile.42").write_text("node7\nnode8\n")
+    for attempt in (0, 1):
+        (tmp_path / f"model_logs_42_{attempt}").mkdir()
+    assert collect.model_log(str(tmp_path), output) == str(tmp_path / "model_logs_42_1" / "node7.out")
+
+
 def test_slurm_durations_are_read_in_seconds():
     assert collect.seconds("26:43") == 1603
     assert collect.seconds("2-01:31:08") == 178268

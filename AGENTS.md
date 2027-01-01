@@ -20,4 +20,4 @@ What the owner has chosen over the skill's defaults is recorded in DESIGN.md (th
 - "Files present" or "Simulated" never means verified or accepted.
 - Run `python scripts/validate_data.py` and `pytest -q` before committing.
 - CI runs Python 3.11, the server's environment is newer. Check syntax with `/usr/bin/python3.11 -m py_compile` on changed Python files.
-- Run `git pull --rebase` first: the publisher pushes about every 15 minutes.
+- Run `git pull --rebase` first: the publisher pushes about every 5 minutes.

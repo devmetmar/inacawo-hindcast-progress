@@ -62,7 +62,6 @@ python scripts/log_activity.py \
 - **Tasks in progress** and **To do and issues** follow task and issue `status`; the model day comes from the orchestrator log.
 - Dataset records, workflow stages, metrics and saved HPC snapshots are not on the pages; the Status page shows the live jobs instead. Read them in `data/` or run `python scripts/compute_progress.py`.
 
-- A warning appears at the top of both pages from 24 hours before 2016 runs out, unless a Slurm job named `y2017` (or `y2017_2026`) is running or queued. Input fillers with `pre` in the name do not count. The matching issue record is resolved by hand.
 
 ## Registering a dataset
 

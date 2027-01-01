@@ -1096,6 +1096,42 @@ def _report_links(reports: list[dict], newest: int = 5) -> str:
     return f'<ul class="items reports">{"".join(items[:newest])}</ul>{older}'
 
 
+_RUNTIME = ROOT / "data" / "live" / "runtime.json"
+
+
+def _runtime_section(live: dict) -> str:
+    """Run time of every step per day. Open by default; runtime.js loads the numbers when opened."""
+    if not _RUNTIME.is_file():
+        return ""
+    # The model month being simulated now, which the section opens on.
+    month = max((c.get("day", "")[:7] for c in (live.get("current") or {}).values()), default="")
+    return """<section id="runtime"><h2>Runtime history</h2>
+<details open id="runtime-history" data-month=\"""" + _esc(month) + """\"><summary>Run time per day and step</summary>
+<div class="picks" id="rt-picks" hidden>
+<select id="rt-process" aria-label="Process"></select>
+<select id="rt-mode" aria-label="Period type"></select>
+<span class="step" id="rt-step"><button type="button" id="rt-back" aria-label="Earlier">\u2039</button>
+<select id="rt-when" aria-label="Period"></select><button type="button" id="rt-on" aria-label="Later">\u203a</button></span>
+<span class="step" id="rt-range"><input type="date" id="rt-from" aria-label="From date"><span class="muted">to</span>
+<input type="date" id="rt-to" aria-label="To date"><select id="rt-last" aria-label="Recent days"></select></span></div>
+<p class="muted" id="rt-note" role="status">Loading needs JavaScript. The numbers are also in <a href="runtime.json">runtime.json</a>.</p>
+<ul class="facts" id="rt-tiles"></ul>
+<ul class="rt-cards" id="rt-cards"></ul>
+<p class="muted">One bar per day; click one for that day. Each chart has its own scale. The line is the median; <span class="key" style="background:var(--sand)"></span>marks
+a day more than 25% above it.</p>
+<details><summary>Daily table</summary>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Run time table"><table class="runtime" id="rt-table"></table></div></details>
+<p class="muted">Job run time, without waiting in the queue. Steps run side by side, so a total is more than the time on the clock.
+Download is the time spent writing the input files. Prep jobs of a few seconds may have found their files already there.
+A sum is given only when all its steps have a record. Job records start in late November 2026.</p></details>
+<dialog id="rt-day" aria-labelledby="rt-day-title"><h3 id="rt-day-title"></h3>
+<table class="runtime"><thead><tr><th scope="col">Step</th><th scope="col">This day</th><th scope="col">Median</th>
+<th scope="col">Diff.</th></tr></thead><tbody id="rt-day-body"></tbody></table>
+<div class="seg"><button type="button" id="rt-prev">Previous day</button><button type="button" id="rt-next">Next day</button>
+<button type="button" id="rt-close">Close</button></div></dialog></section>
+<script src="runtime.js" defer></script>"""
+
+
 def render(store: TrackingStore, progress: dict, catalog: dict | None = None) -> dict[str, str]:
     """Page name to HTML: Progress for everyone, Status (technical.html) for the team."""
     catalog = catalog or build_catalog_view(store)
@@ -1129,7 +1165,7 @@ Simulated means the output files exist. It does not mean they are verified or ac
 <p>Select a year to see its missing dates. Issues, logs, input data and reports are on the <a href="technical.html">Status page</a>.</p>"""
 
     sections = (
-        ("pipeline", "Pipeline"), ("jobs", "Jobs"), ("running", "Tasks"), ("open", "Issues"),
+        ("pipeline", "Pipeline"), ("jobs", "Jobs"), ("running", "Tasks"), ("runtime", "Runtime"), ("open", "Issues"),
         ("troubleshooting", "Troubleshooting"), ("queue", "Queue"), ("logs", "Logs"), ("inputs", "Inputs"),
         ("years", "Output"), ("reports", "Reports"),
     )
@@ -1141,6 +1177,7 @@ Simulated means the output files exist. It does not mean they are verified or ac
 <div class="{"cols level" if pipeline else "one"}"><div>{pipeline}</div><div class="side"><div tabindex="0" role="region" aria-label="Running jobs and tasks">
 {_jobs_section(live)}
 <section id="running" class="panel"><h2>Tasks in progress</h2><ul class="items">{_running_items(running, str(progress["generated_at"]), live)}</ul></section></div></div></div>
+{_runtime_section(live)}
 <div class="cols even"><section id="open"><h2>To do and issues</h2><ul class="items">{open_items}</ul></section>
 {_troubleshooting()}</div>
 {_queue_section(live)}
@@ -1175,6 +1212,9 @@ def main() -> int:
     pages = render(store, progress)
     for name, page in pages.items():
         (out_dir / name).write_text(page, encoding="utf-8")
+    if _RUNTIME.is_file():
+        (out_dir / "runtime.json").write_bytes(_RUNTIME.read_bytes())
+        (out_dir / "runtime.js").write_bytes((ROOT / "dashboard" / "runtime.js").read_bytes())
     # Report pages are generated output: drop ones whose source was removed.
     for stale in report_dir.glob("*.html"):
         stale.unlink()

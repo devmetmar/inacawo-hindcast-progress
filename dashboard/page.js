@@ -42,7 +42,7 @@
     }).sort().pop() || "";
   }
   // Not while the tab is hidden or text is selected for copying.
-  function busy() { return document.hidden || !getSelection().isCollapsed; }
+  function busy() { return document.hidden || !getSelection().isCollapsed || !!document.querySelector("dialog[open]"); }
   function check() {
     if (!document.body.dataset.reload || checking || busy()) return;
     checking = true;
@@ -55,6 +55,7 @@
           sessionStorage.setItem("open", JSON.stringify({page: location.pathname,
             open: all.filter(function (d) { return d.open; }).map(key)}));
         } catch (e) {}
+        try { sessionStorage.setItem("runtime-keep", "1"); } catch (e) {}
         location.reload();
       })
       .catch(function () {})

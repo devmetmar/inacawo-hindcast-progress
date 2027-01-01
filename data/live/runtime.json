@@ -1940,7 +1940,7 @@
  "2020-05-16": {"download":467,"metgrid":163,"real":307,"swan":4,"ungrib":5},
  "2020-05-17": {"download":253,"metgrid":158,"real":310,"swan":4,"ungrib":5},
  "2020-05-18": {"download":606,"metgrid":165,"real":310,"swan":4,"ungrib":5},
- "2020-05-19": {"download":195,"metgrid":165,"swan":4,"ungrib":5},
+ "2020-05-19": {"download":195,"metgrid":165,"real":378,"swan":4,"ungrib":5},
  "2020-05-20": {"download":224,"metgrid":161,"swan":4,"ungrib":5},
  "2020-05-21": {"download":350,"metgrid":151,"swan":4,"ungrib":5},
  "2020-05-22": {"download":218,"metgrid":165,"swan":4,"ungrib":6},

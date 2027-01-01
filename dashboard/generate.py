@@ -803,7 +803,7 @@ def _pipeline_section(live: dict) -> str:
         )
         rows += f'<tr><th scope="row">{year}</th>{cells}</tr>'
     return html + (
-        f'<h3>Other years</h3><div class="table-wrap"><table class="heat"><thead><tr><th scope="col">Year</th>{head}'
+        f'<h3>Other years</h3><div class="table-wrap others" tabindex="0" role="region" aria-label="Progress of the other years"><table class="heat"><thead><tr><th scope="col">Year</th>{head}'
         f"</tr></thead><tbody>{rows}</tbody></table></div></section>"
     )
 
@@ -1132,6 +1132,12 @@ A sum is given only when all its steps have a record. Job records start in late 
 <script src="runtime.js" defer></script>"""
 
 
+def _open_summary(items: str) -> str:
+    """What the closed list holds, so that a high priority item is not missed."""
+    total, high = items.count("<li"), items.count(">High<")
+    return f'{total} {"item" if total == 1 else "items"}' + (f", {high} high priority" if high else "")
+
+
 def render(store: TrackingStore, progress: dict, catalog: dict | None = None) -> dict[str, str]:
     """Page name to HTML: Progress for everyone, Status (technical.html) for the team."""
     catalog = catalog or build_catalog_view(store)
@@ -1178,7 +1184,7 @@ Simulated means the output files exist. It does not mean they are verified or ac
 {_jobs_section(live)}
 <section id="running" class="panel"><h2>Tasks in progress</h2><ul class="items">{_running_items(running, str(progress["generated_at"]), live)}</ul></section></div></div></div>
 {_runtime_section(live)}
-<div class="cols even"><section id="open"><h2>To do and issues</h2><ul class="items">{open_items}</ul></section>
+<div class="cols even"><section id="open"><h2>To do and issues</h2><details><summary>{_open_summary(open_items)}</summary><ul class="items">{open_items}</ul></details></section>
 {_troubleshooting()}</div>
 {_queue_section(live)}
 {_log_section(live)}

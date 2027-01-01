@@ -45,6 +45,8 @@ After sonora.tech, at the owner's request: square corners, thin firm outlines, n
 | On phones the section links wrap and scroll away | All of them are visible without side scrolling |
 | Runtime history is chosen by month, year or date range in one row of lists, with arrows to step; a click on a bar opens that day | Owner asked for calendar selection, day detail and compact filters |
 | Runtime history is one card per step with a bar per day, open by default | Compact, and each step keeps its own scale. Sand marks a slow day |
+| To do and issues starts closed; its bar counts the items and the high priority ones | Owner's choice |
+| Pipeline and running jobs are compact; other years and long job lists scroll | Owner asked for a shorter top block |
 | Light by default, with a dark switch | Owner's choice. Light suits meetings and printing; dark is there for reading next to terminals |
 | One looping motion: the heartbeat on the NEAR REALTIME dot. A still coral dot marks a step with running jobs | Owner's choice, kept over the anti-slop rule against endless pulses. The dot shows only while the data is under 90 minutes old, and stays still for reduced motion |
 | Status opens with four rings (the steps), day lanes for the running year, a table of percentages for the others | Owner asked for a picture of progress across download, prep, model run and post-processing |

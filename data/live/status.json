@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T05:45:05+00:00",
+ "checked_at": "2027-01-02T05:50:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -53,7 +53,7 @@
   },
   "2021": {
    "days": 365,
-   "ERA5 surface": 359,
+   "ERA5 surface": 361,
    "ERA5 pressure": 294,
    "ERA5 waves": 365,
    "GLORYS": 365,
@@ -204,88 +204,88 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 1043,
+   "elapsed": 1341,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-10-13",
-   "done": 14.4,
+   "done": 19.1,
    "total": 24
   },
   {
    "name": "forcing_days",
-   "elapsed": 338,
+   "elapsed": 636,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 363,
+   "elapsed": 661,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 411,
+   "elapsed": 709,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 435,
+   "elapsed": 733,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 450,
+   "elapsed": 748,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 485,
+   "elapsed": 783,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 497,
+   "elapsed": 795,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 642,
+   "elapsed": 940,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "postR2d_days",
-   "elapsed": 1068,
+   "elapsed": 1366,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-12",
-   "done": 10,
+   "done": 13,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 1067,
+   "elapsed": 1365,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-12",
-   "done": 3,
+   "done": 4,
    "total": 8
   },
   {
    "name": "prep_2016",
-   "elapsed": 73339,
+   "elapsed": 73637,
    "limit": 1209600,
    "nodes": 1
   },
   {
    "name": "y2016",
-   "elapsed": 350923,
+   "elapsed": 351221,
    "limit": 1814400,
    "nodes": 1
   }
@@ -331,8 +331,8 @@
    "01-02 03:51 kick roms-gcawo 20161222 partition=HDCAST",
    "01-02 03:51 kick roms-gcawo 20161223 partition=HDCAST",
    "01-02 03:51 kick roms-gcawo 20161224 partition=HDCAST",
-   "01-02 05:40 first WPS gap 20170101; fill full year (no HDCST wait)",
-   "01-02 05:40 year fill 20160101..20170101 (no HDCST wait)"
+   "01-02 05:45 first WPS gap 20170101; fill full year (no HDCST wait)",
+   "01-02 05:45 year fill 20160101..20170101 (no HDCST wait)"
   ],
   "Input campaign 2017-2026": [
    "01-01 06:29 2019 stage finished",

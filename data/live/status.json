@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T11:30:05+00:00",
+ "checked_at": "2027-01-02T11:35:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -197,34 +197,34 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 981,
+   "elapsed": 1292,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-10-25",
-   "done": 12.6,
+   "done": 17.0,
    "total": 24
   },
   {
    "name": "postR2d_days",
-   "elapsed": 1006,
+   "elapsed": 1317,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-24",
-   "done": 10,
+   "done": 13,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 1005,
+   "elapsed": 1316,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-24",
-   "done": 3,
+   "done": 4,
    "total": 8
   },
   {
    "name": "y2016",
-   "elapsed": 371621,
+   "elapsed": 371932,
    "limit": 1814400,
    "nodes": 1
   }

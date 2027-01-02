@@ -647,7 +647,7 @@
  "2016-10-31": {"download":269,"forcing":1697,"metgrid":154,"model":1792,"ocean2d":2398,"ocean3d":2258,"real":316,"swan":4,"ungrib":6,"wrf2d":768,"wrf3d":907},
  "2016-11-01": {"download":213,"forcing":1796,"metgrid":155,"model":1695,"ocean2d":2431,"ocean3d":2211,"real":311,"swan":5,"ungrib":6,"wrf2d":787,"wrf3d":914},
  "2016-11-02": {"download":255,"forcing":1795,"metgrid":158,"model":1758,"real":307,"swan":4,"ungrib":6,"wrf2d":766,"wrf3d":909},
- "2016-11-03": {"download":286,"forcing":1706,"metgrid":152,"real":316,"swan":4,"ungrib":6},
+ "2016-11-03": {"download":286,"forcing":1706,"metgrid":152,"model":1647,"real":316,"swan":4,"ungrib":6},
  "2016-11-04": {"download":254,"forcing":1723,"metgrid":155,"real":329,"swan":5,"ungrib":7},
  "2016-11-05": {"download":110,"forcing":1801,"metgrid":201,"real":318,"swan":4,"ungrib":6},
  "2016-11-06": {"download":283,"forcing":1771,"metgrid":158,"real":298,"swan":4,"ungrib":6},

@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T13:45:04+00:00",
+ "checked_at": "2027-01-02T13:50:05+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -194,7 +194,7 @@
    "running": 2
   },
   "postR3d_days": {
-   "running": 2
+   "running": 1
   },
   "y2016": {
    "running": 1
@@ -203,67 +203,61 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 250,
+   "elapsed": 557,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-10-30",
-   "done": 0.9,
+   "done": 6.1,
    "total": 24
   },
   {
    "name": "post2d_days",
-   "elapsed": 274,
+   "elapsed": 581,
    "limit": 7200,
    "nodes": 1,
    "day": "2016-10-29",
-   "done": 2,
+   "done": 6,
    "total": 8
   },
   {
    "name": "post3d_days",
-   "elapsed": 274,
+   "elapsed": 581,
    "limit": 7200,
    "nodes": 1,
    "day": "2016-10-29",
-   "done": 2,
+   "done": 5,
    "total": 8
   },
   {
    "name": "postR2d_days",
-   "elapsed": 2066,
+   "elapsed": 2373,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-28",
-   "done": 20,
+   "done": 23,
    "total": 24
   },
   {
    "name": "postR2d_days",
-   "elapsed": 275,
+   "elapsed": 582,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-29",
-   "done": 2,
+   "done": 5,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 274,
-   "limit": 10800,
-   "nodes": 1
-  },
-  {
-   "name": "postR3d_days",
-   "elapsed": 2065,
+   "elapsed": 581,
    "limit": 10800,
    "nodes": 1,
-   "day": "2016-10-28",
-   "done": 7,
+   "day": "2016-10-29",
+   "done": 2,
    "total": 8
   },
   {
    "name": "y2016",
-   "elapsed": 379720,
+   "elapsed": 380027,
    "limit": 1814400,
    "nodes": 1
   }

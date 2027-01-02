@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T12:10:07+00:00",
+ "checked_at": "2027-01-02T12:15:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -116,7 +116,7 @@
   "2016": {
    "download": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
    "prep": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
-   "model": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+   "model": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "post": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
   },
   "2017": {
@@ -184,11 +184,17 @@
   "HDCST-FT": {
    "running": 1
   },
-  "postR2d_days": {
+  "post2d_days": {
    "running": 1
   },
-  "postR3d_days": {
+  "post3d_days": {
    "running": 1
+  },
+  "postR2d_days": {
+   "running": 2
+  },
+  "postR3d_days": {
+   "running": 2
   },
   "y2016": {
    "running": 1
@@ -197,34 +203,64 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 1532,
+   "elapsed": 42,
    "limit": 7200,
    "nodes": 88,
-   "day": "2016-10-26",
-   "done": 21.8,
+   "day": "2016-10-27",
+   "done": 0,
    "total": 24
   },
   {
+   "name": "post2d_days",
+   "elapsed": 66,
+   "limit": 7200,
+   "nodes": 1,
+   "day": "2016-10-26",
+   "done": 0,
+   "total": 8
+  },
+  {
+   "name": "post3d_days",
+   "elapsed": 66,
+   "limit": 7200,
+   "nodes": 1,
+   "day": "2016-10-26",
+   "done": 0,
+   "total": 8
+  },
+  {
    "name": "postR2d_days",
-   "elapsed": 1558,
+   "elapsed": 67,
+   "limit": 10800,
+   "nodes": 1
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 1857,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-25",
-   "done": 15,
+   "done": 18,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 1557,
+   "elapsed": 67,
+   "limit": 10800,
+   "nodes": 1
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 1856,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-25",
-   "done": 5,
+   "done": 6,
    "total": 8
   },
   {
    "name": "y2016",
-   "elapsed": 374022,
+   "elapsed": 374321,
    "limit": 1814400,
    "nodes": 1
   }
@@ -232,7 +268,7 @@
  "downloading": 2021,
  "current": {
   "2016": {
-   "day": "2016-10-26",
+   "day": "2016-10-27",
    "state": "model running"
   }
  },
@@ -240,21 +276,21 @@
  "days_last_24h": 50,
  "logs": {
   "Hindcast 2016": [
-   "01-02 11:44 POSTPROCESS kick 20161025..20161025 (--stage all --no-wait)",
-   "01-02 11:44 y2016_q4_20161025 day 20161025 submit+post-kick finished",
-   "01-02 11:44 post arrays live; skip kick 20161024",
-   "01-02 11:44 post arrays live; skip kick 20161025",
-   "01-02 11:44 day 20161026 try 1",
-   "01-02 11:44 q4 hindcast 20161026 prior=20161025",
-   "01-02 11:44 y2016_q4_20161026 CLS-aligned orchestrator start",
-   "01-02 11:44 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
-   "01-02 11:44 STAGE triad: verify prior f20161025",
-   "01-02 11:44 STAGE busy-check: no active HDCAST on 20161026..20161026",
-   "01-02 11:44 STAGE setup: run_hindcast 20161026..20161026 --stage setup",
-   "01-02 11:44 STAGE binary+nodelist: safe coawstM + nodelist for 20161026..20161026",
-   "01-02 11:44 STAGE backup-outputs: archive pre-existing raw & post for 20161026..20161026",
-   "01-02 11:44 STAGE submit+post pipeline: 20161026..20161026",
-   "01-02 11:44 HINDCAST day 20161026"
+   "01-02 12:14 POSTPROCESS kick 20161026..20161026 (--stage all --no-wait)",
+   "01-02 12:14 y2016_q4_20161026 day 20161026 submit+post-kick finished",
+   "01-02 12:14 post arrays live; skip kick 20161025",
+   "01-02 12:14 post arrays live; skip kick 20161026",
+   "01-02 12:14 day 20161027 try 1",
+   "01-02 12:14 q4 hindcast 20161027 prior=20161026",
+   "01-02 12:14 y2016_q4_20161027 CLS-aligned orchestrator start",
+   "01-02 12:14 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
+   "01-02 12:14 STAGE triad: verify prior f20161026",
+   "01-02 12:14 STAGE busy-check: no active HDCAST on 20161027..20161027",
+   "01-02 12:14 STAGE setup: run_hindcast 20161027..20161027 --stage setup",
+   "01-02 12:14 STAGE binary+nodelist: safe coawstM + nodelist for 20161027..20161027",
+   "01-02 12:14 STAGE backup-outputs: archive pre-existing raw & post for 20161027..20161027",
+   "01-02 12:14 STAGE submit+post pipeline: 20161027..20161027",
+   "01-02 12:14 HINDCAST day 20161027"
   ],
   "Forcing 2016": [
    "01-02 03:51 kick roms-gcawo 20161219 partition=HDCAST",

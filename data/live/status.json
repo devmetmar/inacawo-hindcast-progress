@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T16:10:05+00:00",
+ "checked_at": "2027-01-02T16:15:05+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -203,67 +203,70 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 192,
+   "elapsed": 493,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-11-04",
-   "done": 0,
+   "done": 5.0,
    "total": 24
   },
   {
    "name": "post2d_days",
-   "elapsed": 217,
+   "elapsed": 518,
    "limit": 7200,
    "nodes": 1,
    "day": "2016-11-03",
-   "done": 2,
+   "done": 5,
    "total": 8
   },
   {
    "name": "post3d_days",
-   "elapsed": 215,
+   "elapsed": 516,
    "limit": 7200,
+   "nodes": 1,
+   "day": "2016-11-03",
+   "done": 4,
+   "total": 8
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 2198,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-11-02",
+   "done": 21,
+   "total": 24
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 519,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-11-03",
+   "done": 5,
+   "total": 24
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 2197,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-11-02",
+   "done": 7,
+   "total": 8
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 518,
+   "limit": 10800,
    "nodes": 1,
    "day": "2016-11-03",
    "done": 1,
    "total": 8
   },
   {
-   "name": "postR2d_days",
-   "elapsed": 1897,
-   "limit": 10800,
-   "nodes": 1,
-   "day": "2016-11-02",
-   "done": 18,
-   "total": 24
-  },
-  {
-   "name": "postR2d_days",
-   "elapsed": 218,
-   "limit": 10800,
-   "nodes": 1,
-   "day": "2016-11-03",
-   "done": 2,
-   "total": 24
-  },
-  {
-   "name": "postR3d_days",
-   "elapsed": 217,
-   "limit": 10800,
-   "nodes": 1
-  },
-  {
-   "name": "postR3d_days",
-   "elapsed": 1896,
-   "limit": 10800,
-   "nodes": 1,
-   "day": "2016-11-02",
-   "done": 6,
-   "total": 8
-  },
-  {
    "name": "y2016",
-   "elapsed": 388421,
+   "elapsed": 388722,
    "limit": 1814400,
    "nodes": 1
   }
@@ -326,8 +329,8 @@
    "01-02 03:39 2020 swan finished rc=0",
    "01-02 08:42 2020 roms finished rc=0",
    "01-02 08:42 2020 stage finished",
-   "01-02 16:03 download rc=1",
-   "01-02 16:05 download 20210101-20211231 pad 20220101"
+   "01-02 16:12 download rc=1",
+   "01-02 16:13 download 20210101-20211231 pad 20220101"
   ]
  }
 }

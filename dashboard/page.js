@@ -58,8 +58,30 @@
     el.scrollIntoView();
   }
   if (!saved) reveal();
-  else root.classList.add("still"); // our own reload: do not replay the filling animation
   addEventListener("hashchange", reveal);
+
+  // Bars and rings fill up when they first come into view (style.css).
+  if (window.IntersectionObserver) {
+    var filling = ".strip, .tasks .bar, .ring, table.heat td, .rt-cards svg";
+    // After our own reload, what is already on screen is shown as it was, not filled again.
+    var quiet = saved ? Date.now() + 3000 : 0;
+    var viewer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add(Date.now() < quiet ? "full" : "seen");
+        viewer.unobserve(e.target);
+      });
+    }, {threshold: .5});
+    var watch = function (within) {
+      within.querySelectorAll(filling).forEach(function (el) {
+        if (!el.matches(".seen, .full")) viewer.observe(el);
+      });
+    };
+    root.classList.add("fills");
+    watch(document);
+    // The runtime charts are drawn later, and redrawn when a filter changes.
+    new MutationObserver(function () { watch(document); }).observe(document.body, {childList: true, subtree: true});
+  }
 
   // Reload only when the published page holds newer data than the one on screen.
   var checked = loaded, checking = false;

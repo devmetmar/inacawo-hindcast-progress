@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T08:20:04+00:00",
+ "checked_at": "2027-01-02T08:25:05+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -54,7 +54,7 @@
   "2021": {
    "days": 365,
    "ERA5 surface": 365,
-   "ERA5 pressure": 344,
+   "ERA5 pressure": 345,
    "ERA5 waves": 365,
    "GLORYS": 365,
    "WPS real": 1,
@@ -144,7 +144,7 @@
    "post": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
   },
   "2021": {
-   "download": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPAPPPPPPPPPAAAAAAAAAAAAAAAAAAAA",
+   "download": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPAPPPPPPPPPAPAAAAAAAAAAAAAAAAAA",
    "prep": "ANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "model": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "post": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
@@ -181,6 +181,9 @@
   }
  },
  "queue": {
+  "HDCST-FT": {
+   "running": 1
+  },
   "forcing_days": {
    "running": 6
   },
@@ -202,92 +205,107 @@
  },
  "jobs": [
   {
+   "name": "HDCST-FT",
+   "elapsed": 280,
+   "limit": 7200,
+   "nodes": 88,
+   "day": "2016-10-19",
+   "done": 1.3,
+   "total": 24
+  },
+  {
    "name": "forcing_days",
-   "elapsed": 533,
+   "elapsed": 827,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 547,
+   "elapsed": 841,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 615,
+   "elapsed": 909,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 659,
+   "elapsed": 953,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 670,
+   "elapsed": 964,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 784,
+   "elapsed": 1078,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "post2d_days",
-   "elapsed": 9,
+   "elapsed": 303,
    "limit": 7200,
    "nodes": 1,
    "day": "2016-10-18",
-   "done": 0,
+   "done": 3,
    "total": 8
   },
   {
    "name": "post3d_days",
-   "elapsed": 9,
+   "elapsed": 303,
    "limit": 7200,
    "nodes": 1,
    "day": "2016-10-18",
-   "done": 0,
+   "done": 2,
    "total": 8
   },
   {
    "name": "postR2d_days",
-   "elapsed": 10,
-   "limit": 10800,
-   "nodes": 1
-  },
-  {
-   "name": "postR2d_days",
-   "elapsed": 1708,
+   "elapsed": 2002,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-17",
-   "done": 16,
+   "done": 19,
+   "total": 24
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 304,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-10-18",
+   "done": 3,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 9,
-   "limit": 10800,
-   "nodes": 1
-  },
-  {
-   "name": "postR3d_days",
-   "elapsed": 1707,
+   "elapsed": 2001,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-17",
-   "done": 6,
+   "done": 7,
+   "total": 8
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 303,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-10-18",
+   "done": 1,
    "total": 8
   },
   {
    "name": "y2016",
-   "elapsed": 360226,
+   "elapsed": 360520,
    "limit": 1814400,
    "nodes": 1
   }
@@ -295,18 +313,14 @@
  "downloading": 2021,
  "current": {
   "2016": {
-   "day": "2016-10-18",
-   "state": "between model runs"
+   "day": "2016-10-19",
+   "state": "model running"
   }
  },
  "scratch_use_percent": 73,
  "days_last_24h": 50,
  "logs": {
   "Hindcast 2016": [
-   "01-02 07:52 STAGE binary+nodelist: safe coawstM + nodelist for 20161018..20161018",
-   "01-02 07:52 STAGE backup-outputs: archive pre-existing raw & post for 20161018..20161018",
-   "01-02 07:52 STAGE submit+post pipeline: 20161018..20161018",
-   "01-02 07:52 HINDCAST day 20161018",
    "01-02 08:20 POSTPROCESS kick 20161018..20161018 (--stage all --no-wait)",
    "01-02 08:20 y2016_q4_20161018 day 20161018 submit+post-kick finished",
    "01-02 08:20 post arrays live; skip kick 20161017",
@@ -317,7 +331,11 @@
    "01-02 08:20 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
    "01-02 08:20 STAGE triad: verify prior f20161018",
    "01-02 08:20 STAGE busy-check: no active HDCAST on 20161019..20161019",
-   "01-02 08:20 STAGE setup: run_hindcast 20161019..20161019 --stage setup"
+   "01-02 08:20 STAGE setup: run_hindcast 20161019..20161019 --stage setup",
+   "01-02 08:20 STAGE binary+nodelist: safe coawstM + nodelist for 20161019..20161019",
+   "01-02 08:20 STAGE backup-outputs: archive pre-existing raw & post for 20161019..20161019",
+   "01-02 08:20 STAGE submit+post pipeline: 20161019..20161019",
+   "01-02 08:20 HINDCAST day 20161019"
   ],
   "Forcing 2016": [
    "01-02 03:51 kick roms-gcawo 20161219 partition=HDCAST",

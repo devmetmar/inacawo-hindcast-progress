@@ -430,18 +430,26 @@ h3{font-size:1.15rem}
 .facts li>span{font-size:.78rem}
 .facts strong{font-size:1.15rem;line-height:1.3}
 
-/* Bars and rings fill up from zero when they first appear. page.js adds .still on its own reload. */
+/* The colour fills up from zero when a bar or ring scrolls into view; the grey track stays put.
+   page.js adds .fills to the page, then .seen to what is on screen, or .full to show it at once. */
 @property --fill{syntax:"<number>";inherits:true;initial-value:1}
+/* A year strip is one painted gradient, so a grey cover draws back to uncover its colour. */
+.strip{position:relative}
+.strip::after{content:"";position:absolute;inset:0;background:var(--empty);transform:scaleX(0);transform-origin:right}
 @media(prefers-reduced-motion:no-preference){
-  :root:not(.still) .strip{animation:wipe 1.1s ease-out backwards}
-  :root:not(.still) .mark{animation:appear .3s ease-out 1.1s backwards}
-  :root:not(.still) .tasks .bar,:root:not(.still) .ring,:root:not(.still) table.heat td{animation:fill 1.1s ease-out backwards}
-  :root:not(.still) .rt-cards .bar{transform-box:fill-box;transform-origin:bottom;animation:rise .7s ease-out backwards}}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  :root.fills .strip:not(.full)::after{animation:uncover 1.1s ease-out backwards paused}
+  :root.fills .strip:not(.full)~.mark{animation:appear .3s ease-out 1.1s backwards paused}
+  :root.fills .tasks .bar:not(.full),:root.fills .ring:not(.full),:root.fills table.heat td:not(.full){
+    animation:fill 1.1s ease-out backwards paused}
+  :root.fills .rt-cards svg:not(.full) .bar{transform-box:fill-box;transform-origin:bottom;
+    animation:rise .7s ease-out backwards paused}
+  :root.fills .strip.seen::after,:root.fills .strip.seen~.mark,:root.fills .tasks .bar.seen,:root.fills .ring.seen,
+  :root.fills table.heat td.seen,:root.fills .rt-cards svg.seen .bar{animation-play-state:running}}
+@keyframes uncover{from{transform:scaleX(1)}}
 @keyframes fill{from{--fill:0}}
 @keyframes appear{from{opacity:0}}
 @keyframes rise{from{transform:scaleY(0)}}
-@media print{*{animation:none!important}}
+@media print{*,*::after{animation:none!important}}
 </style>
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
@@ -528,8 +536,30 @@ h3{font-size:1.15rem}
     el.scrollIntoView();
   }
   if (!saved) reveal();
-  else root.classList.add("still"); // our own reload: do not replay the filling animation
   addEventListener("hashchange", reveal);
+
+  // Bars and rings fill up when they first come into view (style.css).
+  if (window.IntersectionObserver) {
+    var filling = ".strip, .tasks .bar, .ring, table.heat td, .rt-cards svg";
+    // After our own reload, what is already on screen is shown as it was, not filled again.
+    var quiet = saved ? Date.now() + 3000 : 0;
+    var viewer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add(Date.now() < quiet ? "full" : "seen");
+        viewer.unobserve(e.target);
+      });
+    }, {threshold: .5});
+    var watch = function (within) {
+      within.querySelectorAll(filling).forEach(function (el) {
+        if (!el.matches(".seen, .full")) viewer.observe(el);
+      });
+    };
+    root.classList.add("fills");
+    watch(document);
+    // The runtime charts are drawn later, and redrawn when a filter changes.
+    new MutationObserver(function () { watch(document); }).observe(document.body, {childList: true, subtree: true});
+  }
 
   // Reload only when the published page holds newer data than the one on screen.
   var checked = loaded, checking = false;

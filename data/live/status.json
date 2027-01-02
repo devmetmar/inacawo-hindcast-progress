@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T13:40:05+00:00",
+ "checked_at": "2027-01-02T13:45:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -184,11 +184,17 @@
   "HDCST-FT": {
    "running": 1
   },
-  "postR2d_days": {
+  "post2d_days": {
    "running": 1
   },
-  "postR3d_days": {
+  "post3d_days": {
    "running": 1
+  },
+  "postR2d_days": {
+   "running": 2
+  },
+  "postR3d_days": {
+   "running": 2
   },
   "y2016": {
    "running": 1
@@ -197,34 +203,67 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 1740,
+   "elapsed": 250,
    "limit": 7200,
    "nodes": 88,
+   "day": "2016-10-30",
+   "done": 0.9,
+   "total": 24
+  },
+  {
+   "name": "post2d_days",
+   "elapsed": 274,
+   "limit": 7200,
+   "nodes": 1,
    "day": "2016-10-29",
-   "done": 24,
+   "done": 2,
+   "total": 8
+  },
+  {
+   "name": "post3d_days",
+   "elapsed": 274,
+   "limit": 7200,
+   "nodes": 1,
+   "day": "2016-10-29",
+   "done": 2,
+   "total": 8
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 2066,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-10-28",
+   "done": 20,
    "total": 24
   },
   {
    "name": "postR2d_days",
-   "elapsed": 1766,
+   "elapsed": 275,
    "limit": 10800,
    "nodes": 1,
-   "day": "2016-10-28",
-   "done": 17,
+   "day": "2016-10-29",
+   "done": 2,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 1765,
+   "elapsed": 274,
+   "limit": 10800,
+   "nodes": 1
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 2065,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-28",
-   "done": 6,
+   "done": 7,
    "total": 8
   },
   {
    "name": "y2016",
-   "elapsed": 379420,
+   "elapsed": 379720,
    "limit": 1814400,
    "nodes": 1
   }
@@ -232,7 +271,7 @@
  "downloading": 2021,
  "current": {
   "2016": {
-   "day": "2016-10-29",
+   "day": "2016-10-30",
    "state": "model running"
   }
  },
@@ -240,21 +279,21 @@
  "days_last_24h": 50,
  "logs": {
   "Hindcast 2016": [
-   "01-02 13:10 POSTPROCESS kick 20161028..20161028 (--stage all --no-wait)",
-   "01-02 13:10 y2016_q4_20161028 day 20161028 submit+post-kick finished",
-   "01-02 13:10 post arrays live; skip kick 20161027",
-   "01-02 13:10 post arrays live; skip kick 20161028",
-   "01-02 13:10 day 20161029 try 1",
-   "01-02 13:10 q4 hindcast 20161029 prior=20161028",
-   "01-02 13:10 y2016_q4_20161029 CLS-aligned orchestrator start",
-   "01-02 13:10 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
-   "01-02 13:10 STAGE triad: verify prior f20161028",
-   "01-02 13:10 STAGE busy-check: no active HDCAST on 20161029..20161029",
-   "01-02 13:10 STAGE setup: run_hindcast 20161029..20161029 --stage setup",
-   "01-02 13:11 STAGE binary+nodelist: safe coawstM + nodelist for 20161029..20161029",
-   "01-02 13:11 STAGE backup-outputs: archive pre-existing raw & post for 20161029..20161029",
-   "01-02 13:11 STAGE submit+post pipeline: 20161029..20161029",
-   "01-02 13:11 HINDCAST day 20161029"
+   "01-02 13:40 POSTPROCESS kick 20161029..20161029 (--stage all --no-wait)",
+   "01-02 13:40 y2016_q4_20161029 day 20161029 submit+post-kick finished",
+   "01-02 13:40 post arrays live; skip kick 20161028",
+   "01-02 13:40 post arrays live; skip kick 20161029",
+   "01-02 13:40 day 20161030 try 1",
+   "01-02 13:40 q4 hindcast 20161030 prior=20161029",
+   "01-02 13:40 y2016_q4_20161030 CLS-aligned orchestrator start",
+   "01-02 13:40 STAGE pin-postprocess: ensure nodelist=<node> on all 4 post scripts",
+   "01-02 13:40 STAGE triad: verify prior f20161029",
+   "01-02 13:40 STAGE busy-check: no active HDCAST on 20161030..20161030",
+   "01-02 13:40 STAGE setup: run_hindcast 20161030..20161030 --stage setup",
+   "01-02 13:40 STAGE binary+nodelist: safe coawstM + nodelist for 20161030..20161030",
+   "01-02 13:40 STAGE backup-outputs: archive pre-existing raw & post for 20161030..20161030",
+   "01-02 13:40 STAGE submit+post pipeline: 20161030..20161030",
+   "01-02 13:40 HINDCAST day 20161030"
   ],
   "Forcing 2016": [
    "01-02 03:51 kick roms-gcawo 20161219 partition=HDCAST",
@@ -287,8 +326,8 @@
    "01-02 03:39 2020 swan finished rc=0",
    "01-02 08:42 2020 roms finished rc=0",
    "01-02 08:42 2020 stage finished",
-   "01-02 13:35 download rc=1",
-   "01-02 13:37 download 20210101-20211231 pad 20220101"
+   "01-02 13:43 download rc=1",
+   "01-02 13:45 download 20210101-20211231 pad 20220101"
   ]
  }
 }

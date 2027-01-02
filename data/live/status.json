@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T11:00:05+00:00",
+ "checked_at": "2027-01-02T11:05:05+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -197,34 +197,34 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 940,
+   "elapsed": 1251,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-10-24",
-   "done": 12.5,
+   "done": 17.9,
    "total": 24
   },
   {
    "name": "postR2d_days",
-   "elapsed": 966,
+   "elapsed": 1277,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-23",
-   "done": 9,
+   "done": 12,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 965,
+   "elapsed": 1276,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-23",
-   "done": 3,
+   "done": 4,
    "total": 8
   },
   {
    "name": "y2016",
-   "elapsed": 369821,
+   "elapsed": 370132,
    "limit": 1814400,
    "nodes": 1
   }
@@ -287,8 +287,8 @@
    "01-02 03:39 2020 swan finished rc=0",
    "01-02 08:42 2020 roms finished rc=0",
    "01-02 08:42 2020 stage finished",
-   "01-02 10:55 download rc=1",
-   "01-02 10:57 download 20210101-20211231 pad 20220101"
+   "01-02 11:03 download rc=1",
+   "01-02 11:05 download 20210101-20211231 pad 20220101"
   ]
  }
 }

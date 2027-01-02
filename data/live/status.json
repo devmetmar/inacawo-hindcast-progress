@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T14:55:04+00:00",
+ "checked_at": "2027-01-02T15:00:05+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -197,34 +197,34 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 882,
+   "elapsed": 1184,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-11-01",
-   "done": 12.0,
+   "done": 16.9,
    "total": 24
   },
   {
    "name": "postR2d_days",
-   "elapsed": 911,
+   "elapsed": 1213,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-31",
-   "done": 9,
+   "done": 12,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 910,
+   "elapsed": 1212,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-31",
-   "done": 3,
+   "done": 4,
    "total": 8
   },
   {
    "name": "y2016",
-   "elapsed": 383918,
+   "elapsed": 384220,
    "limit": 1814400,
    "nodes": 1
   }
@@ -236,8 +236,8 @@
    "state": "model running"
   }
  },
- "scratch_use_percent": 73,
- "days_last_24h": 51,
+ "scratch_use_percent": 72,
+ "days_last_24h": 50,
  "logs": {
   "Hindcast 2016": [
    "01-02 14:39 POSTPROCESS kick 20161031..20161031 (--stage all --no-wait)",

@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T07:55:04+00:00",
+ "checked_at": "2027-01-02T08:00:05+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -54,7 +54,7 @@
   "2021": {
    "days": 365,
    "ERA5 surface": 365,
-   "ERA5 pressure": 337,
+   "ERA5 pressure": 339,
    "ERA5 waves": 365,
    "GLORYS": 365,
    "WPS real": 1,
@@ -144,7 +144,7 @@
    "post": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
   },
   "2021": {
-   "download": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPAPPAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "download": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPAPPAPPAAAAAAAAAAAAAAAAAAAAAAAA",
    "prep": "ANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "model": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
    "post": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
@@ -207,115 +207,118 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 181,
+   "elapsed": 479,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-10-18",
-   "done": 0,
+   "done": 5.0,
    "total": 24
   },
   {
    "name": "forcing_days",
-   "elapsed": 840,
+   "elapsed": 1138,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 854,
+   "elapsed": 1152,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 870,
+   "elapsed": 1168,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 885,
+   "elapsed": 1183,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 934,
+   "elapsed": 1232,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 989,
+   "elapsed": 1287,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 994,
+   "elapsed": 1292,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "forcing_days",
-   "elapsed": 1120,
+   "elapsed": 1418,
    "limit": 14400,
    "nodes": 1
   },
   {
    "name": "post2d_days",
-   "elapsed": 203,
+   "elapsed": 501,
    "limit": 7200,
    "nodes": 1,
    "day": "2016-10-17",
-   "done": 2,
+   "done": 5,
    "total": 8
   },
   {
    "name": "post3d_days",
-   "elapsed": 203,
+   "elapsed": 501,
    "limit": 7200,
+   "nodes": 1,
+   "day": "2016-10-17",
+   "done": 4,
+   "total": 8
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 2202,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-10-16",
+   "done": 22,
+   "total": 24
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 502,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-10-17",
+   "done": 5,
+   "total": 24
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 2202,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-10-16",
+   "done": 7,
+   "total": 8
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 501,
+   "limit": 10800,
    "nodes": 1,
    "day": "2016-10-17",
    "done": 1,
    "total": 8
   },
   {
-   "name": "postR2d_days",
-   "elapsed": 1904,
-   "limit": 10800,
-   "nodes": 1,
-   "day": "2016-10-16",
-   "done": 19,
-   "total": 24
-  },
-  {
-   "name": "postR2d_days",
-   "elapsed": 204,
-   "limit": 10800,
-   "nodes": 1,
-   "day": "2016-10-17",
-   "done": 2,
-   "total": 24
-  },
-  {
-   "name": "postR3d_days",
-   "elapsed": 203,
-   "limit": 10800,
-   "nodes": 1
-  },
-  {
-   "name": "postR3d_days",
-   "elapsed": 1904,
-   "limit": 10800,
-   "nodes": 1,
-   "day": "2016-10-16",
-   "done": 6,
-   "total": 8
-  },
-  {
    "name": "y2016",
-   "elapsed": 358722,
+   "elapsed": 359020,
    "limit": 1814400,
    "nodes": 1
   }

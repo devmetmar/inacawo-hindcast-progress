@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T15:10:04+00:00",
+ "checked_at": "2027-01-02T15:15:04+00:00",
  "inputs": {
   "2016": {
    "days": 366,
@@ -203,64 +203,70 @@
  "jobs": [
   {
    "name": "HDCST-FT",
-   "elapsed": 58,
+   "elapsed": 356,
    "limit": 7200,
    "nodes": 88,
    "day": "2016-11-02",
-   "done": 0,
+   "done": 3.0,
    "total": 24
   },
   {
    "name": "post2d_days",
-   "elapsed": 84,
+   "elapsed": 382,
    "limit": 7200,
    "nodes": 1,
    "day": "2016-11-01",
-   "done": 0,
+   "done": 3,
    "total": 8
   },
   {
    "name": "post3d_days",
-   "elapsed": 84,
+   "elapsed": 382,
    "limit": 7200,
    "nodes": 1,
    "day": "2016-11-01",
-   "done": 0,
+   "done": 3,
    "total": 8
   },
   {
    "name": "postR2d_days",
-   "elapsed": 85,
-   "limit": 10800,
-   "nodes": 1
-  },
-  {
-   "name": "postR2d_days",
-   "elapsed": 1814,
+   "elapsed": 2112,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-31",
-   "done": 18,
+   "done": 21,
+   "total": 24
+  },
+  {
+   "name": "postR2d_days",
+   "elapsed": 383,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-11-01",
+   "done": 3,
    "total": 24
   },
   {
    "name": "postR3d_days",
-   "elapsed": 84,
-   "limit": 10800,
-   "nodes": 1
-  },
-  {
-   "name": "postR3d_days",
-   "elapsed": 1813,
+   "elapsed": 2111,
    "limit": 10800,
    "nodes": 1,
    "day": "2016-10-31",
-   "done": 6,
+   "done": 7,
+   "total": 8
+  },
+  {
+   "name": "postR3d_days",
+   "elapsed": 382,
+   "limit": 10800,
+   "nodes": 1,
+   "day": "2016-11-01",
+   "done": 1,
    "total": 8
   },
   {
    "name": "y2016",
-   "elapsed": 384821,
+   "elapsed": 385119,
    "limit": 1814400,
    "nodes": 1
   }
@@ -323,8 +329,8 @@
    "01-02 03:39 2020 swan finished rc=0",
    "01-02 08:42 2020 roms finished rc=0",
    "01-02 08:42 2020 stage finished",
-   "01-02 15:01 download 20210101-20211231 pad 20220101",
-   "01-02 15:09 download rc=1"
+   "01-02 15:09 download rc=1",
+   "01-02 15:10 download 20210101-20211231 pad 20220101"
   ]
  }
 }

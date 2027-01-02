@@ -2,8 +2,8 @@
 
 **Date:** 2026-12-29
 **Audience:** hindcast team and managers
-**Claim level:** reported. Inventory, schema/open checks, dry-run sizes, prune log, quota, and filesystem checks from 2026-12-29T11:21Z to 13:01Z.
-**Status:** Approved prune completed. Catalog status is unchanged. Not VERIFIED, not ACCEPTED.
+**Claim level:** reported. Inventory, schema/open checks, dry-run sizes, prune log, quota, and filesystem checks from 2026-12-29T11:21Z to 13:01Z, plus later read-only rechecks at 2026-12-30T02:36Z and 2027-01-02T07:17Z.
+**Status:** Approved prune completed on 2026-12-29. Later rechecks are recorded below. Catalog status is unchanged. Not VERIFIED, not ACCEPTED.
 
 ---
 
@@ -14,6 +14,8 @@ Scratch on account `cawohdcst_ft2` was pruned after the user approved the dry-ru
 Eligible window at execution: **461 days**, `20150201`–`20151230` (333 days) and `20160101`–`20160507` (128 days).
 
 Dry-run estimate: **3,355,180** files/entries and **225.85 TiB**. FT2 quota was **274.8T / 4,598,553 files** immediately before deletion at 12:38Z, **141.1T / 1,249,021 files** at 12:59Z, and **124.7T / 1,249,030 files** at 13:01Z. The later quota drop is reported Lustre accounting catch-up. `/scratch` moved from 93% / 138T free to 86% / 287T free.
+
+A later reading at 2026-12-30T02:36Z found `/scratch` at **69%** with **618T** free, and FT2 quota at **62.94T / 1,460,826 files**. The 461 pruned days were still sparse. A further reading at 2027-01-02T07:17Z found `/scratch` at **73%** with **540T** free, and FT2 quota at **131.7T / 2,840,911 files**. The 461 pruned days were still sparse. Full raw history had grown again on later 2016 days.
 
 This note records an operational cleanup. It does not raise any dataset to integrity VERIFIED or scientific ACCEPTED.
 
@@ -235,15 +237,59 @@ At 13:01Z a separate `qc_post` array was also running. That job was not part of 
 | Immediately before prune, 12:38:50Z | 274.8T | 4,598,553 | 93%, 138T free |
 | Just after prune, 12:59Z | 141.1T | 1,249,021 | 87%, 270T free |
 | Later reading, 13:01:48Z | 124.7T | 1,249,030 | 86%, 287T free |
+| Recheck, 2026-12-30T02:36Z | 62.94T | 1,460,826 | 69%, 618T free |
+| Recheck, 2027-01-02T07:17Z | 131.7T | 2,840,911 | 73%, 540T free |
 
 The dry-run size of 225.85 TiB is the inventory of deleted paths. The quota change is smaller in the first post-prune reading and larger a few minutes later, which is consistent with delayed Lustre accounting. File count fell by about 3.35 million, matching the dry-run file/entry count.
+
+The 30 December FT2 total near 63T is closer to the dry-run remainder than the 124.7T reading just after the prune. Shared `/scratch` free space also rose by more than FT2 alone, so other accounts and delayed filesystem accounting are part of the 69% figure. The 2 January rise in FT2 usage and file count matches later 2016 raw history being written again.
+
+## Later rechecks
+
+These later checks are reported live readings. They do not change catalog status.
+
+### 2026-12-30T02:36Z
+
+- `/scratch`: 69% used, 1.4P used, 618T free
+- FT2 quota: 62.94T and 1,460,826 files
+- Group `cls_ext`: 227T
+- 2015 `20150201`–`20151230`: 333 days still had only the ROMS restart; run dirs were gone
+- 2016 `20160101`–`20160507`: 128 days still sparse
+- Keep days were unchanged: January 1–7, `20150113`, `20151231`
+- Production `cawo_post` was still present
+- Confirmed leftovers were still gone
+- Forcing inputs and `$SCRATCH_FT2/data` were still present
+- Running day: `f20160602`
+- Post was writing `f20160601` (`ocean2d` 16/24)
+- Restart triad on `f20160601` was present: ROMS rst, 5952 `wrfrst`, 672 `swan_rst`
+- Full raw was accumulating again on 25 days, `20160508`–`20160601`
+
+### 2027-01-02T07:17Z
+
+- `/scratch`: 73% used, 1.4P used, 540T free
+- FT2 quota: 131.7T and 2,840,911 files
+- Group `cls_ext`: 295.7T
+- 2015 `20150201`–`20151230`: 333/333 days still have only the ROMS restart; run dirs are gone
+- 2016 `20160101`–`20160507`: 128/128 days still sparse
+- Sample pruned days `f20150201`, `f20150630`, `f20151230`, `f20160101`, and `f20160507` still have post counts 24/8/8/8
+- Keep days are unchanged: `f20141231` and `f20150131` still have only the ROMS restart and a run dir; January 1–7 and `20151231` still have 75 raw files and a run dir; `f20150113` still has 74 files, no restart, and no run dir
+- No `pre_cls_align` directory remains under `cawo_output` or `cawo_post`
+- Confirmed leftovers such as `$SCRATCH_FT2/mercator`, `$SCRATCH_FT2/LO_data`, and the old personal folders are still gone
+- Forcing inputs and `$SCRATCH_FT2/data` are still present
+- Running day: `f20161016` (`HDCST-FT`)
+- Post is writing `f20161015` (`ocean2d` 14/24, `ocean3d` 5/8, `wrf2d` 8/8, `wrf3d` 8/8)
+- Restart triad on `f20161015` is present: ROMS rst, 5952 `wrfrst`, 672 `swan_rst`
+- Full raw is present again on 161 days, `20160508`–`20161015`. Those later days still keep run dirs. Sample later post counts: `f20160601` and `f20160901` and `f20161014` are 24/8/8/8
+- WPS `real/` is still present on the 2015 and 2016 sample days. Current WPS tree: 2015 has 341 days with `real_ok` and no `metgrid`/`ungrib`; 2016 has 366 days with `real_ok`, of which 26 days still have `metgrid` and `ungrib` (`20161205`, `20161207`, and `20161208`–`20161231`). The 29 December prune skipped 2017–2019 WPS. Those years now also show `real_ok` and no `metgrid`/`ungrib`. That later WPS state is a separate observation, not part of the 29 December delete list.
+
+`y2016`, `HDCST-FT`, forcing, and post jobs were in the queue at the 2 January reading.
 
 ## Consequences and limits
 
 - The 461 pruned days can no longer be re-postprocessed from FT2 raw history. Production `cawo_post` and the ROMS restart files remain.
 - Completed-day WRF and SWAN restart shards for those 461 days were removed with the run directories. The live 2016 chain still has the current restart triad.
 - Rollback to pre-`cls_align` raw or post copies is no longer available from the deleted backup folders.
-- Days after `20160507` still keep full raw output until they later pass the same gate.
+- Days after `20160507` still keep full raw output until they later pass the same gate. At 2027-01-02T07:17Z that later raw window was `20160508`–`20161015`, with `20161016` still running.
 - Schema/open and file counts do not prove scientific quality. The earlier full-file QC note remains a separate reported check, and files written after that QC window were not re-read in full here.
 - Catalog YAML, `integrity_status`, and scientific acceptance were not changed.
 - This cleanup does not stop later 2016 raw growth. New days continue to write full history until a later prune.

@@ -49,6 +49,7 @@ After sonora.tech, at the owner's request: square corners, thin firm outlines, n
 | Pipeline and running jobs are compact; other years and long job lists scroll | Owner asked for a shorter top block |
 | Light by default, with a dark switch | Owner's choice. Light suits meetings and printing; dark is there for reading next to terminals |
 | One looping motion: the heartbeat on the NEAR REALTIME dot. A still coral dot marks a step with running jobs | Owner's choice, kept over the anti-slop rule against endless pulses. The dot shows only while the data is under 90 minutes old, and stays still for reduced motion |
+| Bars, rings and heat cells fill up once when they first appear; no replay after the automatic reload | Owner asked for a filling animation. Off for reduced motion and print |
 | Status opens with four rings (the steps), day lanes for the running year, a table of percentages for the others | Owner asked for a picture of progress across download, prep, model run and post-processing |
 | On wide screens the Status columns end on the same line; running jobs scroll inside theirs | Owner's choice. The job list changes length, the page layout should not |
 | Each running step says what it does and, where it can be counted, how far it is | A job name alone tells a reader nothing |

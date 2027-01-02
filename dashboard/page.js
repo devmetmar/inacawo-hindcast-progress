@@ -58,6 +58,7 @@
     el.scrollIntoView();
   }
   if (!saved) reveal();
+  else root.classList.add("still"); // our own reload: do not replay the filling animation
   addEventListener("hashchange", reveal);
 
   // Reload only when the published page holds newer data than the one on screen.
